@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,26 +8,57 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #f4f1fb;
+    :root,
+    [data-theme="light"] {
+      --bg: #efeaf9;
       --surface: #ffffff;
-      --surface-soft: #faf8ff;
+      --surface-soft: #f8f5ff;
+      --surface-2: #ede6fb;
       --ink: #161024;
-      --muted: #695e85;
+      --muted: #655982;
       --purple: #6d28d9;
       --purple-bright: #7c3aed;
-      --purple-soft: rgba(109, 40, 217, 0.1);
-      --purple-border: rgba(109, 40, 217, 0.18);
+      --purple-dark: #4c1d95;
+      --purple-soft: rgba(109, 40, 217, 0.12);
+      --border: #d8ccf2;
+      --edge-light: rgba(255, 255, 255, 0.85);
+      --depth-card: #c7b6eb;
+      --depth-btn: #c8bae8;
       --ok: #15803d;
-      --ok-bg: rgba(21, 128, 61, 0.11);
+      --ok-bg: rgba(21, 128, 61, 0.12);
       --warn: #b45309;
-      --warn-bg: rgba(180, 83, 9, 0.12);
+      --warn-bg: rgba(180, 83, 9, 0.14);
       --bad: #be123c;
-      --bad-bg: rgba(190, 18, 60, 0.11);
+      --bad-bg: rgba(190, 18, 60, 0.12);
       --radius-lg: 22px;
       --radius-md: 16px;
-      --radius-sm: 10px;
-      --shadow: 0 10px 28px rgba(46, 16, 101, 0.07);
+      --radius-sm: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c0914;
+      --surface: #171226;
+      --surface-soft: #1f1833;
+      --surface-2: #261d40;
+      --ink: #f6f2ff;
+      --muted: #a295c4;
+      --purple: #8b5cf6;
+      --purple-bright: #9f7aea;
+      --purple-dark: #5b21b6;
+      --purple-soft: rgba(139, 92, 246, 0.18);
+      --border: #332754;
+      --edge-light: rgba(255, 255, 255, 0.08);
+      --depth-card: #06040a;
+      --depth-btn: #07050c;
+      --ok: #4ade80;
+      --ok-bg: rgba(74, 222, 128, 0.14);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.15);
+      --bad: #fb7185;
+      --bad-bg: rgba(251, 113, 133, 0.15);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
     }
 
     * {
@@ -39,14 +70,15 @@
       margin: 0;
       min-height: 100vh;
       background:
-        radial-gradient(circle at top right, rgba(124, 58, 237, 0.12), transparent 45%),
-        radial-gradient(circle at bottom left, rgba(109, 40, 217, 0.08), transparent 40%),
+        radial-gradient(circle at top right, rgba(139, 92, 246, 0.16), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(109, 40, 217, 0.12), transparent 42%),
         var(--bg);
       color: var(--ink);
       font-family: 'Space Grotesk', system-ui, sans-serif;
       display: flex;
       justify-content: center;
       padding: 1.15rem 0.95rem 3.5rem;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .app {
@@ -54,9 +86,61 @@
       max-width: 460px;
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      gap: 0.95rem;
     }
 
+    /* 3D Tactile Surfaces & Controls */
+    .tactile-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-top-color: var(--edge-light);
+      box-shadow:
+        0 5px 0 var(--depth-card),
+        0 10px 20px rgba(22, 16, 36, 0.12);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tactile-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      border-top-color: var(--edge-light);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 4px 0 var(--depth-btn);
+      cursor: pointer;
+      transition: transform 0.09s ease, box-shadow 0.09s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tactile-btn:hover {
+      border-color: var(--purple);
+      color: var(--purple);
+    }
+
+    .tactile-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--depth-btn);
+    }
+
+    .tactile-btn.primary {
+      background: var(--purple);
+      border-color: var(--purple-bright);
+      border-top-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      box-shadow: 0 5px 0 var(--purple-dark);
+    }
+
+    .tactile-btn.primary:hover {
+      background: var(--purple-bright);
+      color: #ffffff;
+    }
+
+    .tactile-btn.primary:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--purple-dark);
+    }
+
+    /* Header */
     .header {
       display: flex;
       justify-content: space-between;
@@ -71,18 +155,17 @@
     }
 
     .brand-dot {
-      width: 12px;
-      height: 12px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       background: var(--purple);
-      box-shadow: 0 0 0 4px var(--purple-soft);
+      box-shadow: 0 2px 0 var(--purple-dark), 0 0 0 4px var(--purple-soft);
     }
 
     .brand-name {
       font-size: 1.2rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: var(--ink);
     }
 
     .brand-name span {
@@ -91,44 +174,28 @@
 
     .top-btns {
       display: flex;
-      gap: 0.35rem;
+      gap: 0.4rem;
+      align-items: center;
       flex-wrap: wrap;
     }
 
     .chip-btn {
-      font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
-      font-weight: 700;
-      padding: 0.36rem 0.65rem;
-      border-radius: 999px;
-      border: 1px solid var(--purple-border);
-      background: var(--surface);
-      color: var(--ink);
-      cursor: pointer;
-      transition: all 0.15s ease;
+      padding: 0.42rem 0.68rem;
+      border-radius: 12px;
     }
 
-    .chip-btn:hover {
-      border-color: var(--purple);
-      color: var(--purple);
+    .btn-add-big {
+      font-size: 0.84rem;
+      padding: 0.62rem 1.05rem;
+      border-radius: 14px;
+      letter-spacing: 0.03em;
     }
 
-    .chip-btn.primary {
-      background: var(--purple);
-      border-color: var(--purple);
-      color: var(--surface);
-    }
-
-    .chip-btn.primary:hover {
-      background: var(--purple-bright);
-    }
-
+    /* Hero + Split Widgets */
     .hero-card {
-      background: var(--surface);
-      border: 1px solid var(--purple-border);
       border-radius: var(--radius-lg);
       padding: 1.1rem 1.2rem;
-      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       gap: 0.35rem;
@@ -150,7 +217,6 @@
       font-weight: 700;
       line-height: 1.05;
       letter-spacing: -0.04em;
-      color: var(--ink);
     }
 
     .hero-big span {
@@ -169,11 +235,8 @@
     }
 
     .mini-card {
-      background: var(--surface);
-      border: 1px solid var(--purple-border);
       border-radius: var(--radius-md);
       padding: 0.95rem 1rem;
-      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -182,8 +245,10 @@
 
     .mini-card.accent {
       background: var(--purple);
-      border-color: var(--purple);
-      color: var(--surface);
+      border-color: var(--purple-bright);
+      border-top-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      box-shadow: 0 5px 0 var(--purple-dark), 0 10px 20px rgba(22, 16, 36, 0.16);
       cursor: pointer;
     }
 
@@ -191,26 +256,29 @@
       background: var(--purple-bright);
     }
 
+    .mini-card.accent:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--purple-dark);
+    }
+
     .mini-label {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
       text-transform: uppercase;
-      opacity: 0.75;
+      opacity: 0.82;
     }
 
     .mini-num {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 1.9rem;
+      font-size: 1.85rem;
       font-weight: 700;
       line-height: 1;
     }
 
+    /* Activity Strip */
     .strip-card {
-      background: var(--surface);
-      border: 1px solid var(--purple-border);
       border-radius: var(--radius-md);
       padding: 0.8rem 0.95rem;
-      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       gap: 0.55rem;
@@ -234,59 +302,51 @@
     }
 
     .bar-tick {
-      border-radius: 3px 3px 0 0;
-      background: rgba(109, 40, 217, 0.18);
+      border-radius: 4px 4px 0 0;
+      background: var(--purple-soft);
       min-height: 6px;
       transition: height 0.25s ease, background 0.25s ease;
     }
 
-    .bar-tick.live {
-      background: var(--purple);
-    }
+    .bar-tick.live { background: var(--purple); }
+    .bar-tick.slow { background: #a855f7; }
+    .bar-tick.fail { background: var(--bad); }
 
-    .bar-tick.slow {
-      background: #a855f7;
-    }
-
-    .bar-tick.fail {
-      background: var(--bad);
-    }
-
+    /* Filter Pills */
     .filter-row {
       display: flex;
-      gap: 0.4rem;
+      gap: 0.45rem;
       overflow-x: auto;
-      padding-bottom: 2px;
+      padding-bottom: 5px;
     }
 
     .pill {
-      font-family: 'JetBrains Mono', monospace;
       font-size: 0.7rem;
-      font-weight: 700;
-      padding: 0.38rem 0.75rem;
-      border-radius: 999px;
-      border: 1px solid var(--purple-border);
-      background: var(--surface);
-      color: var(--muted);
-      cursor: pointer;
+      padding: 0.42rem 0.78rem;
+      border-radius: 12px;
       white-space: nowrap;
     }
 
     .pill.active {
       background: var(--purple);
-      border-color: var(--purple);
-      color: var(--surface);
+      border-color: var(--purple-bright);
+      border-top-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--purple-dark);
     }
 
+    .pill.active:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--purple-dark);
+    }
+
+    /* Addon Form Drawer */
     .form-card {
-      background: var(--surface);
-      border: 1px solid var(--purple-border);
       border-radius: var(--radius-md);
-      padding: 0.95rem;
-      box-shadow: var(--shadow);
+      padding: 1rem;
       display: none;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.6rem;
     }
 
     .form-card.open {
@@ -296,13 +356,14 @@
     input, select {
       width: 100%;
       background: var(--surface-soft);
-      border: 1px solid var(--purple-border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 0.6rem 0.72rem;
+      padding: 0.65rem 0.75rem;
       color: var(--ink);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
       outline: none;
+      box-shadow: inset 0 2px 4px rgba(22, 16, 36, 0.08);
     }
 
     input:focus, select:focus {
@@ -316,36 +377,26 @@
     }
 
     .btn-save {
-      background: var(--purple);
-      color: var(--surface);
-      border: none;
+      padding: 0.75rem 1rem;
       border-radius: var(--radius-sm);
-      padding: 0.65rem 0.9rem;
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      cursor: pointer;
     }
 
-    .btn-save:hover {
-      background: var(--purple-bright);
-    }
-
+    /* Addon Cards */
     .addon-list {
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.75rem;
     }
 
     .addon-card {
-      background: var(--surface);
-      border: 1px solid var(--purple-border);
       border-radius: var(--radius-md);
-      padding: 0.9rem 1rem;
-      box-shadow: var(--shadow);
+      padding: 0.95rem 1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.58rem;
     }
 
     .addon-top {
@@ -356,9 +407,8 @@
     }
 
     .addon-title {
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 700;
-      color: var(--ink);
       display: flex;
       align-items: center;
       gap: 0.45rem;
@@ -368,8 +418,8 @@
     .tag-pill {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.64rem;
-      padding: 0.16rem 0.48rem;
-      border-radius: 999px;
+      padding: 0.18rem 0.5rem;
+      border-radius: 8px;
       background: var(--purple-soft);
       color: var(--purple);
       font-weight: 700;
@@ -379,43 +429,37 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.66rem;
       font-weight: 700;
-      padding: 0.22rem 0.55rem;
-      border-radius: 999px;
+      padding: 0.24rem 0.58rem;
+      border-radius: 8px;
       background: var(--purple-soft);
       color: var(--purple);
       white-space: nowrap;
     }
 
-    .status-pill.ok {
-      background: var(--ok-bg);
-      color: var(--ok);
-    }
-
-    .status-pill.warn {
-      background: var(--warn-bg);
-      color: var(--warn);
-    }
-
-    .status-pill.bad {
-      background: var(--bad-bg);
-      color: var(--bad);
-    }
+    .status-pill.ok { background: var(--ok-bg); color: var(--ok); }
+    .status-pill.warn { background: var(--warn-bg); color: var(--warn); }
+    .status-pill.bad { background: var(--bad-bg); color: var(--bad); }
 
     .manifest-box {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.71rem;
       color: var(--purple);
       background: var(--surface-soft);
-      border: 1px dashed var(--purple-border);
+      border: 1.5px dashed var(--border);
       border-radius: var(--radius-sm);
-      padding: 0.5rem 0.65rem;
+      padding: 0.55rem 0.7rem;
       word-break: break-all;
       cursor: pointer;
-      transition: background 0.15s ease;
+      box-shadow: inset 0 2px 4px rgba(22, 16, 36, 0.06);
+      transition: background 0.15s ease, transform 0.08s ease;
     }
 
     .manifest-box:hover {
       background: var(--purple-soft);
+    }
+
+    .manifest-box:active {
+      transform: scale(0.99);
     }
 
     .addon-meta {
@@ -430,50 +474,27 @@
 
     .addon-actions {
       display: flex;
-      gap: 0.4rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
+      padding-bottom: 2px;
     }
 
     .act-btn {
-      font-family: 'JetBrains Mono', monospace;
       font-size: 0.7rem;
-      font-weight: 700;
-      padding: 0.42rem 0.68rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--purple-border);
-      background: var(--surface-soft);
-      color: var(--ink);
-      cursor: pointer;
+      padding: 0.45rem 0.72rem;
+      border-radius: 10px;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 0.25rem;
     }
 
-    .act-btn:hover {
-      border-color: var(--purple);
-      color: var(--purple);
-    }
-
-    .act-btn.purple {
-      background: var(--purple);
-      border-color: var(--purple);
-      color: var(--surface);
-    }
-
-    .act-btn.purple:hover {
-      background: var(--purple-bright);
-    }
-
     .act-btn.del {
       margin-left: auto;
       color: var(--bad);
-      border-color: rgba(190, 18, 60, 0.22);
     }
 
     .empty-state {
-      background: var(--surface);
-      border: 1px dashed var(--purple-border);
       border-radius: var(--radius-md);
       padding: 1.8rem 1rem;
       text-align: center;
@@ -490,8 +511,9 @@
       color: var(--surface);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.74rem;
-      padding: 0.55rem 1rem;
+      padding: 0.58rem 1.05rem;
       border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
       opacity: 0;
       pointer-events: none;
       transition: all 0.2s ease;
@@ -512,14 +534,15 @@
         <div class="brand-name">ADDON<span>VAULT</span></div>
       </div>
       <div class="top-btns">
-        <button type="button" class="chip-btn" onclick="exportAddons()">EXPORT</button>
-        <button type="button" class="chip-btn" onclick="document.getElementById('importInput').click()">IMPORT</button>
-        <button type="button" class="chip-btn primary" onclick="toggleForm()">+ ADDON</button>
+        <button type="button" class="tactile-btn chip-btn" id="themeBtn" onclick="toggleTheme()">DARK</button>
+        <button type="button" class="tactile-btn chip-btn" onclick="exportAddons()">EXPORT</button>
+        <button type="button" class="tactile-btn chip-btn" onclick="document.getElementById('importInput').click()">IMPORT</button>
+        <button type="button" class="tactile-btn primary btn-add-big" onclick="toggleForm()">+ ADDON</button>
         <input type="file" id="importInput" accept="application/json,.json" style="display:none" onchange="importAddons(event)" />
       </div>
     </div>
 
-    <div class="hero-card">
+    <div class="tactile-card hero-card">
       <div class="hero-top">
         <span>STREMIO ADDON REGISTRY</span>
         <span id="lastCheckLabel">READY</span>
@@ -529,7 +552,7 @@
     </div>
 
     <div class="split-grid">
-      <div class="mini-card">
+      <div class="tactile-card mini-card">
         <div class="mini-label">AVG LATENCY</div>
         <div class="mini-num" id="avgLatency">--</div>
       </div>
@@ -539,7 +562,7 @@
       </div>
     </div>
 
-    <div class="strip-card">
+    <div class="tactile-card strip-card">
       <div class="strip-head">
         <span>RECENT PROBE PULSE</span>
         <span id="pulseSummary">NO PINGS YET</span>
@@ -548,15 +571,15 @@
     </div>
 
     <div class="filter-row">
-      <button type="button" class="pill active" data-filter="ALL" onclick="setFilter('ALL', this)">ALL</button>
-      <button type="button" class="pill" data-filter="STREAMS" onclick="setFilter('STREAMS', this)">STREAMS</button>
-      <button type="button" class="pill" data-filter="SUBTITLES" onclick="setFilter('SUBTITLES', this)">SUBTITLES</button>
-      <button type="button" class="pill" data-filter="META" onclick="setFilter('META', this)">META</button>
-      <button type="button" class="pill" data-filter="OTHER" onclick="setFilter('OTHER', this)">OTHER</button>
+      <button type="button" class="tactile-btn pill active" data-filter="ALL" onclick="setFilter('ALL', this)">ALL</button>
+      <button type="button" class="tactile-btn pill" data-filter="STREAMS" onclick="setFilter('STREAMS', this)">STREAMS</button>
+      <button type="button" class="tactile-btn pill" data-filter="SUBTITLES" onclick="setFilter('SUBTITLES', this)">SUBTITLES</button>
+      <button type="button" class="tactile-btn pill" data-filter="META" onclick="setFilter('META', this)">META</button>
+      <button type="button" class="tactile-btn pill" data-filter="OTHER" onclick="setFilter('OTHER', this)">OTHER</button>
     </div>
 
-    <form class="form-card" id="addonForm" onsubmit="saveAddon(event)">
-      <input type="text" id="addonName" placeholder="Addon name (e.g. ShowFeb / OpenSubsV3)" required />
+    <form class="tactile-card form-card" id="addonForm" onsubmit="saveAddon(event)">
+      <input type="text" id="addonName" placeholder="Addon name (optional — auto-fills from URL/manifest)" />
       <input type="text" id="addonUrl" placeholder="https://your-addon.onrender.com or .../manifest.json" required />
       <div class="form-grid-2">
         <select id="addonType">
@@ -568,7 +591,7 @@
         <input type="text" id="addonHost" placeholder="Host (e.g. Render, CF)" />
       </div>
       <input type="text" id="addonNote" placeholder="Optional note (e.g. needs cookie or API key)" />
-      <button type="submit" class="btn-save">Save to Vault</button>
+      <button type="submit" class="tactile-btn primary btn-save" id="saveBtn">Save to Vault</button>
     </form>
 
     <div class="addon-list" id="addonList"></div>
@@ -578,9 +601,22 @@
 
   <script>
     const STORAGE_KEY = 'stremio_addon_vault_v1';
+    const THEME_KEY = 'stremio_addon_vault_theme';
     let addons = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     let currentFilter = 'ALL';
     let pulseHistory = [];
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem(THEME_KEY, theme);
+      const btn = document.getElementById('themeBtn');
+      if (btn) btn.textContent = theme === 'dark' ? 'LIGHT' : 'DARK';
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -603,6 +639,55 @@
       return manifestUrl.replace(/^https?:\/\//i, 'stremio://');
     }
 
+    function fallbackNameFromUrl(manifestUrl) {
+      try {
+        const parsed = new URL(manifestUrl);
+        const parts = parsed.pathname
+          .split('/')
+          .filter(Boolean)
+          .filter(seg => seg.toLowerCase() !== 'manifest.json');
+
+        const skipWords = new Set(['addon', 'stremio', 'v1', 'v2', 'v3', 'api', 'workers', 'pages', 'dev', 'com', 'org', 'net', 'io', 'app']);
+        for (let i = parts.length - 1; i >= 0; i--) {
+          const candidate = parts[i].replace(/[-_]+/g, ' ').trim();
+          if (candidate && !skipWords.has(candidate.toLowerCase()) && !candidate.includes('=')) {
+            return candidate.toUpperCase();
+          }
+        }
+
+        const hostParts = parsed.hostname.split('.').filter(p => !skipWords.has(p.toLowerCase()));
+        if (hostParts.length) {
+          return hostParts[0].replace(/[-_]+/g, ' ').toUpperCase();
+        }
+        return parsed.hostname.toUpperCase();
+      } catch {
+        return 'STREMIO ADDON';
+      }
+    }
+
+    async function resolveAddonName(manualName, manifestUrl) {
+      if (manualName && manualName.trim()) {
+        return { name: manualName.trim(), manifestTitle: null };
+      }
+
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 3500);
+        const res = await fetch(manifestUrl, { cache: 'no-store', signal: controller.signal });
+        clearTimeout(timer);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && typeof data.name === 'string' && data.name.trim()) {
+            return { name: data.name.trim(), manifestTitle: data.name.trim() };
+          }
+        }
+      } catch {
+        // Fallback to URL-derived name if manifest fetch fails or times out
+      }
+
+      return { name: fallbackNameFromUrl(manifestUrl), manifestTitle: null };
+    }
+
     function persist() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(addons));
       render();
@@ -612,7 +697,7 @@
       const form = document.getElementById('addonForm');
       form.classList.toggle('open');
       if (form.classList.contains('open')) {
-        document.getElementById('addonName').focus();
+        document.getElementById('addonUrl').focus();
       }
     }
 
@@ -623,16 +708,22 @@
       render();
     }
 
-    function saveAddon(e) {
+    async function saveAddon(e) {
       e.preventDefault();
-      const name = document.getElementById('addonName').value.trim();
+      const manualName = document.getElementById('addonName').value.trim();
       const rawUrl = document.getElementById('addonUrl').value.trim();
       const type = document.getElementById('addonType').value;
       const host = document.getElementById('addonHost').value.trim();
       const note = document.getElementById('addonNote').value.trim();
-      if (!name || !rawUrl) return;
+      if (!rawUrl) return;
+
+      const saveBtn = document.getElementById('saveBtn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Detecting name...';
 
       const manifestUrl = normalizeManifestUrl(rawUrl);
+      const { name, manifestTitle } = await resolveAddonName(manualName, manifestUrl);
+
       addons.unshift({
         id: Date.now(),
         name,
@@ -642,12 +733,14 @@
         note,
         status: 'UNTESTED',
         latencyMs: null,
-        addonMetaName: null,
+        addonMetaName: manifestTitle,
         lastChecked: null
       });
 
       e.target.reset();
       e.target.classList.remove('open');
+      saveBtn.disabled = false;
+      saveBtn.textContent = 'Save to Vault';
       persist();
       showToast(`Saved ${name}`);
     }
@@ -775,7 +868,7 @@
             if (existing.has(manifestUrl.toLowerCase())) return;
             addons.push({
               id: Date.now() + i + Math.floor(Math.random() * 999),
-              name: (entry.name || `Addon ${i + 1}`).trim(),
+              name: (entry.name || fallbackNameFromUrl(manifestUrl)).trim(),
               manifestUrl,
               type: entry.type || 'STREAMS',
               host: entry.host || '',
@@ -827,7 +920,7 @@
         : addons.filter(a => a.type === currentFilter);
 
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="empty-state">No Stremio addons in this view yet. Tap <strong>+ ADDON</strong> to store a manifest link.</div>`;
+        listEl.innerHTML = `<div class="tactile-card empty-state">No Stremio addons in this view yet. Tap <strong>+ ADDON</strong> to store a manifest link.</div>`;
         return;
       }
 
@@ -838,7 +931,7 @@
         const metaTitleText = item.addonMetaName ? `manifest: ${item.addonMetaName}` : '';
 
         return `
-          <div class="addon-card">
+          <div class="tactile-card addon-card">
             <div class="addon-top">
               <div class="addon-title">
                 <span>${escapeHtml(item.name)}</span>
@@ -860,10 +953,10 @@
             </div>
 
             <div class="addon-actions">
-              <button type="button" class="act-btn purple" onclick="checkAddon(${item.id})">TEST</button>
-              <button type="button" class="act-btn" onclick="copyText('${escapeAttr(item.manifestUrl)}', 'Copied manifest URL')">COPY URL</button>
-              <a class="act-btn" href="${escapeAttr(stremioUrl)}">STREMIO</a>
-              <button type="button" class="act-btn del" onclick="deleteAddon(${item.id})" title="Delete">✕</button>
+              <button type="button" class="tactile-btn primary act-btn" onclick="checkAddon(${item.id})">TEST</button>
+              <button type="button" class="tactile-btn act-btn" onclick="copyText('${escapeAttr(item.manifestUrl)}', 'Copied manifest URL')">COPY URL</button>
+              <a class="tactile-btn act-btn" href="${escapeAttr(stremioUrl)}">STREMIO</a>
+              <button type="button" class="tactile-btn act-btn del" onclick="deleteAddon(${item.id})" title="Delete">✕</button>
             </div>
           </div>
         `;
@@ -882,6 +975,7 @@
       return String(str).replaceAll('\\', '\\\\').replaceAll("'", "\\'");
     }
 
+    applyTheme(localStorage.getItem(THEME_KEY) || 'light');
     render();
   </script>
 </body>
