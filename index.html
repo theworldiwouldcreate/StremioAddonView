@@ -4,9 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AddonVault · Stremio</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#8b5cf6" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root,
     [data-theme="light"] {
@@ -178,6 +181,59 @@
       font-size: 0.68rem;
       padding: 0.44rem 0.72rem;
       border-radius: 12px;
+    }
+
+    .cloud-bar {
+      border-radius: var(--radius-md);
+      padding: 0.72rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .cloud-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 0;
+    }
+
+    .cloud-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .cloud-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .cloud-dot.connected {
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+    }
+
+    .cloud-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cloud-actions {
+      display: flex;
+      gap: 0.38rem;
+      flex-shrink: 0;
     }
 
     .full-add-bar {
@@ -636,6 +692,19 @@
       </div>
     </div>
 
+    <div class="tactile-card cloud-bar">
+      <div class="cloud-info">
+        <div class="cloud-title">
+          <span class="cloud-dot" id="cloudDot"></span>
+          <span id="cloudStatusTitle">GOOGLE DRIVE SYNC</span>
+        </div>
+        <div class="cloud-sub" id="cloudStatusSub">Stored privately in your own Google Drive</div>
+      </div>
+      <div class="cloud-actions" id="cloudActions">
+        <button type="button" class="tactile-btn primary chip-btn" onclick="connectGoogleDrive()">CONNECT</button>
+      </div>
+    </div>
+
     <button type="button" class="tactile-btn primary full-add-bar" onclick="toggleForm()">+ ADD ADDON</button>
 
     <form class="tactile-card form-card" id="addonForm" onsubmit="saveAddon(event)">
@@ -698,20 +767,20 @@
         <button type="button" class="tactile-btn primary chip-btn" onclick="createCatalog()">CREATE</button>
       </div>
 
-      <div class="filter-row" id="filterRow"></div>
-    </div>
+      <div class="filter-r    </div>
 
     <div class="addon-list" id="addonList"></div>
   </div>
 
   <div class="toast" id="toast"></div>
-
-  <script>
+    <script>
+    const GOOGLE_CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
+    const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
+    const DRIVE_FILE_NAME = 'addonvault-sync.json';
     const STORAGE_KEY = 'stremio_addon_vault_v1';
     const CATALOGS_KEY = 'stremio_addon_vault_catalogs_v1';
     const THEME_KEY = 'stremio_addon_vault_theme';
-
-    let addons = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+          let addons = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     let catalogs = JSON.parse(localStorage.getItem(CATALOGS_KEY) || '[]');
     let selectedFormCatalogs = new Set();
     let draftCardCatalogs = {};
@@ -719,6 +788,189 @@
     let activeFilter = { kind: 'ALL', value: 'ALL' };
     let pulseHistory = [];
 
+    let googleAccessToken = null;
+    let driveFileId = null;
+    let syncTimer = null;
+
+    function updateCloudUI(connected, subText) {
+      const dot = document.getElementById('cloudDot');
+      const title = document.getElementById('cloudStatusTitle');
+      const sub = document.getElementById('cloudStatusSub');
+      const actions = document.getElementById('cloudActions');
+
+      dot.classList.toggle('connected', connected);
+      title.textContent = connected ? 'DRIVE CONNECTED' : 'GOOGLE DRIVE SYNC';
+      sub.textContent = subText;
+
+      if (connected) {
+        actions.innerHTML = `
+          <button type="button" class="tactile-btn chip-btn" onclick="syncFromDrive()">PULL</button>
+          <button type="button" class="tactile-btn primary chip-btn" onclick="pushToDrive()">SYNC</button>
+          <button type="button" class="tactile-btn chip-btn" onclick="disconnectGoogleDrive()">OUT</button>
+        `;
+      } else {
+        actions.innerHTML = `
+          <button type="button" class="tactile-btn primary chip-btn" onclick="connectGoogleDrive()">CONNECT</button>
+        `;
+      }
+    }
+    function connectGoogleDrive() {
+      if (!GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID.startsWith('YOUR_GOOGLE_CLIENT_ID')) {
+        showToast('Add your Google Client ID in index.html first');
+        return;
+      }
+      if (!window.google || !google.accounts || !google.accounts.oauth2) {
+        showToast('Google sign-in script still loading...');
+        return;
+      }
+
+      const client = google.accounts.oauth2.initTokenClient({
+        client_id: GOOGLE_CLIENT_ID,
+        scope: DRIVE_SCOPE,
+        callback: async (tokenResponse) => {
+          if (tokenResponse.error || !tokenResponse.access_token) {
+            showToast('Google sign-in cancelled');
+            return;
+          }
+          googleAccessToken = tokenResponse.access_token;
+          updateCloudUI(true, 'Checking Drive backup...');
+          await syncFromDrive();
+        }
+      });
+
+      client.requestAccessToken({ prompt: 'consent' });
+    }
+
+    function disconnectGoogleDrive() {
+      if (googleAccessToken && window.google?.accounts?.oauth2) {
+        google.accounts.oauth2.revoke(googleAccessToken, () => {});
+      }
+      googleAccessToken = null;
+      driveFileId = null;
+      updateCloudUI(false, 'Disconnected · Local storage active');
+      showToast('Disconnected Google Drive');
+    }
+
+    async function findDriveVaultFile() {
+      const query = encodeURIComponent(`name='${DRIVE_FILE_NAME}' and trashed=false`);
+      const res = await fetch(
+        `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${query}&fields=files(id,name,modifiedTime)`,
+        { headers: { Authorization: `Bearer ${googleAccessToken}` } }
+      );
+      if (res.status === 401) {
+        googleAccessToken = null;
+        updateCloudUI(false, 'Session expired · Tap CONNECT');
+        throw new Error('Token expired');
+      }
+      const data = await res.json();
+      return data.files && data.files.length ? data.files[0] : null;
+    }
+    async function syncFromDrive() {
+      if (!googleAccessToken) return;
+      try {
+        updateCloudUI(true, 'Pulling from Google Drive...');
+        const file = await findDriveVaultFile();
+        if (!file) {
+          await pushToDrive();
+          return;
+        }
+
+        driveFileId = file.id;
+        const res = await fetch(
+          `https://www.googleapis.com/drive/v3/files/${driveFileId}?alt=media`,
+          { headers: { Authorization: `Bearer ${googleAccessToken}` } }
+        );
+        const cloudData = await res.json();
+        const cloudAddons = Array.isArray(cloudData?.addons) ? cloudData.addons : [];
+        const cloudCatalogs = Array.isArray(cloudData?.catalogs) ? cloudData.catalogs : [];
+
+        cloudCatalogs.forEach(c => addCatalogName(c));
+
+        const localByUrl = new Map(addons.map(a => [a.manifestUrl.toLowerCase(), a]));
+        cloudAddons.forEach(ca => {
+          if (!ca || !ca.manifestUrl) return;
+          const key = ca.manifestUrl.toLowerCase();
+          if (!localByUrl.has(key)) {
+            addons.push({
+              id: ca.id || Date.now() + Math.floor(Math.random() * 999),
+              name: ca.name || fallbackNameFromUrl(ca.manifestUrl),
+              manifestUrl: normalizeManifestUrl(ca.manifestUrl),
+              type: ca.type || 'STREAMS',
+              host: ca.host || '',
+              catalogs: Array.isArray(ca.catalogs) ? ca.catalogs : [],
+              note: ca.note || '',
+              status: ca.status || 'UNTESTED',
+              latencyMs: ca.latencyMs ?? null,
+              addonMetaName: ca.addonMetaName || null,
+              lastChecked: ca.lastChecked || null
+            });
+          }
+        });
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(addons));
+        localStorage.setItem(CATALOGS_KEY, JSON.stringify(catalogs));
+        render();
+                await pushToDrive();
+      } catch {
+        updateCloudUI(Boolean(googleAccessToken), 'Drive sync failed · Check connection');
+      }
+    }
+
+    async function pushToDrive() {
+      if (!googleAccessToken) return;
+      try {
+        const bodyContent = JSON.stringify({
+          updatedAt: new Date().toISOString(),
+          catalogs,
+          addons
+        });
+
+        if (!driveFileId) {
+          const existing = await findDriveVaultFile();
+          if (existing) driveFileId = existing.id;
+        }
+
+        const boundary = 'addonvault_boundary_987654';
+        const metadata = driveFileId
+          ? { name: DRIVE_FILE_NAME }
+          : { name: DRIVE_FILE_NAME, parents: ['appDataFolder'] };
+
+        const multipartBody =
+          `--${boundary}\r\n` +
+          `Content-Type: application/json; charset=UTF-8\r\n\r\n` +
+          `${JSON.stringify(metadata)}\r\n` +
+          `--${boundary}\r\n` +
+          `Content-Type: application/json\r\n\r\n` +
+          `${bodyContent}\r\n` +
+          `--${boundary}--`;
+        const endpoint = driveFileId
+          ? `https://www.googleapis.com/upload/drive/v3/files/${driveFileId}?uploadType=multipart`
+          : `https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart`;
+
+        const res = await fetch(endpoint, {
+          method: driveFileId ? 'PATCH' : 'POST',
+          headers: {
+            Authorization: `Bearer ${googleAccessToken}`,
+            'Content-Type': `multipart/related; boundary=${boundary}`
+          },
+          body: multipartBody
+        });
+
+        if (!res.ok) throw new Error('Upload failed');
+        const saved = await res.json();
+        driveFileId = saved.id || driveFileId;
+        const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        updateCloudUI(true, `Synced to Drive · ${time}`);
+      } catch {
+        updateCloudUI(Boolean(googleAccessToken), 'Sync error · Tap SYNC to retry');
+      }
+    }
+
+    function scheduleDriveSync() {
+      if (!googleAccessToken) return;
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => pushToDrive(), 900);
+    }
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
       localStorage.setItem(THEME_KEY, theme);
@@ -749,8 +1001,8 @@
     }
 
     function toStremioProtocol(manifestUrl) {
-      return manifestUrl.replace(/^https?:\/\//i, 'stremio://');    }
-
+      return manifestUrl.replace(/^https?:\/\//i, 'stremio://');
+    }
     function fallbackNameFromUrl(manifestUrl) {
       try {
         const parsed = new URL(manifestUrl);
@@ -798,12 +1050,12 @@
       return { name: fallbackNameFromUrl(manifestUrl), manifestTitle: null };
     }
 
-    function persist() {
+    function persist(syncCloud = true) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(addons));
       localStorage.setItem(CATALOGS_KEY, JSON.stringify(catalogs));
       render();
+      if (syncCloud) scheduleDriveSync();
     }
-
     function toggleForm() {
       const form = document.getElementById('addonForm');
       form.classList.toggle('open');
@@ -835,7 +1087,7 @@
       if (!created) return;
       input.value = '';
       document.getElementById('newCatalogRow').style.display = 'none';
-      persist();
+      persist(true);
       renderFormCatalogPicker();
       showToast(`Catalog ${created} created`);
     }
@@ -866,7 +1118,6 @@
       const cat = el.getAttribute('data-cat');
       if (cat) toggleFormCatalogChoice(cat);
     }
-
     function ensureCardDraft(id, existingCats = []) {
       if (!draftCardCatalogs[id]) {
         draftCardCatalogs[id] = new Set(existingCats);
@@ -911,7 +1162,7 @@
       item.catalogs = Array.from(draftSet);
       delete draftCardCatalogs[id];
       expandedIds.delete(id);
-      persist();
+      persist(true);
       showToast(`Updated ${item.name}`);
     }
 
@@ -937,7 +1188,6 @@
       }
       render();
     }
-
     async function saveAddon(e) {
       e.preventDefault();
       const manualName = document.getElementById('addonName').value.trim();
@@ -980,7 +1230,7 @@
       e.target.classList.remove('open');
       saveBtn.disabled = false;
       saveBtn.textContent = 'Save to Vault';
-      persist();
+      persist(true);
       showToast(`Saved ${name}`);
     }
 
@@ -988,7 +1238,7 @@
       expandedIds.delete(id);
       delete draftCardCatalogs[id];
       addons = addons.filter(a => a.id !== id);
-      persist();
+      persist(true);
       showToast('Removed addon');
     }
 
@@ -1018,7 +1268,6 @@
       if (pulseHistory.length > 16) pulseHistory.shift();
       renderPulse();
     }
-
     function renderPulse() {
       const container = document.getElementById('pulseBars');
       const summary = document.getElementById('pulseSummary');
@@ -1054,7 +1303,7 @@
           item.latencyMs = ms;
           item.lastChecked = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
           recordPulse(false, ms);
-          persist();
+          persist(false);
           return;
         }
 
@@ -1064,14 +1313,14 @@
         item.status = ms > 2500 ? 'COLD' : 'ACTIVE';
         item.lastChecked = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         recordPulse(true, ms);
-        persist();
+        persist(false);
       } catch {
         const ms = Math.round(performance.now() - start);
         item.status = 'DOWN';
         item.latencyMs = ms;
         item.lastChecked = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         recordPulse(false, ms);
-        persist();
+        persist(false);
       }
     }
 
@@ -1082,7 +1331,6 @@
       document.getElementById('lastCheckLabel').textContent = 'UPDATED NOW';
       showToast('Health check complete');
     }
-
     function exportVault() {
       const payload = { catalogs, addons };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -1137,7 +1385,7 @@
             added++;
           });
 
-          persist();
+          persist(true);
           showToast(`Imported ${added} addon(s)`);
         } catch {
           showToast('Invalid JSON file');
@@ -1146,9 +1394,7 @@
         }
       };
       reader.readAsText(file);
-    }
-
-    function statusClass(status) {
+    }    function statusClass(status) {
       if (status === 'ACTIVE') return 'ok';
       if (status === 'COLD' || status === 'CHECKING') return 'warn';
       if (status === 'DOWN') return 'bad';
@@ -1185,7 +1431,6 @@
           </button>
         `;
       });
-
       types.forEach(t => {
         const count = addons.filter(a => a.type === t).length;
         const isAct = activeFilter.kind === 'TYPE' && activeFilter.value === t ? 'active' : '';
@@ -1208,7 +1453,6 @@
       }
       return addons;
     }
-
     function render() {
       updateStats();
       renderPulse();
@@ -1276,7 +1520,7 @@
 
             <div class="addon-meta">
               <span>${latencyText} · ${checkedText}</span>
-                         <span>${escapeHtml(metaTitleText)}</span>
+              <span>${escapeHtml(metaTitleText)}</span>
             </div>
 
             <div class="addon-actions">
@@ -1289,7 +1533,6 @@
         `;
       }).join('');
     }
-
     function escapeHtml(str = '') {
       return String(str)
         .replaceAll('&', '&amp;')
@@ -1305,11 +1548,17 @@
         .replaceAll("'", '&#39;');
     }
 
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+
     applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
     render();
   </script>
 </body>
 </html>
 
-              
-   
+
+        
