@@ -180,7 +180,6 @@
       border-radius: 12px;
     }
 
-    /* Full-width symmetrical + ADDON bar */
     .full-add-bar {
       width: 100%;
       padding: 0.85rem 1.1rem;
@@ -311,6 +310,34 @@
     .bar-tick.slow { background: #a855f7; }
     .bar-tick.fail { background: var(--bad); }
 
+    /* Catalogs & Filters */
+    .catalog-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .catalog-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .new-cat-row {
+      display: flex;
+      gap: 0.45rem;
+    }
+
     .filter-row {
       display: flex;
       gap: 0.45rem;
@@ -323,10 +350,18 @@
       padding: 0.42rem 0.78rem;
       border-radius: 12px;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .pill.cat-pill {
+      border-style: dashed;
     }
 
     .pill.active {
       background: var(--purple);
+      border-style: solid;
       border-color: var(--purple-bright);
       border-top-color: rgba(255, 255, 255, 0.35);
       color: #ffffff;
@@ -336,6 +371,19 @@
     .pill.active:active {
       transform: translateY(3px);
       box-shadow: 0 1px 0 var(--purple-dark);
+    }
+
+    .pill-count {
+      font-size: 0.62rem;
+      padding: 0.06rem 0.36rem;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .pill.active .pill-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
     }
 
     .form-card {
@@ -371,6 +419,30 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 0.5rem;
+    }
+
+    .cat-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .cat-choice {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.32rem 0.62rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .cat-choice.selected {
+      background: var(--purple);
+      border-color: var(--purple-bright);
+      color: #ffffff;
     }
 
     .btn-save {
@@ -422,6 +494,11 @@
       font-weight: 700;
     }
 
+    .tag-pill.cat-tag {
+      background: var(--purple);
+      color: #ffffff;
+    }
+
     .status-pill {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.66rem;
@@ -437,7 +514,6 @@
     .status-pill.warn { background: var(--warn-bg); color: var(--warn); }
     .status-pill.bad { background: var(--bad-bg); color: var(--bad); }
 
-    /* Collapsible manifest drawer */
     .manifest-drawer {
       display: none;
       flex-direction: column;
@@ -545,9 +621,9 @@
       </div>
       <div class="top-btns">
         <button type="button" class="tactile-btn chip-btn" id="themeBtn" onclick="toggleTheme()">LIGHT</button>
-        <button type="button" class="tactile-btn chip-btn" onclick="exportAddons()">EXPORT</button>
+        <button type="button" class="tactile-btn chip-btn" onclick="exportVault()">EXPORT</button>
         <button type="button" class="tactile-btn chip-btn" onclick="document.getElementById('importInput').click()">IMPORT</button>
-        <input type="file" id="importInput" accept="application/json,.json" style="display:none" onchange="importAddons(event)" />
+        <input type="file" id="importInput" accept="application/json,.json" style="display:none" onchange="importVault(event)" />
       </div>
     </div>
 
@@ -565,6 +641,11 @@
         </select>
         <input type="text" id="addonHost" placeholder="Host (e.g. Render, CF)" />
       </div>
+      <div>
+        <div class="section-kicker" style="margin-bottom:0.35rem;">Assign to Custom Catalogs (optional)</div>
+        <div class="cat-picker" id="formCatalogPicker"></div>
+      </div>
+      <input type="text" id="newCatInline" placeholder="Or type a new catalog name (e.g. FEBBOX, SHOWBOX)" />
       <input type="text" id="addonNote" placeholder="Optional note (e.g. needs cookie or API key)" />
       <button type="submit" class="tactile-btn primary btn-save" id="saveBtn">Save to Vault</button>
     </form>
@@ -575,7 +656,7 @@
         <span id="lastCheckLabel">READY</span>
       </div>
       <div class="hero-big"><span id="activeCount">0</span>/<span id="totalCount">0</span></div>
-      <div class="hero-sub" id="heroSub">Tap any card to expand link · Test status before opening Stremio</div>
+      <div class="hero-sub" id="heroSub">Tap any catalog to filter · Tap card header to expand URL</div>
     </div>
 
     <div class="split-grid">
@@ -597,12 +678,18 @@
       <div class="bar-strip" id="pulseBars"></div>
     </div>
 
-    <div class="filter-row">
-      <button type="button" class="tactile-btn pill active" data-filter="ALL" onclick="setFilter('ALL', this)">ALL</button>
-      <button type="button" class="tactile-btn pill" data-filter="STREAMS" onclick="setFilter('STREAMS', this)">STREAMS</button>
-      <button type="button" class="tactile-btn pill" data-filter="SUBTITLES" onclick="setFilter('SUBTITLES', this)">SUBTITLES</button>
-      <button type="button" class="tactile-btn pill" data-filter="META" onclick="setFilter('META', this)">META</button>
-      <button type="button" class="tactile-btn pill" data-filter="OTHER" onclick="setFilter('OTHER', this)">OTHER</button>
+    <div class="catalog-section">
+      <div class="catalog-header-row">
+        <span class="section-kicker">MY CATALOGS & TYPES</span>
+        <button type="button" class="tactile-btn chip-btn" onclick="toggleNewCatalogRow()">+ CATALOG</button>
+      </div>
+
+      <div class="new-cat-row" id="newCatalogRow" style="display:none;">
+        <input type="text" id="catalogInput" placeholder="Catalog name (e.g. FEBBOX or SHOWBOX)" />
+        <button type="button" class="tactile-btn primary chip-btn" onclick="createCatalog()">CREATE</button>
+      </div>
+
+      <div class="filter-row" id="filterRow"></div>
     </div>
 
     <div class="addon-list" id="addonList"></div>
@@ -612,10 +699,14 @@
 
   <script>
     const STORAGE_KEY = 'stremio_addon_vault_v1';
+    const CATALOGS_KEY = 'stremio_addon_vault_catalogs_v1';
     const THEME_KEY = 'stremio_addon_vault_theme';
+
     let addons = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    let catalogs = JSON.parse(localStorage.getItem(CATALOGS_KEY) || '[]');
+    let selectedFormCatalogs = new Set();
     let expandedIds = new Set();
-    let currentFilter = 'ALL';
+    let activeFilter = { kind: 'ALL', value: 'ALL' };
     let pulseHistory = [];
 
     function applyTheme(theme) {
@@ -700,15 +791,71 @@
 
     function persist() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(addons));
+      localStorage.setItem(CATALOGS_KEY, JSON.stringify(catalogs));
       render();
     }
 
     function toggleForm() {
       const form = document.getElementById('addonForm');
       form.classList.toggle('open');
+      renderFormCatalogPicker();
       if (form.classList.contains('open')) {
         document.getElementById('addonUrl').focus();
       }
+    }
+
+    function toggleNewCatalogRow() {
+      const row = document.getElementById('newCatalogRow');
+      const open = row.style.display === 'none';
+      row.style.display = open ? 'flex' : 'none';
+      if (open) document.getElementById('catalogInput').focus();
+    }
+
+    function addCatalogName(raw) {
+      const clean = String(raw || '').trim().toUpperCase();
+      if (!clean) return null;
+      if (!catalogs.includes(clean)) {
+        catalogs.push(clean);
+      }
+      return clean;
+    }
+
+    function createCatalog() {
+      const input = document.getElementById('catalogInput');
+      const created = addCatalogName(input.value);
+      if (!created) return;
+      input.value = '';
+      document.getElementById('newCatalogRow').style.display = 'none';
+      persist();
+      renderFormCatalogPicker();
+      showToast(`Catalog ${created} created`);
+    }
+
+    function toggleFormCatalogChoice(cat) {
+      if (selectedFormCatalogs.has(cat)) {
+        selectedFormCatalogs.delete(cat);
+      } else {
+        selectedFormCatalogs.add(cat);
+      }
+      renderFormCatalogPicker();
+    }
+
+    function renderFormCatalogPicker() {
+      const picker = document.getElementById('formCatalogPicker');
+      if (!picker) return;
+      if (!catalogs.length) {
+        picker.innerHTML = `<span class="expand-hint">No custom catalogs yet — type one below or tap + CATALOG.</span>`;
+        return;
+      }
+      picker.innerHTML = catalogs.map(cat => {
+        const sel = selectedFormCatalogs.has(cat) ? 'selected' : '';
+        return `<button type="button" class="cat-choice ${sel}" onclick="toggleFormCatalogChoice('${escapeAttr(cat)}')">${escapeHtml(cat)}</button>`;
+      }).join('');
+    }
+
+    function selectFilter(kind, value) {
+      activeFilter = { kind, value };
+      render();
     }
 
     function toggleExpand(id) {
@@ -721,21 +868,21 @@
       if (card) card.classList.toggle('expanded', expandedIds.has(id));
     }
 
-    function setFilter(filter, btn) {
-      currentFilter = filter;
-      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      render();
-    }
-
     async function saveAddon(e) {
       e.preventDefault();
       const manualName = document.getElementById('addonName').value.trim();
       const rawUrl = document.getElementById('addonUrl').value.trim();
       const type = document.getElementById('addonType').value;
       const host = document.getElementById('addonHost').value.trim();
+      const inlineCat = document.getElementById('newCatInline').value.trim();
       const note = document.getElementById('addonNote').value.trim();
       if (!rawUrl) return;
+
+      const chosenCatalogs = new Set(selectedFormCatalogs);
+      if (inlineCat) {
+        const addedCat = addCatalogName(inlineCat);
+        if (addedCat) chosenCatalogs.add(addedCat);
+      }
 
       const saveBtn = document.getElementById('saveBtn');
       saveBtn.disabled = true;
@@ -750,6 +897,7 @@
         manifestUrl,
         type,
         host,
+        catalogs: Array.from(chosenCatalogs),
         note,
         status: 'UNTESTED',
         latencyMs: null,
@@ -757,6 +905,7 @@
         lastChecked: null
       });
 
+      selectedFormCatalogs.clear();
       e.target.reset();
       e.target.classList.remove('open');
       saveBtn.disabled = false;
@@ -857,8 +1006,9 @@
       showToast('Health check complete');
     }
 
-    function exportAddons() {
-      const blob = new Blob([JSON.stringify(addons, null, 2)], { type: 'application/json' });
+    function exportVault() {
+      const payload = { catalogs, addons };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -867,32 +1017,39 @@
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      showToast('Exported JSON');
+      showToast('Exported vault & catalogs');
     }
 
-    function importAddons(event) {
+    function importVault(event) {
       const file = event.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         try {
           const parsed = JSON.parse(String(reader.result || '[]'));
-          const list = Array.isArray(parsed) ? parsed : parsed.addons;
-          if (!Array.isArray(list)) throw new Error('Invalid structure');
+          const rawList = Array.isArray(parsed) ? parsed : (parsed.addons || []);
+          const rawCatalogs = Array.isArray(parsed?.catalogs) ? parsed.catalogs : [];
+          if (!Array.isArray(rawList)) throw new Error('Invalid structure');
+
+          rawCatalogs.forEach(c => addCatalogName(c));
 
           const existing = new Set(addons.map(a => a.manifestUrl.toLowerCase()));
           let added = 0;
 
-          list.forEach((entry, i) => {
+          rawList.forEach((entry, i) => {
             if (!entry || (typeof entry.manifestUrl !== 'string' && typeof entry.url !== 'string')) return;
             const manifestUrl = normalizeManifestUrl(entry.manifestUrl || entry.url);
             if (existing.has(manifestUrl.toLowerCase())) return;
+            const entryCats = Array.isArray(entry.catalogs)
+              ? entry.catalogs.map(c => addCatalogName(c)).filter(Boolean)
+              : [];
             addons.push({
               id: Date.now() + i + Math.floor(Math.random() * 999),
               name: (entry.name || fallbackNameFromUrl(manifestUrl)).trim(),
               manifestUrl,
               type: entry.type || 'STREAMS',
               host: entry.host || '',
+              catalogs: entryCats,
               note: entry.note || '',
               status: 'UNTESTED',
               latencyMs: null,
@@ -931,17 +1088,64 @@
         : '--';
     }
 
+    function renderFilters() {
+      const row = document.getElementById('filterRow');
+      const types = ['STREAMS', 'SUBTITLES', 'META', 'OTHER'];
+
+      const allActive = activeFilter.kind === 'ALL' ? 'active' : '';
+      let html = `
+        <button type="button" class="tactile-btn pill ${allActive}" onclick="selectFilter('ALL', 'ALL')">
+          ALL <span class="pill-count">${addons.length}</span>
+        </button>
+      `;
+
+      catalogs.forEach(cat => {
+        const count = addons.filter(a => Array.isArray(a.catalogs) && a.catalogs.includes(cat)).length;
+        const isAct = activeFilter.kind === 'CATALOG' && activeFilter.value === cat ? 'active' : '';
+        html += `
+          <button type="button" class="tactile-btn pill cat-pill ${isAct}" onclick="selectFilter('CATALOG', '${escapeAttr(cat)}')">
+            ${escapeHtml(cat)} <span class="pill-count">${count}</span>
+          </button>
+        `;
+      });
+
+      types.forEach(t => {
+        const count = addons.filter(a => a.type === t).length;
+        const isAct = activeFilter.kind === 'TYPE' && activeFilter.value === t ? 'active' : '';
+        html += `
+          <button type="button" class="tactile-btn pill ${isAct}" onclick="selectFilter('TYPE', '${t}')">
+            ${t} <span class="pill-count">${count}</span>
+          </button>
+        `;
+      });
+
+      row.innerHTML = html;
+    }
+
+    function getFilteredAddons() {
+      if (activeFilter.kind === 'CATALOG') {
+        return addons.filter(a => Array.isArray(a.catalogs) && a.catalogs.includes(activeFilter.value));
+      }
+      if (activeFilter.kind === 'TYPE') {
+        return addons.filter(a => a.type === activeFilter.value);
+      }
+      return addons;
+    }
+
     function render() {
       updateStats();
       renderPulse();
+      renderFilters();
+      renderFormCatalogPicker();
 
       const listEl = document.getElementById('addonList');
-      const filtered = currentFilter === 'ALL'
-        ? addons
-        : addons.filter(a => a.type === currentFilter);
+      const filtered = getFilteredAddons();
 
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="tactile-card empty-state">No Stremio addons in this view yet. Tap <strong>+ ADD ADDON</strong> above to store a manifest link.</div>`;
+        const label = activeFilter.kind === 'CATALOG'
+          ? `catalog <strong>${escapeHtml(activeFilter.value)}</strong>`
+          : 'this view';
+        listEl.innerHTML = `<div class="tactile-card empty-state">No Stremio addons in ${label} yet. Tap <strong>+ ADD ADDON</strong> above to store a link.</div>`;
         return;
       }
 
@@ -951,6 +1155,7 @@
         const checkedText = item.lastChecked ? `checked ${item.lastChecked}` : 'never checked';
         const metaTitleText = item.addonMetaName ? `manifest: ${item.addonMetaName}` : '';
         const isExpanded = expandedIds.has(item.id);
+        const itemCats = Array.isArray(item.catalogs) ? item.catalogs : [];
 
         return `
           <div class="tactile-card addon-card ${isExpanded ? 'expanded' : ''}" id="addon-card-${item.id}">
@@ -960,6 +1165,7 @@
                   <span>${escapeHtml(item.name)}</span>
                   <span class="tag-pill">${escapeHtml(item.type)}</span>
                   ${item.host ? `<span class="tag-pill">${escapeHtml(item.host)}</span>` : ''}
+                  ${itemCats.map(c => `<span class="tag-pill cat-tag">${escapeHtml(c)}</span>`).join('')}
                 </div>
                 <div class="expand-hint">${isExpanded ? 'Tap header to hide link' : 'Tap header to show manifest URL'}</div>
               </div>
