@@ -910,6 +910,8 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(addons));
         localStorage.setItem(CATALOGS_KEY, JSON.stringify(catalogs));
         render();
+        const GOOGLE_CLIENT_ID = '58938873481-bt8bpl314d67siehq59ea1ed0t40oj6a.apps.googleusercontent.com';
+        
                 await pushToDrive();
       } catch {
         updateCloudUI(Boolean(googleAccessToken), 'Drive sync failed · Check connection');
