@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#8b5cf6" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root,
     [data-theme="light"] {
@@ -26,119 +26,161 @@
       --depth-card: #c7b6eb;
       --depth-btn: #c8bae8;
       --ok: #15803d;
-      --ok-soft: rgba(21, 128, 61, 0.12);
+      --ok-bg: rgba(21, 128, 61, 0.12);
       --warn: #b45309;
-      --warn-soft: rgba(180, 83, 9, 0.12);
+      --warn-bg: rgba(180, 83, 9, 0.14);
       --bad: #be123c;
-      --bad-soft: rgba(190, 18, 60, 0.12);
-      --shadow-card: 0 5px 0 var(--depth-card), 0 12px 24px rgba(59, 28, 122, 0.11), inset 0 1px 0 var(--edge-light);
-      --shadow-btn: 0 4px 0 var(--depth-btn), 0 8px 16px rgba(59, 28, 122, 0.12), inset 0 1px 0 var(--edge-light);
-      --shadow-purple: 0 5px 0 var(--purple-dark), 0 12px 22px rgba(109, 40, 217, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      --radius-xl: 24px;
-      --radius-lg: 20px;
+      --bad-bg: rgba(190, 18, 60, 0.12);
+      --radius-lg: 22px;
       --radius-md: 16px;
       --radius-sm: 12px;
     }
 
     [data-theme="dark"] {
-      --bg: #07050c;
-      --surface: #120d1d;
-      --surface-soft: #191228;
-      --ink: #f5f2fc;
-      --muted: #9e91ba;
+      --bg: #0c0914;
+      --surface: #171226;
+      --surface-soft: #1f1833;
+      --ink: #f6f2ff;
+      --muted: #a295c4;
       --purple: #8b5cf6;
-      --purple-bright: #a78bfa;
-      --purple-dark: #4c1d95;
+      --purple-bright: #9f7aea;
+      --purple-dark: #5b21b6;
       --purple-soft: rgba(139, 92, 246, 0.18);
-      --border: #2c2144;
+      --border: #332754;
       --edge-light: rgba(255, 255, 255, 0.08);
-      --depth-card: #050308;
-      --depth-btn: #06040a;
-      --ok: #34d399;
-      --ok-soft: rgba(52, 211, 153, 0.15);
+      --depth-card: #06040a;
+      --depth-btn: #07050c;
+      --ok: #4ade80;
+      --ok-bg: rgba(74, 222, 128, 0.14);
       --warn: #fbbf24;
-      --warn-soft: rgba(251, 191, 36, 0.15);
+      --warn-bg: rgba(251, 191, 36, 0.15);
       --bad: #fb7185;
-      --bad-soft: rgba(251, 113, 133, 0.15);
-      --shadow-card: 0 5px 0 var(--depth-card), 0 14px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 var(--edge-light);
-      --shadow-btn: 0 4px 0 var(--depth-btn), 0 8px 16px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--edge-light);
-      --shadow-purple: 0 5px 0 var(--purple-dark), 0 14px 24px rgba(139, 92, 246, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      --bad-bg: rgba(251, 113, 133, 0.15);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
     }
 
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
       min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-      transition: background 0.2s ease, color 0.2s ease;
+      background:
+        radial-gradient(circle at top right, rgba(139, 92, 246, 0.16), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(109, 40, 217, 0.12), transparent 42%),
+        var(--bg);
+      color: var(--ink);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 1.15rem 0.95rem 3.5rem;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .app {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 1.25rem 1rem 4rem;
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
     }
 
-    .topbar {
+    .tactile-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-top-color: var(--edge-light);
+      box-shadow:
+        0 5px 0 var(--depth-card),
+        0 10px 20px rgba(22, 16, 36, 0.14);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tactile-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      border-top-color: var(--edge-light);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 4px 0 var(--depth-btn);
+      cursor: pointer;
+      transition: transform 0.09s ease, box-shadow 0.09s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tactile-btn:hover {
+      border-color: var(--purple);
+      color: var(--purple);
+    }
+
+    .tactile-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--depth-btn);
+    }
+
+    .tactile-btn.primary {
+      background: var(--purple);
+      border-color: var(--purple-bright);
+      border-top-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      box-shadow: 0 5px 0 var(--purple-dark);
+    }
+
+    .tactile-btn.primary:hover {
+      background: var(--purple-bright);
+      color: #ffffff;
+    }
+
+    .tactile-btn.primary:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--purple-dark);
+    }
+
+    .header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 1.1rem;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.55rem;
     }
 
     .brand-dot {
-      width: 15px;
-      height: 15px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       background: var(--purple);
-      box-shadow: 0 0 14px var(--purple);
+      box-shadow: 0 2px 0 var(--purple-dark), 0 0 0 4px var(--purple-soft);
     }
 
     .brand-name {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      flex-wrap: wrap;
-    }
-
-    .pill-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 0.52rem 0.95rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
+      font-size: 1.2rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: var(--shadow-btn);
-      transition: transform 0.1s ease, border-color 0.15s ease;
+      letter-spacing: -0.02em;
     }
 
-    .pill-btn:hover { transform: translateY(-1px); border-color: var(--purple); }
-    .pill-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--depth-btn); }
+    .brand-name span {
+      color: var(--purple);
+    }
+
+    .top-btns {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .chip-btn {
+      font-size: 0.68rem;
+      padding: 0.44rem 0.72rem;
+      border-radius: 12px;
+    }
 
     .full-add-bar {
       width: 100%;
@@ -149,562 +191,529 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
-
-    .btn-purple {
-      appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: linear-gradient(180deg, var(--purple-bright) 0%, var(--purple) 100%);
-      color: #ffffff;
-      font-weight: 800;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: var(--shadow-purple);
-      transition: transform 0.1s ease, filter 0.15s ease;
-    }
-
-    .btn-purple:hover { filter: brightness(1.06); transform: translateY(-1px); }
-    .btn-purple:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--purple-dark); }
 
     .hero-card {
-      background: linear-gradient(160deg, var(--surface-soft) 0%, var(--surface) 100%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      padding: 1.5rem 1.6rem 1.4rem;
-      box-shadow: var(--shadow-card);
-      margin-top: 1rem;
-      margin-bottom: 1rem;
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
     }
 
     .hero-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-    }
-
-    .eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .live-pill {
-      display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
+      color: var(--muted);
       text-transform: uppercase;
-      color: var(--purple-bright);
     }
 
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--purple);
-      box-shadow: 0 0 8px var(--purple);
-    }
-
-    .hero-metric {
-      font-size: clamp(2.4rem, 6vw, 3.6rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
+    .hero-big {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 3rem;
+      font-weight: 700;
       line-height: 1.05;
-      margin-top: 0.55rem;
-      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-big span {
+      color: var(--purple);
     }
 
     .hero-sub {
-      margin-top: 0.5rem;
+      font-size: 0.78rem;
       color: var(--muted);
-      font-size: 0.92rem;
     }
 
-    .bento-row {
+    .split-grid {
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 1rem;
-      margin-bottom: 1rem;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 0.75rem;
     }
 
-    .tile {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.35rem 1.4rem;
-      box-shadow: var(--shadow-card);
+    .mini-card {
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 176px;
+      gap: 0.45rem;
     }
 
-    .tile-value {
-      font-size: clamp(2rem, 4.5vw, 2.75rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-top: 0.75rem;
-      font-variant-numeric: tabular-nums;
+    .mini-card.accent {
+      background: var(--purple);
+      border-color: var(--purple-bright);
+      border-top-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      box-shadow: 0 5px 0 var(--purple-dark), 0 10px 20px rgba(22, 16, 36, 0.16);
+      cursor: pointer;
     }
 
-    .ping-mega-btn {
-      width: 100%;
-      height: 100%;
-      min-height: 132px;
-      border-radius: var(--radius-lg);
-      font-size: clamp(1.35rem, 3.2vw, 1.85rem);
-      letter-spacing: 0.05em;
-      line-height: 1.08;
+    .mini-card.accent:hover {
+      background: var(--purple-bright);
+    }
+
+    .mini-card.accent:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--purple-dark);
+    }
+
+    .mini-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      opacity: 0.82;
+    }
+
+    .mini-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .strip-card {
+      border-radius: var(--radius-md);
+      padding: 0.8rem 0.95rem;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 1rem;
+      flex-direction: column;
+      gap: 0.55rem;
     }
 
-    .pulse-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.15rem 1.35rem;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 1.5rem;
-    }
-
-    .pulse-head {
+    .strip-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.85rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .bar-strip {
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      align-items: end;
+      gap: 4px;
+      height: 34px;
+    }
+
+    .bar-tick {
+      border-radius: 4px 4px 0 0;
+      background: var(--purple-soft);
+      min-height: 6px;
+      transition: height 0.25s ease, background 0.25s ease;
+    }
+
+    .bar-tick.live { background: var(--purple); }
+    .bar-tick.slow { background: #a855f7; }
+    .bar-tick.fail { background: var(--bad); }
+
+    .catalog-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .catalog-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .new-cat-row {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 5px;
+    }
+
+    .pill {
+      font-size: 0.7rem;
+      padding: 0.42rem 0.78rem;
+      border-radius: 12px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .pill.cat-pill {
+      border-style: dashed;
+    }
+
+    .pill.active {
+      background: var(--purple);
+      border-style: solid;
+      border-color: var(--purple-bright);
+      border-top-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--purple-dark);
+    }
+
+    .pill.active:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--purple-dark);
+    }
+
+    .pill-count {
+      font-size: 0.62rem;
+      padding: 0.06rem 0.36rem;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .pill.active .pill-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .form-card {
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .form-card.open {
+      display: flex;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.75rem;
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      outline: none;
+      box-shadow: inset 0 2px 4px rgba(22, 16, 36, 0.12);
+    }
+
+    input:focus, select:focus {
+      border-color: var(--purple);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .cat-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .cat-choice {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.32rem 0.62rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .cat-choice.selected {
+      background: var(--purple);
+      border-color: var(--purple-bright);
+      color: #ffffff;
+    }
+
+    .btn-save {
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .addon-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .addon-card {
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .addon-header-click {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .addon-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .tag-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      padding: 0.18rem 0.5rem;
+      border-radius: 8px;
+      background: var(--purple-soft);
+      color: var(--purple);
+      font-weight: 700;
+    }
+
+    .tag-pill.cat-tag {
+      background: var(--purple);
+      color: #ffffff;
+    }
+
+    .status-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 0.24rem 0.58rem;
+      border-radius: 8px;
+      background: var(--purple-soft);
+      color: var(--purple);
+      white-space: nowrap;
+    }
+
+    .status-pill.ok { background: var(--ok-bg); color: var(--ok); }
+    .status-pill.warn { background: var(--warn-bg); color: var(--warn); }
+    .status-pill.bad { background: var(--bad-bg); color: var(--bad); }
+
+    .manifest-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 0.55rem;
+      padding-top: 0.25rem;
+    }
+
+    .addon-card.expanded .manifest-drawer {
+      display: flex;
+    }
+
+    .locked-url-box {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      color: var(--purple);
+      background: var(--surface-soft);
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.7rem;
+      word-break: break-all;
+      cursor: pointer;
+      box-shadow: inset 0 2px 4px rgba(22, 16, 36, 0.08);
+    }
+
+    .locked-url-box:hover {
+      background: var(--purple-soft);
+    }
+
+    .inline-edit-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .expand-hint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      color: var(--muted);
+    }
+
+    .addon-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
       gap: 0.5rem;
       flex-wrap: wrap;
     }
 
-    .pulse-bars {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
+    .addon-actions {
+      display: flex;
       gap: 0.45rem;
-      align-items: center;
-    }
-
-    .pulse-bar {
-      height: 10px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      transition: transform 0.15s ease;
-    }
-
-    .pulse-bar.ok { background: var(--ok); border-color: var(--ok); box-shadow: 0 0 8px var(--ok-soft); }
-    .pulse-bar.warn { background: var(--warn); border-color: var(--warn); }
-    .pulse-bar.bad { background: var(--bad); border-color: var(--bad); }
-
-    .section-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 0.85rem;
       flex-wrap: wrap;
+      padding-bottom: 2px;
     }
 
-    .small-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 0.42rem 0.85rem;
-      font-family: 'JetBrains Mono', monospace;
+    .act-btn {
       font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: var(--shadow-btn);
-    }
-
-    .small-btn:hover { border-color: var(--purple); }
-    .small-btn.active { background: var(--purple); color: #fff; border-color: var(--purple); }
-    .small-btn.danger:hover { border-color: var(--bad); color: var(--bad); }
-
-    .catalog-strip {
-      display: flex;
-      gap: 0.55rem;
-      overflow-x: auto;
-      padding-bottom: 0.55rem;
-      margin-bottom: 1.25rem;
-      scrollbar-width: thin;
-    }
-
-    .cat-chip {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 0.5rem 0.9rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      box-shadow: var(--shadow-btn);
+      padding: 0.45rem 0.7rem;
+      border-radius: 10px;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.25rem;
     }
 
-    .cat-chip.active {
-      background: var(--purple);
-      color: #fff;
-      border-color: var(--purple);
-      box-shadow: var(--shadow-purple);
+    .act-btn.del {
+      margin-left: auto;
+      color: var(--bad);
     }
-
-    .cat-count {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      opacity: 0.8;
-    }
-
-    .addons-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-    }
-
-    .addon-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.2rem 1.25rem;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-    }
-
-    .addon-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.6rem;
-      cursor: pointer;
-    }
-
-    .addon-title { font-weight: 700; font-size: 1.02rem; line-height: 1.3; }
-    .addon-url {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--muted);
-      word-break: break-all;
-      margin-top: 0.2rem;
-    }
-
-    .badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.66rem;
-      font-weight: 700;
-      padding: 0.25rem 0.55rem;
-      border-radius: 999px;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .badge.ok { background: var(--ok-soft); color: var(--ok); }
-    .badge.warn { background: var(--warn-soft); color: var(--warn); }
-    .badge.bad { background: var(--bad-soft); color: var(--bad); }
-    .badge.idle { background: var(--purple-soft); color: var(--purple-bright); }
-
-    .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-    .tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      padding: 0.2rem 0.5rem;
-      border-radius: 8px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-
-    .addon-note { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
-    .addon-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: auto; padding-top: 0.25rem; }
 
     .empty-state {
-      grid-column: 1 / -1;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius-lg);
-      padding: 2.2rem 1.5rem;
+      border-radius: var(--radius-md);
+      padding: 1.8rem 1rem;
       text-align: center;
       color: var(--muted);
+      font-size: 0.82rem;
     }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 3, 10, 0.72);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      width: 100%;
-      max-width: 520px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      padding: 1.4rem;
-      box-shadow: var(--shadow-card);
-    }
-
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
-    .modal-title { font-size: 1.1rem; font-weight: 800; }
-
-    .field { margin-bottom: 0.9rem; }
-    .field label {
-      display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.35rem;
-    }
-
-    .field input, .field select, .field textarea {
-      width: 100%;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--ink);
-      border-radius: var(--radius-sm);
-      padding: 0.65rem 0.75rem;
-      font-family: inherit;
-      font-size: 0.9rem;
-    }
-
-    .field textarea { min-height: 72px; resize: vertical; }
-
-    .check-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.45rem;
-      max-height: 200px;
-      overflow-y: auto;
-      padding: 0.25rem;
-    }
-
-    .check-item {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.84rem;
-      padding: 0.4rem 0.55rem;
-      border-radius: 10px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      cursor: pointer;
-    }
-
-    .modal-footer { display: flex; justify-content: flex-end; gap: 0.55rem; margin-top: 1.1rem; }
 
     .toast {
       position: fixed;
-      bottom: 1.2rem;
+      bottom: 1.1rem;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: var(--ink);
-      color: var(--bg);
-      padding: 0.6rem 1.05rem;
+      color: var(--surface);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 0.58rem 1.05rem;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 100;
-      max-width: 90vw;
-      text-align: center;
+      transition: all 0.2s ease;
+      z-index: 50;
     }
 
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    @media (max-width: 720px) {
-      .bento-row { grid-template-columns: 1fr; }
-      .addons-grid { grid-template-columns: 1fr; }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <header class="topbar">
+    <div class="header">
       <div class="brand">
         <span class="brand-dot"></span>
-        <span class="brand-name">AddonVault</span>
+        <div class="brand-name">ADDON<span>VAULT</span></div>
       </div>
-      <div class="top-actions">
-        <button class="pill-btn" id="themeBtn" type="button">LIGHT</button>
-        <button class="pill-btn" id="exportBtn" type="button">EXPORT</button>
-        <button class="pill-btn" id="importBtn" type="button">IMPORT</button>
-        <input type="file" id="importFile" accept="application/json" hidden />
+      <div class="top-btns">
+        <button type="button" class="tactile-btn chip-btn" id="themeBtn" onclick="toggleTheme()">LIGHT</button>
+        <button type="button" class="tactile-btn chip-btn" onclick="exportVault()">EXPORT</button>
+        <button type="button" class="tactile-btn chip-btn" onclick="document.getElementById('importInput').click()">IMPORT</button>
+        <input type="file" id="importInput" accept="application/json,.json" style="display:none" onchange="importVault(event)" />
       </div>
-    </header>
+    </div>
 
-    <button class="btn-purple full-add-bar" id="openAddAddonBtn" type="button">+ ADD ADDON</button>
+    <button type="button" class="tactile-btn primary full-add-bar" onclick="toggleForm()">+ ADD ADDON</button>
 
-    <section class="hero-card">
+    <form class="tactile-card form-card" id="addonForm" onsubmit="saveAddon(event)">
+      <input type="text" id="addonName" placeholder="Addon name (optional — auto-fills from URL/manifest)" />
+      <input type="text" id="addonUrl" placeholder="https://your-addon.onrender.com or .../manifest.json" required />
+      <div class="form-grid-2">
+        <select id="addonType">
+          <option value="STREAMS">STREAMS</option>
+          <option value="SUBTITLES">SUBTITLES</option>
+          <option value="META">META</option>
+          <option value="OTHER">OTHER</option>
+        </select>
+        <input type="text" id="addonHost" placeholder="Host (e.g. Render, CF)" />
+      </div>
+      <div>
+        <div class="section-kicker" style="margin-bottom:0.35rem;">Assign to Custom Catalogs (optional)</div>
+        <div class="cat-picker" id="formCatalogPicker"></div>
+      </div>
+      <input type="text" id="newCatInline" placeholder="Or type a new catalog name (e.g. FEBBOX, SHOWBOX)" />
+      <input type="text" id="addonNote" placeholder="Optional note (e.g. needs cookie or API key)" />
+      <button type="submit" class="tactile-btn primary btn-save" id="saveBtn">Save to Vault</button>
+    </form>
+
+    <div class="tactile-card hero-card">
       <div class="hero-top">
-        <div>
-          <div class="eyebrow">STREMIO ADDON REGISTRY</div>
-          <div class="hero-metric" id="addonCountMetric">0/16</div>
-        </div>
-        <div class="live-pill"><span class="live-dot"></span><span id="registryStatus">READY</span></div>
+        <span>STREMIO ADDON REGISTRY</span>
+        <span id="lastCheckLabel">READY</span>
       </div>
-      <div class="hero-sub">Tap catalog to filter · Tap card header to edit name or catalogs</div>
-    </section>
+      <div class="hero-big"><span id="activeCount">0</span>/<span id="totalCount">0</span></div>
+      <div class="hero-sub" id="heroSub">Tap catalog to filter · Tap card header to edit name or catalogs</div>
+    </div>
 
-    <section class="bento-row">
-      <div class="tile">
-        <div class="eyebrow">AVG LATENCY</div>
-        <div class="tile-value" id="avgLatencyMetric">—</div>
+    <div class="split-grid">
+      <div class="tactile-card mini-card">
+        <div class="mini-label">AVG LATENCY</div>
+        <div class="mini-num" id="avgLatency">--</div>
       </div>
-      <div class="tile" style="padding: 0; overflow: hidden;">
-        <button class="btn-purple ping-mega-btn" id="pingAllBtn" type="button">PING<br/>ALL</button>
-      </div>
-    </section>
-
-    <section class="pulse-card">
-      <div class="pulse-head">
-        <div class="eyebrow">RECENT PROBE PULSE</div>
-        <div class="eyebrow" id="pulseSummary">NO PINGS YET</div>
-      </div>
-      <div class="pulse-bars" id="pulseBars"></div>
-    </section>
-
-    <div class="section-row">
-      <div class="eyebrow">MY CATALOGS &amp; TYPES</div>
-      <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-        <button class="small-btn" id="clearFilterBtn" type="button">SHOW ALL</button>
-        <button class="small-btn" id="openAddCatalogBtn" type="button">+ CATALOG</button>
+      <div class="mini-card accent" onclick="testAllAddons()">
+        <div class="mini-label">HEALTH PROBE</div>
+        <div class="mini-num">PING ALL</div>
       </div>
     </div>
 
-    <div class="catalog-strip" id="catalogStrip"></div>
-
-    <div class="addons-grid" id="addonsGrid"></div>
-  </div>
-
-  <!-- Add / Edit Addon Modal -->
-  <div class="modal-backdrop" id="addonModal">
-    <div class="modal">
-      <div class="modal-head">
-        <div class="modal-title" id="addonModalTitle">Add Addon</div>
-        <button class="small-btn" type="button" data-close="addonModal">CLOSE</button>
+    <div class="tactile-card strip-card">
+      <div class="strip-head">
+        <span>RECENT PROBE PULSE</span>
+        <span id="pulseSummary">NO PINGS YET</span>
       </div>
-      <form id="addonForm">
-        <input type="hidden" id="editAddonId" />
-        <div class="field">
-          <label for="addonName">Addon Name</label>
-          <input type="text" id="addonName" placeholder="e.g. Torrentio RD" required />
-        </div>
-        <div class="field">
-          <label for="addonUrl">Manifest URL (.json)</label>
-          <input type="url" id="addonUrl" placeholder="https://.../manifest.json" required />
-        </div>
-        <div class="field">
-          <label>Catalogs &amp; Types</label>
-          <div class="check-grid" id="addonCatalogChecks"></div>
-        </div>
-        <div class="field">
-          <label for="addonNote">Notes (optional)</label>
-          <textarea id="addonNote" placeholder="Debrid config, filters, priority..."></textarea>
-        </div>
-        <div class="modal-footer">
-          <button class="small-btn" type="button" data-close="addonModal">CANCEL</button>
-          <button class="pill-btn btn-purple" type="submit">SAVE ADDON</button>
-        </div>
-      </form>
+      <div class="bar-strip" id="pulseBars"></div>
     </div>
-  </div>
 
-  <!-- Add Catalog Modal -->
-  <div class="modal-backdrop" id="catalogModal">
-    <div class="modal">
-      <div class="modal-head">
-        <div class="modal-title">New Catalog / Type</div>
-        <button class="small-btn" type="button" data-close="catalogModal">CLOSE</button>
+    <div class="catalog-section">
+      <div class="catalog-header-row">
+        <span class="section-kicker">MY CATALOGS & TYPES</span>
+        <button type="button" class="tactile-btn chip-btn" onclick="toggleNewCatalogRow()">+ CATALOG</button>
       </div>
-      <form id="catalogForm">
-        <div class="field">
-          <label for="catalogName">Catalog Name</label>
-          <input type="text" id="catalogName" placeholder="e.g. Anime Movies, Hindi Dubs, 4K HDR" required />
-        </div>
-        <div class="field">
-          <label for="catalogKind">Category Type</label>
-          <select id="catalogKind">
-            <option value="catalog">Catalog</option>
-            <option value="movie">Movie Type</option>
-            <option value="series">Series Type</option>
-            <option value="anime">Anime</option>
-            <option value="other">Other</option>
-          </select>
-        </div>
-        <div class="modal-footer">
-          <button class="small-btn" type="button" data-close="catalogModal">CANCEL</button>
-          <button class="pill-btn btn-purple" type="submit">CREATE</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
-  <!-- Assign Catalogs Modal -->
-  <div class="modal-backdrop" id="assignModal">
-    <div class="modal">
-      <div class="modal-head">
-        <div class="modal-title" id="assignModalTitle">Assign Catalogs</div>
-        <button class="small-btn" type="button" data-close="assignModal">CLOSE</button>
+      <div class="new-cat-row" id="newCatalogRow" style="display:none;">
+        <input type="text" id="catalogInput" placeholder="Catalog name (e.g. FEBBOX or SHOWBOX)" />
+        <button type="button" class="tactile-btn primary chip-btn" onclick="createCatalog()">CREATE</button>
       </div>
-      <form id="assignForm">
-        <input type="hidden" id="assignAddonId" />
-        <div class="field">
-          <label for="assignAddonNameInput">Addon Name</label>
-          <input type="text" id="assignAddonNameInput" required />
-        </div>
-        <div class="field">
-          <label>Select Catalogs &amp; Types</label>
-          <div class="check-grid" id="assignCatalogChecks"></div>
-        </div>
-        <div class="modal-footer">
-          <button class="small-btn" type="button" data-close="assignModal">CANCEL</button>
-          <button class="pill-btn btn-purple" type="submit">SAVE</button>
-        </div>
-      </form>
-    </div>
+
+      <div class="filter-row" id="filterRow"></div>
+          </div>
+
+    <div class="addon-list" id="addonList"></div>
   </div>
 
   <div class="toast" id="toast"></div>
+
   <script>
     const STORAGE_KEY = 'addonvault.addons.v1';
     const CATALOGS_KEY = 'addonvault.catalogs.v1';
     const THEME_KEY = 'addonvault.theme.v1';
     const MAX_ADDONS = 16;
-    const MAX_PULSE = 12;
+    const MAX_PULSE = 16;
 
     const DEFAULT_CATALOGS = [
       { id: 'cat-movies', name: 'Movies', kind: 'movie' },
@@ -720,6 +729,8 @@
         id: 'addon-cinemeta',
         name: 'Cinemeta',
         url: 'https://v3-cinemeta.strem.io/manifest.json',
+        type: 'META',
+        host: 'Stremio',
         catalogs: ['cat-movies', 'cat-series'],
         note: 'Default Stremio metadata and catalogs',
         status: 'UNTESTED',
@@ -731,15 +742,17 @@
 
     let addons = [];
     let catalogs = [];
-    let activeCatalogFilter = null;
+    let activeFilter = 'ALL';
+    let selectedFormCats = [];
     let pulseHistory = [];
+    let expandedCardId = null;
 
-    function showToast(message) {
+    function showToast(msg) {
       const el = document.getElementById('toast');
-      el.textContent = message;
+      el.textContent = msg;
       el.classList.add('show');
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => el.classList.remove('show'), 2600);
+      showToast._timer = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
     function applyTheme(theme) {
@@ -750,12 +763,17 @@
       if (btn) btn.textContent = mode === 'dark' ? 'LIGHT' : 'DARK';
     }
 
-    function saveState() {
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme');
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    }
+
+    function saveLocal() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(addons));
       localStorage.setItem(CATALOGS_KEY, JSON.stringify(catalogs));
     }
 
-    function loadState() {
+    function loadLocal() {
       try {
         const rawCats = JSON.parse(localStorage.getItem(CATALOGS_KEY) || 'null');
         catalogs = Array.isArray(rawCats) && rawCats.length ? rawCats : structuredClone(DEFAULT_CATALOGS);
@@ -769,15 +787,15 @@
           addons = rawAddons.slice(0, MAX_ADDONS);
         } else {
           addons = structuredClone(SAMPLE_ADDONS);
-          saveState();
+          saveLocal();
         }
       } catch {
         addons = structuredClone(SAMPLE_ADDONS);
       }
     }
 
-    function normalizeManifestUrl(rawUrl) {
-      const trimmed = (rawUrl || '').trim();
+    function normalizeUrl(raw) {
+      const trimmed = (raw || '').trim();
       if (!trimmed) return '';
       if (/^stremio:\/\//i.test(trimmed)) {
         return trimmed.replace(/^stremio:\/\//i, 'https://');
@@ -785,99 +803,8 @@
       return trimmed;
     }
 
-    function toStremioInstallUrl(manifestUrl) {
-      const clean = normalizeManifestUrl(manifestUrl);
-      return clean.replace(/^https?:\/\//i, 'stremio://');
-    }
-
-    function statusClass(status) {
-      if (status === 'ONLINE') return 'ok';
-      if (status === 'SLOW') return 'warn';
-      if (status === 'OFFLINE' || status === 'ERROR') return 'bad';
-      return 'idle';
-    }
-
-    function recordPulse(ok, latencyMs) {
-      pulseHistory.push({
-        ok,
-        latencyMs: typeof latencyMs === 'number' ? latencyMs : null,
-        at: Date.now()
-      });
-      if (pulseHistory.length > MAX_PULSE) {
-        pulseHistory = pulseHistory.slice(-MAX_PULSE);
-      }
-    }
-
-    function renderPulse() {
-      const barsEl = document.getElementById('pulseBars');
-      const summaryEl = document.getElementById('pulseSummary');
-      barsEl.innerHTML = '';
-
-      for (let i = 0; i < MAX_PULSE; i++) {
-        const item = pulseHistory[i];
-        const bar = document.createElement('div');
-        bar.className = 'pulse-bar';
-        if (item) {
-          if (!item.ok) {
-            bar.classList.add('bad');
-            bar.title = 'Failed probe';
-          } else if (item.latencyMs && item.latencyMs > 1500) {
-            bar.classList.add('warn');
-            bar.title = `${item.latencyMs}ms (slow)`;
-          } else {
-            bar.classList.add('ok');
-            bar.title = item.latencyMs ? `${item.latencyMs}ms` : 'OK';
-          }
-        }
-        barsEl.appendChild(bar);
-      }
-
-      if (!pulseHistory.length) {
-        summaryEl.textContent = 'NO PINGS YET';
-        return;
-      }
-      const okCount = pulseHistory.filter(p => p.ok).length;
-      const last = pulseHistory[pulseHistory.length - 1];
-      const lastText = last.ok && last.latencyMs != null ? `${last.latencyMs}ms` : (last.ok ? 'OK' : 'FAIL');
-      summaryEl.textContent = `${okCount}/${pulseHistory.length} OK · LAST ${lastText}`;
-    }
-
-    function renderMetrics() {
-      document.getElementById('addonCountMetric').textContent = `${addons.length}/${MAX_ADDONS}`;
-
-      const latencies = addons
-        .map(a => a.latencyMs)
-        .filter(n => typeof n === 'number' && !Number.isNaN(n) && n >= 0);
-
-      const avgEl = document.getElementById('avgLatencyMetric');
-      if (!latencies.length) {
-        avgEl.textContent = '—';
-      } else {
-        const avg = Math.round(latencies.reduce((sum, n) => sum + n, 0) / latencies.length);
-        avgEl.textContent = `${avg}ms`;
-      }
-
-      const onlineCount = addons.filter(a => a.status === 'ONLINE' || a.status === 'SLOW').length;
-      document.getElementById('registryStatus').textContent =
-        addons.length ? `${onlineCount}/${addons.length} LIVE` : 'READY';
-    }
-    function renderCatalogs() {
-      const strip = document.getElementById('catalogStrip');
-      strip.innerHTML = '';
-
-      catalogs.forEach(cat => {
-        const count = addons.filter(a => Array.isArray(a.catalogs) && a.catalogs.includes(cat.id)).length;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'cat-chip' + (activeCatalogFilter === cat.id ? ' active' : '');
-        btn.innerHTML = `<span>${escapeHtml(cat.name)}</span><span class="cat-count">${count}</span>`;
-        btn.addEventListener('click', () => {
-          activeCatalogFilter = activeCatalogFilter === cat.id ? null : cat.id;
-          renderCatalogs();
-          renderAddons();
-        });
-        strip.appendChild(btn);
-      });
+    function toStremioUrl(url) {
+      return normalizeUrl(url).replace(/^https?:\/\//i, 'stremio://');
     }
 
     function escapeHtml(str) {
@@ -888,172 +815,347 @@
         .replace(/"/g, '&quot;');
     }
 
-    function renderAddons() {
-      const grid = document.getElementById('addonsGrid');
-      const filtered = activeCatalogFilter
-        ? addons.filter(a => Array.isArray(a.catalogs) && a.catalogs.includes(activeCatalogFilter))
-        : addons;
+    function statusBadgeClass(status) {
+      if (status === 'ONLINE') return 'ok';
+      if (status === 'SLOW') return 'warn';
+      if (status === 'OFFLINE' || status === 'ERROR') return 'bad';
+      return '';
+    }
 
-      if (!filtered.length) {
-        grid.innerHTML = `
-          <div class="empty-state">
-            ${activeCatalogFilter ? 'No addons assigned to this catalog yet.' : 'No addons added yet. Tap + ADD ADDON to start.'}
-          </div>`;
+    function recordPulse(ok, latencyMs) {
+      pulseHistory.push({
+        ok,
+        latencyMs: typeof latencyMs === 'number' ? latencyMs : null
+      });
+      if (pulseHistory.length > MAX_PULSE) {
+        pulseHistory = pulseHistory.slice(-MAX_PULSE);
+      }
+    }
+
+    function renderPulse() {
+      const barsEl = document.getElementById('pulseBars');
+      const sumEl = document.getElementById('pulseSummary');
+      barsEl.innerHTML = '';
+
+      for (let i = 0; i < MAX_PULSE; i++) {
+        const p = pulseHistory[i];
+        const tick = document.createElement('div');
+        tick.className = 'bar-tick';
+        if (p) {
+          if (!p.ok) {
+            tick.classList.add('fail');
+            tick.style.height = '28%';
+          } else if (p.latencyMs && p.latencyMs > 1500) {
+            tick.classList.add('slow');
+            tick.style.height = '62%';
+          } else {
+            tick.classList.add('live');
+            tick.style.height = '100%';
+          }
+        } else {
+          tick.style.height = '18%';
+        }
+        barsEl.appendChild(tick);
+      }
+
+      if (!pulseHistory.length) {
+        sumEl.textContent = 'NO PINGS YET';
+        return;
+      }
+      const okCount = pulseHistory.filter(p => p.ok).length;
+      const last = pulseHistory[pulseHistory.length - 1];
+      const lastLabel = last.ok && last.latencyMs != null ? `${last.latencyMs}MS` : (last.ok ? 'OK' : 'FAIL');
+      sumEl.textContent = `${okCount}/${pulseHistory.length} OK · LAST ${lastLabel}`;
+    }
+
+    function renderStats() {
+      const liveCount = addons.filter(a => a.status === 'ONLINE' || a.status === 'SLOW').length;
+      document.getElementById('activeCount').textContent = liveCount;
+      document.getElementById('totalCount').textContent = addons.length;
+
+      const times = addons
+        .map(a => a.latencyMs)
+        .filter(n => typeof n === 'number' && !Number.isNaN(n) && n >= 0);
+
+      document.getElementById('avgLatency').textContent = times.length
+        ? `${Math.round(times.reduce((acc, n) => acc + n, 0) / times.length)}ms`
+        : '--';
+
+      document.getElementById('lastCheckLabel').textContent = addons.length
+        ? `${addons.length}/${MAX_ADDONS} SLOTS`
+        : 'READY';
+    }
+    function renderFilters() {
+      const row = document.getElementById('filterRow');
+      row.innerHTML = '';
+
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'tactile-btn pill' + (activeFilter === 'ALL' ? ' active' : '');
+      allBtn.innerHTML = `ALL <span class="pill-count">${addons.length}</span>`;
+      allBtn.onclick = () => {
+        activeFilter = 'ALL';
+        renderFilters();
+        renderAddons();
+      };
+      row.appendChild(allBtn);
+
+      catalogs.forEach(cat => {
+        const count = addons.filter(a => Array.isArray(a.catalogs) && a.catalogs.includes(cat.id)).length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tactile-btn pill cat-pill' + (activeFilter === cat.id ? ' active' : '');
+        btn.innerHTML = `${escapeHtml(cat.name)} <span class="pill-count">${count}</span>`;
+        btn.onclick = () => {
+          activeFilter = activeFilter === cat.id ? 'ALL' : cat.id;
+          renderFilters();
+          renderAddons();
+        };
+        row.appendChild(btn);
+      });
+    }
+
+    function renderFormCatalogPicker() {
+      const picker = document.getElementById('formCatalogPicker');
+      picker.innerHTML = '';
+      catalogs.forEach(cat => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'cat-choice' + (selectedFormCats.includes(cat.id) ? ' selected' : '');
+        chip.textContent = cat.name;
+        chip.onclick = () => {
+          if (selectedFormCats.includes(cat.id)) {
+            selectedFormCats = selectedFormCats.filter(id => id !== cat.id);
+          } else {
+            selectedFormCats.push(cat.id);
+          }
+          renderFormCatalogPicker();
+        };
+        picker.appendChild(chip);
+      });
+    }
+
+    function toggleForm() {
+      if (addons.length >= MAX_ADDONS) {
+        showToast(`Limit of ${MAX_ADDONS} addons reached`);
+        return;
+      }
+      const form = document.getElementById('addonForm');
+      form.classList.toggle('open');
+      if (form.classList.contains('open')) {
+        selectedFormCats = [];
+        renderFormCatalogPicker();
+      }
+    }
+
+    function toggleNewCatalogRow() {
+      const row = document.getElementById('newCatalogRow');
+      const isHidden = row.style.display === 'none' || !row.style.display;
+      row.style.display = isHidden ? 'flex' : 'none';
+      if (isHidden) {
+        document.getElementById('catalogInput').focus();
+      }
+    }
+
+    function ensureCatalogByName(name) {
+      const clean = (name || '').trim();
+      if (!clean) return null;
+      const existing = catalogs.find(c => c.name.toLowerCase() === clean.toLowerCase());
+      if (existing) return existing.id;
+      const created = {
+        id: 'cat-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        name: clean,
+        kind: 'catalog'
+      };
+      catalogs.push(created);
+      return created.id;
+    }
+
+    function createCatalog() {
+      const input = document.getElementById('catalogInput');
+      const id = ensureCatalogByName(input.value);
+      if (!id) {
+        showToast('Enter a catalog name');
+        return;
+      }
+      input.value = '';
+      document.getElementById('newCatalogRow').style.display = 'none';
+      saveLocal();
+      renderFilters();
+      renderFormCatalogPicker();
+      renderAddons();
+      showToast('Catalog created');
+    }
+
+    function inferNameFromUrl(url) {
+      try {
+        const u = new URL(url);
+        const parts = u.pathname.split('/').filter(Boolean).filter(p => p !== 'manifest.json');
+        return parts[0] || u.hostname.replace(/^www\./, '');
+      } catch {
+        return 'Custom Addon';
+      }
+    }
+
+    function saveAddon(e) {
+      e.preventDefault();
+      if (addons.length >= MAX_ADDONS) {
+        showToast(`Limit of ${MAX_ADDONS} addons reached`);
         return;
       }
 
-      grid.innerHTML = '';
-      filtered.forEach(addon => {
-        const card = document.createElement('article');
-        card.className = 'addon-card';
+      const rawUrl = document.getElementById('addonUrl').value;
+      const url = normalizeUrl(rawUrl);
+      if (!url) return;
 
-        const catNames = (addon.catalogs || [])
-          .map(id => catalogs.find(c => c.id === id)?.name)
-          .filter(Boolean);
+      const customName = document.getElementById('addonName').value.trim();
+      const type = document.getElementById('addonType').value;
+      const host = document.getElementById('addonHost').value.trim();
+      const note = document.getElementById('addonNote').value.trim();
+      const inlineCat = document.getElementById('newCatInline').value.trim();
 
-        const st = addon.status || 'UNTESTED';
-        const latText = typeof addon.latencyMs === 'number' ? ` · ${addon.latencyMs}ms` : '';
+      const catSet = new Set(selectedFormCats);
+      if (inlineCat) {
+        const newId = ensureCatalogByName(inlineCat);
+        if (newId) catSet.add(newId);
+      }
 
-        card.innerHTML = `
-          <div class="addon-top" data-assign="${escapeHtml(addon.id)}">
-            <div>
-              <div class="addon-title">${escapeHtml(addon.name)}</div>
-              <div class="addon-url">${escapeHtml(addon.url)}</div>
-            </div>
-            <span class="badge ${statusClass(st)}">${escapeHtml(st)}${escapeHtml(latText)}</span>
-          </div>
-          ${catNames.length ? `<div class="tags">${catNames.map(n => `<span class="tag">${escapeHtml(n)}</span>`).join('')}</div>` : ''}
-          ${addon.note ? `<div class="addon-note">${escapeHtml(addon.note)}</div>` : ''}
-          <div class="addon-actions">
-            <button class="small-btn" type="button" data-ping="${escapeHtml(addon.id)}">PING</button>
-            <button class="small-btn" type="button" data-install="${escapeHtml(addon.id)}">STREMIO</button>
-            <button class="small-btn" type="button" data-edit="${escapeHtml(addon.id)}">EDIT</button>
-            <button class="small-btn danger" type="button" data-del="${escapeHtml(addon.id)}">DELETE</button>
-          </div>
-        `;
-
-        grid.appendChild(card);
+      addons.push({
+        id: 'addon-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        name: customName || inferNameFromUrl(url),
+        url,
+        type,
+        host,
+        catalogs: Array.from(catSet),
+        note,
+        status: 'UNTESTED',
+        latencyMs: null,
+        addonMetaName: null,
+        lastChecked: null
       });
+
+      saveLocal();
+      document.getElementById('addonForm').reset();
+      document.getElementById('addonForm').classList.remove('open');
+      selectedFormCats = [];
+      render();
+      showToast('Saved to Vault');
     }
 
-    function render() {
-      renderMetrics();
-      renderPulse();
-      renderCatalogs();
+    function toggleExpandCard(id) {
+      expandedCardId = expandedCardId === id ? null : id;
       renderAddons();
     }
 
-    function openModal(id) {
-      document.getElementById(id).classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    function buildCatalogCheckboxes(containerId, selectedIds = []) {
-      const box = document.getElementById(containerId);
-      box.innerHTML = '';
-      catalogs.forEach(cat => {
-        const checked = selectedIds.includes(cat.id) ? 'checked' : '';
-        const label = document.createElement('label');
-        label.className = 'check-item';
-        label.innerHTML = `<input type="checkbox" value="${escapeHtml(cat.id)}" ${checked} /><span>${escapeHtml(cat.name)}</span>`;
-        box.appendChild(label);
-      });
-    }
-
-    function getCheckedIds(containerId) {
-      return Array.from(document.querySelectorAll(`#${containerId} input[type="checkbox"]:checked`)).map(i => i.value);
-    }
-
-    function openAddonModal(existingId = null) {
-      const form = document.getElementById('addonForm');
-      form.reset();
-      document.getElementById('editAddonId').value = '';
-
-      if (existingId) {
-        const found = addons.find(a => a.id === existingId);
-        if (!found) return;
-        document.getElementById('addonModalTitle').textContent = 'Edit Addon';
-        document.getElementById('editAddonId').value = found.id;
-        document.getElementById('addonName').value = found.name;
-        document.getElementById('addonUrl').value = found.url;
-        document.getElementById('addonNote').value = found.note || '';
-        buildCatalogCheckboxes('addonCatalogChecks', found.catalogs || []);
-      } else {
-        if (addons.length >= MAX_ADDONS) {
-          showToast(`Limit of ${MAX_ADDONS} addons reached`);
-          return;
-        }
-        document.getElementById('addonModalTitle').textContent = 'Add Addon';
-        buildCatalogCheckboxes('addonCatalogChecks', []);
-      }
-
-      openModal('addonModal');
-    }
-
-    function openAssignModal(addonId) {
-      const found = addons.find(a => a.id === addonId);
-      if (!found) return;
-      document.getElementById('assignAddonId').value = found.id;
-      document.getElementById('assignModalTitle').textContent = 'Edit Addon & Catalogs';
-      document.getElementById('assignAddonNameInput').value = found.name;
-      buildCatalogCheckboxes('assignCatalogChecks', found.catalogs || []);
-      openModal('assignModal');
-    }
-
-    async function pingAddon(addonId, silent = false) {
-      const addon = addons.find(a => a.id === addonId);
+    function saveInlineEdit(id, event) {
+      event.stopPropagation();
+      const addon = addons.find(a => a.id === id);
       if (!addon) return;
 
-      const url = normalizeManifestUrl(addon.url);
+      const nameInput = document.getElementById(`edit-name-${id}`);
+      const noteInput = document.getElementById(`edit-note-${id}`);
+      const checkedBoxes = Array.from(document.querySelectorAll(`[data-edit-cat-for="${id}"].selected`));
+
+      if (nameInput && nameInput.value.trim()) {
+        addon.name = nameInput.value.trim();
+      }
+      if (noteInput) {
+        addon.note = noteInput.value.trim();
+      }
+      addon.catalogs = checkedBoxes.map(el => el.getAttribute('data-cat-id')).filter(Boolean);
+
+      saveLocal();
+      render();
+      showToast('Updated');
+    }
+
+    function copyText(text, label = 'Copied') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label);
+      } catch {
+        showToast('Copy failed');
+      }
+      ta.remove();
+    }
+
+    function deleteAddon(id, event) {
+      if (event) event.stopPropagation();
+      addons = addons.filter(a => a.id !== id);
+      if (expandedCardId === id) expandedCardId = null;
+      saveLocal();
+      render();
+      showToast('Removed');
+    }
+
+    async function pingSingleAddon(id, silent = false, event = null) {
+      if (event) event.stopPropagation();
+      const addon = addons.find(a => a.id === id);
+      if (!addon) return;
+
+      const url = normalizeUrl(addon.url);
       const start = performance.now();
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 7000);
+      const timer = setTimeout(() => controller.abort(), 7000);
 
       try {
         const res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
-        clearTimeout(timeout);
-        const elapsed = Math.max(1, Math.round(performance.now() - start));
-        addon.latencyMs = elapsed;
+        clearTimeout(timer);
+        const ms = Math.max(1, Math.round(performance.now() - start));
+        addon.latencyMs = ms;
         addon.lastChecked = new Date().toISOString();
 
         if (!res.ok) {
           addon.status = 'ERROR';
-          recordPulse(false, elapsed);
+          recordPulse(false, ms);
           if (!silent) showToast(`${addon.name}: HTTP ${res.status}`);
         } else {
-          addon.status = elapsed > 1500 ? 'SLOW' : 'ONLINE';
+          addon.status = ms > 1500 ? 'SLOW' : 'ONLINE';
           try {
-            const meta = await res.json();
-            if (meta && typeof meta.name === 'string') addon.addonMetaName = meta.name;
+            const json = await res.json();
+            if (json && typeof json.name === 'string' && json.name.trim()) {
+              addon.addonMetaName = json.name.trim();
+            }
           } catch {}
-          recordPulse(true, elapsed);
-          if (!silent) showToast(`${addon.name}: ${addon.status} (${elapsed}ms)`);
+          recordPulse(true, ms);
+          if (!silent) showToast(`${addon.name}: ${addon.status} (${ms}ms)`);
         }
       } catch {
-        clearTimeout(timeout);
-        const elapsed = Math.max(1, Math.round(performance.now() - start));
+        clearTimeout(timer);
+        const ms = Math.max(1, Math.round(performance.now() - start));
         addon.latencyMs = null;
         addon.status = 'OFFLINE';
         addon.lastChecked = new Date().toISOString();
-        recordPulse(false, elapsed);
-        if (!silent) showToast(`${addon.name}: OFFLINE / CORS blocked`);
+        recordPulse(false, ms);
+        if (!silent) showToast(`${addon.name}: OFFLINE`);
       }
 
-      saveState();
+      saveLocal();
       render();
     }
 
-    async function pingAllAddons() {
+    async function testAllAddons() {
       if (!addons.length) {
         showToast('No addons to ping');
         return;
       }
       showToast(`Pinging ${addons.length} addon(s)...`);
-      for (const a of addons) {
-        await pingAddon(a.id, true);
+      for (const addon of addons) {
+        await pingSingleAddon(addon.id, true);
       }
       render();
       showToast('Ping sweep complete');
@@ -1069,15 +1171,16 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `addonvault-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `addonvault-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      showToast('Backup exported');
+      showToast('Exported JSON');
     }
 
-    function importVault(file) {
+    function importVault(event) {
+      const file = event.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
@@ -1089,157 +1192,102 @@
           if (Array.isArray(parsed.catalogs) && parsed.catalogs.length) {
             catalogs = parsed.catalogs;
           }
-          activeCatalogFilter = null;
-          saveState();
+          activeFilter = 'ALL';
+          saveLocal();
           render();
-          showToast('Backup imported');
+          showToast('Imported JSON');
         } catch {
-          showToast('Invalid JSON backup file');
+          showToast('Invalid JSON file');
         }
       };
       reader.readAsText(file);
+      event.target.value = '';
     }
 
-    document.getElementById('themeBtn').addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      applyTheme(current === 'dark' ? 'light' : 'dark');
-    });
+    function renderAddons() {
+      const list = document.getElementById('addonList');
+      const items = activeFilter === 'ALL'
+        ? addons
+        : addons.filter(a => Array.isArray(a.catalogs) && a.catalogs.includes(activeFilter));
 
-    document.getElementById('exportBtn').addEventListener('click', exportVault);
+      if (!items.length) {
+        list.innerHTML = `<div class="tactile-card empty-state">${
+          activeFilter === 'ALL' ? 'No addons in vault yet. Tap + ADD ADDON above.' : 'No addons in this catalog.'
+        }</div>`;
+        return;
+      }
 
-    document.getElementById('importBtn').addEventListener('click', () => {
-      document.getElementById('importFile').click();
-    });
+      list.innerHTML = '';
+      items.forEach(addon => {
+        const isExpanded = expandedCardId === addon.id;
+        const card = document.createElement('div');
+        card.className = 'tactile-card addon-card' + (isExpanded ? ' expanded' : '');
 
-    document.getElementById('importFile').addEventListener('change', e => {
-      const file = e.target.files?.[0];
-      if (file) importVault(file);
-      e.target.value = '';
-    });
+        const catChips = (addon.catalogs || [])
+          .map(cid => catalogs.find(c => c.id === cid)?.name)
+          .filter(Boolean)
+          .map(name => `<span class="tag-pill cat-tag">${escapeHtml(name)}</span>`)
+          .join('');
 
-    document.getElementById('openAddAddonBtn').addEventListener('click', () => openAddonModal(null));
-    document.getElementById('pingAllBtn').addEventListener('click', pingAllAddons);
+        const typeTag = addon.type ? `<span class="tag-pill">${escapeHtml(addon.type)}</span>` : '';
+        const hostTag = addon.host ? `<span class="tag-pill">${escapeHtml(addon.host)}</span>` : '';
+        const st = addon.status || 'UNTESTED';
+        const lat = typeof addon.latencyMs === 'number' ? ` · ${addon.latencyMs}ms` : '';
 
-    document.getElementById('clearFilterBtn').addEventListener('click', () => {
-      activeCatalogFilter = null;
-      renderCatalogs();
+        const editChoicesHtml = catalogs.map(cat => {
+          const sel = Array.isArray(addon.catalogs) && addon.catalogs.includes(cat.id) ? ' selected' : '';
+          return `<button type="button" class="cat-choice${sel}" data-edit-cat-for="${escapeHtml(addon.id)}" data-cat-id="${escapeHtml(cat.id)}" onclick="event.stopPropagation(); this.classList.toggle('selected')">${escapeHtml(cat.name)}</button>`;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="addon-header-click" onclick="toggleExpandCard('${escapeHtml(addon.id)}')">
+            <div>
+              <div class="addon-title">
+                <span>${escapeHtml(addon.name)}</span>
+                ${typeTag}
+                ${hostTag}
+                ${catChips}
+              </div>
+              <div class="expand-hint">${isExpanded ? 'Tap header to collapse' : 'Tap header to view manifest & edit'}</div>
+            </div>
+            <span class="status-pill ${statusBadgeClass(st)}">${escapeHtml(st)}${escapeHtml(lat)}</span>
+          </div>
+
+          <div class="manifest-drawer">
+            <div class="locked-url-box" onclick="event.stopPropagation(); copyText('${escapeHtml(addon.url)}', 'Manifest URL copied')">
+              ${escapeHtml(addon.url)}
+            </div>
+            <div class="inline-edit-box" onclick="event.stopPropagation()">
+              <input type="text" id="edit-name-${escapeHtml(addon.id)}" value="${escapeHtml(addon.name)}" placeholder="Addon name" />
+              <input type="text" id="edit-note-${escapeHtml(addon.id)}" value="${escapeHtml(addon.note || '')}" placeholder="Note" />
+              <div class="cat-picker">${editChoicesHtml}</div>
+              <button type="button" class="tactile-btn primary chip-btn" onclick="saveInlineEdit('${escapeHtml(addon.id)}', event)">SAVE CHANGES</button>
+            </div>
+          </div>
+
+          <div class="addon-meta">
+            <span>${escapeHtml(addon.note || (addon.addonMetaName ? `Manifest: ${addon.addonMetaName}` : 'Local vault entry'))}</span>
+            <span>${addon.lastChecked ? new Date(addon.lastChecked).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'NOT PINGED'}</span>
+          </div>
+
+          <div class="addon-actions">
+            <button type="button" class="tactile-btn act-btn" onclick="pingSingleAddon('${escapeHtml(addon.id)}', false, event)">PING</button>
+            <button type="button" class="tactile-btn act-btn" onclick="event.stopPropagation(); copyText('${escapeHtml(addon.url)}', 'URL copied')">COPY URL</button>
+            <a class="tactile-btn primary act-btn" href="${escapeHtml(toStremioUrl(addon.url))}" onclick="event.stopPropagation()">STREMIO</a>
+            <button type="button" class="tactile-btn act-btn del" onclick="deleteAddon('${escapeHtml(addon.id)}', event)">DEL</button>
+          </div>
+        `;
+
+        list.appendChild(card);
+      });
+    }
+
+    function render() {
+      renderStats();
+      renderPulse();
+      renderFilters();
       renderAddons();
-    });
-
-    document.getElementById('openAddCatalogBtn').addEventListener('click', () => {
-      document.getElementById('catalogForm').reset();
-      openModal('catalogModal');
-    });
-
-    document.querySelectorAll('[data-close]').forEach(btn => {
-      btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
-    });
-
-    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
-      backdrop.addEventListener('click', e => {
-        if (e.target === backdrop) backdrop.classList.remove('open');
-      });
-    });
-
-    document.getElementById('addonForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const editId = document.getElementById('editAddonId').value.trim();
-      const name = document.getElementById('addonName').value.trim();
-      const url = normalizeManifestUrl(document.getElementById('addonUrl').value);
-      const note = document.getElementById('addonNote').value.trim();
-      const selectedCats = getCheckedIds('addonCatalogChecks');
-
-      if (!name || !url) return;
-
-      if (editId) {
-        const idx = addons.findIndex(a => a.id === editId);
-        if (idx !== -1) {
-          addons[idx] = { ...addons[idx], name, url, note, catalogs: selectedCats };
-          showToast('Addon updated');
-        }
-      } else {
-        if (addons.length >= MAX_ADDONS) {
-          showToast(`Max ${MAX_ADDONS} addons reached`);
-          return;
-        }
-        addons.push({
-          id: 'addon-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-          name,
-          url,
-          note,
-          catalogs: selectedCats,
-          status: 'UNTESTED',
-          latencyMs: null,
-          addonMetaName: null,
-          lastChecked: null
-        });
-        showToast('Addon added');
-      }
-
-      saveState();
-      render();
-      closeModal('addonModal');
-    });
-
-    document.getElementById('catalogForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const name = document.getElementById('catalogName').value.trim();
-      const kind = document.getElementById('catalogKind').value;
-      if (!name) return;
-
-      catalogs.push({
-        id: 'cat-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-        name,
-        kind
-      });
-      saveState();
-      render();
-      closeModal('catalogModal');
-      showToast('Catalog created');
-    });
-
-    document.getElementById('assignForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const id = document.getElementById('assignAddonId').value;
-      const newName = document.getElementById('assignAddonNameInput').value.trim();
-      const selectedCats = getCheckedIds('assignCatalogChecks');
-      const found = addons.find(a => a.id === id);
-      if (!found) return;
-
-      if (newName) found.name = newName;
-      found.catalogs = selectedCats;
-      saveState();
-      render();
-      closeModal('assignModal');
-      showToast('Saved');
-    });
-
-    document.getElementById('addonsGrid').addEventListener('click', e => {
-      const target = e.target;
-      if (!(target instanceof Element)) return;
-
-      const assignId = target.closest('[data-assign]')?.getAttribute('data-assign');
-      const pingId = target.closest('[data-ping]')?.getAttribute('data-ping');
-      const installId = target.closest('[data-install]')?.getAttribute('data-install');
-      const editId = target.closest('[data-edit]')?.getAttribute('data-edit');
-      const delId = target.closest('[data-del]')?.getAttribute('data-del');
-
-      if (pingId) {
-        pingAddon(pingId);
-      } else if (installId) {
-        const found = addons.find(a => a.id === installId);
-        if (found) window.location.href = toStremioInstallUrl(found.url);
-      } else if (editId) {
-        openAddonModal(editId);
-      } else if (delId) {
-        addons = addons.filter(a => a.id !== delId);
-        saveState();
-        render();
-        showToast('Addon removed');
-      } else if (assignId) {
-        openAssignModal(assignId);
-      }
-    });
+    }
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -1248,8 +1296,9 @@
     }
 
     applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
-    loadState();
+    loadLocal();
     render();
   </script>
 </body>
 </html>
+
