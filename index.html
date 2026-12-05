@@ -57,7 +57,6 @@
       gap: 0.9rem;
     }
 
-    /* Header */
     .header {
       display: flex;
       justify-content: space-between;
@@ -124,7 +123,6 @@
       background: var(--purple-bright);
     }
 
-    /* Hero + Split Widgets (inspired by blockit layout) */
     .hero-card {
       background: var(--surface);
       border: 1px solid var(--purple-border);
@@ -207,7 +205,6 @@
       line-height: 1;
     }
 
-    /* Activity / Ping History Strip */
     .strip-card {
       background: var(--surface);
       border: 1px solid var(--purple-border);
@@ -255,7 +252,6 @@
       background: var(--bad);
     }
 
-    /* Filter Pills */
     .filter-row {
       display: flex;
       gap: 0.4rem;
@@ -282,7 +278,6 @@
       color: var(--surface);
     }
 
-    /* Addon Form Drawer */
     .form-card {
       background: var(--surface);
       border: 1px solid var(--purple-border);
@@ -336,7 +331,6 @@
       background: var(--purple-bright);
     }
 
-    /* Addon Cards */
     .addon-list {
       display: flex;
       flex-direction: column;
@@ -518,9 +512,9 @@
         <div class="brand-name">ADDON<span>VAULT</span></div>
       </div>
       <div class="top-btns">
-        <button class="chip-btn" onclick="exportAddons()">EXPORT</button>
-        <button class="chip-btn" onclick="document.getElementById('importInput').click()">IMPORT</button>
-        <button class="chip-btn primary" onclick="toggleForm()">+ ADDON</button>
+        <button type="button" class="chip-btn" onclick="exportAddons()">EXPORT</button>
+        <button type="button" class="chip-btn" onclick="document.getElementById('importInput').click()">IMPORT</button>
+        <button type="button" class="chip-btn primary" onclick="toggleForm()">+ ADDON</button>
         <input type="file" id="importInput" accept="application/json,.json" style="display:none" onchange="importAddons(event)" />
       </div>
     </div>
@@ -554,16 +548,16 @@
     </div>
 
     <div class="filter-row">
-      <button class="pill active" data-filter="ALL" onclick="setFilter('ALL', this)">ALL</button>
-      <button class="pill" data-filter="STREAMS" onclick="setFilter('STREAMS', this)">STREAMS</button>
-      <button class="pill" data-filter="SUBTITLES" onclick="setFilter('SUBTITLES', this)">SUBTITLES</button>
-      <button class="pill" data-filter="META" onclick="setFilter('META', this)">META</button>
-      <button class="pill" data-filter="OTHER" onclick="setFilter('OTHER', this)">OTHER</button>
+      <button type="button" class="pill active" data-filter="ALL" onclick="setFilter('ALL', this)">ALL</button>
+      <button type="button" class="pill" data-filter="STREAMS" onclick="setFilter('STREAMS', this)">STREAMS</button>
+      <button type="button" class="pill" data-filter="SUBTITLES" onclick="setFilter('SUBTITLES', this)">SUBTITLES</button>
+      <button type="button" class="pill" data-filter="META" onclick="setFilter('META', this)">META</button>
+      <button type="button" class="pill" data-filter="OTHER" onclick="setFilter('OTHER', this)">OTHER</button>
     </div>
 
     <form class="form-card" id="addonForm" onsubmit="saveAddon(event)">
       <input type="text" id="addonName" placeholder="Addon name (e.g. ShowFeb / OpenSubsV3)" required />
-      <input type="url" id="addonUrl" placeholder="https://your-addon.onrender.com or .../manifest.json" required />
+      <input type="text" id="addonUrl" placeholder="https://your-addon.onrender.com or .../manifest.json" required />
       <div class="form-grid-2">
         <select id="addonType">
           <option value="STREAMS">STREAMS</option>
@@ -597,7 +591,10 @@
     }
 
     function normalizeManifestUrl(rawUrl) {
-      const clean = rawUrl.trim().replace(/\/+$/, '');
+      let clean = rawUrl.trim().replace(/\/+$/, '');
+      if (!/^https?:\/\//i.test(clean)) {
+        clean = `https://${clean}`;
+      }
       if (clean.toLowerCase().endsWith('/manifest.json')) return clean;
       return `${clean}/manifest.json`;
     }
@@ -612,7 +609,11 @@
     }
 
     function toggleForm() {
-      document.getElementById('addonForm').classList.toggle('open');
+      const form = document.getElementById('addonForm');
+      form.classList.toggle('open');
+      if (form.classList.contains('open')) {
+        document.getElementById('addonName').focus();
+      }
     }
 
     function setFilter(filter, btn) {
@@ -646,6 +647,7 @@
       });
 
       e.target.reset();
+      e.target.classList.remove('open');
       persist();
       showToast(`Saved ${name}`);
     }
@@ -737,7 +739,7 @@
       if (!addons.length) return showToast('Add an addon first');
       showToast('Pinging manifests...');
       await Promise.all(addons.map(a => checkAddon(a.id)));
-      document.getElementById('lastCheckLabel').textCont      ent = 'UPDATED NOW';
+      document.getElementById('lastCheckLabel').textContent = 'UPDATED NOW';
       showToast('Health check complete');
     }
 
@@ -858,10 +860,10 @@
             </div>
 
             <div class="addon-actions">
-              <button class="act-btn purple" onclick="checkAddon(${item.id})">TEST</button>
-              <button class="act-btn" onclick="copyText('${escapeAttr(item.manifestUrl)}', 'Copied manifest URL')">COPY URL</button>
+              <button type="button" class="act-btn purple" onclick="checkAddon(${item.id})">TEST</button>
+              <button type="button" class="act-btn" onclick="copyText('${escapeAttr(item.manifestUrl)}', 'Copied manifest URL')">COPY URL</button>
               <a class="act-btn" href="${escapeAttr(stremioUrl)}">STREMIO</a>
-              <button class="act-btn del" onclick="deleteAddon(${item.id})" title="Delete">✕</button>
+              <button type="button" class="act-btn del" onclick="deleteAddon(${item.id})" title="Delete">✕</button>
             </div>
           </div>
         `;
