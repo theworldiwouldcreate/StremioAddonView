@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,7 +13,6 @@
       --bg: #efeaf9;
       --surface: #ffffff;
       --surface-soft: #f8f5ff;
-      --surface-2: #ede6fb;
       --ink: #161024;
       --muted: #655982;
       --purple: #6d28d9;
@@ -39,7 +38,6 @@
       --bg: #0c0914;
       --surface: #171226;
       --surface-soft: #1f1833;
-      --surface-2: #261d40;
       --ink: #f6f2ff;
       --muted: #a295c4;
       --purple: #8b5cf6;
@@ -89,14 +87,13 @@
       gap: 0.95rem;
     }
 
-    /* 3D Tactile Surfaces & Controls */
     .tactile-card {
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-top-color: var(--edge-light);
       box-shadow:
         0 5px 0 var(--depth-card),
-        0 10px 20px rgba(22, 16, 36, 0.12);
+        0 10px 20px rgba(22, 16, 36, 0.14);
       transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
 
@@ -140,7 +137,6 @@
       box-shadow: 0 1px 0 var(--purple-dark);
     }
 
-    /* Header */
     .header {
       display: flex;
       justify-content: space-between;
@@ -176,23 +172,27 @@
       display: flex;
       gap: 0.4rem;
       align-items: center;
-      flex-wrap: wrap;
     }
 
     .chip-btn {
       font-size: 0.68rem;
-      padding: 0.42rem 0.68rem;
+      padding: 0.44rem 0.72rem;
       border-radius: 12px;
     }
 
-    .btn-add-big {
-      font-size: 0.84rem;
-      padding: 0.62rem 1.05rem;
-      border-radius: 14px;
-      letter-spacing: 0.03em;
+    /* Full-width symmetrical + ADDON bar */
+    .full-add-bar {
+      width: 100%;
+      padding: 0.85rem 1.1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
     }
 
-    /* Hero + Split Widgets */
     .hero-card {
       border-radius: var(--radius-lg);
       padding: 1.1rem 1.2rem;
@@ -275,7 +275,6 @@
       line-height: 1;
     }
 
-    /* Activity Strip */
     .strip-card {
       border-radius: var(--radius-md);
       padding: 0.8rem 0.95rem;
@@ -312,7 +311,6 @@
     .bar-tick.slow { background: #a855f7; }
     .bar-tick.fail { background: var(--bad); }
 
-    /* Filter Pills */
     .filter-row {
       display: flex;
       gap: 0.45rem;
@@ -340,7 +338,6 @@
       box-shadow: 0 1px 0 var(--purple-dark);
     }
 
-    /* Addon Form Drawer */
     .form-card {
       border-radius: var(--radius-md);
       padding: 1rem;
@@ -363,7 +360,7 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
       outline: none;
-      box-shadow: inset 0 2px 4px rgba(22, 16, 36, 0.08);
+      box-shadow: inset 0 2px 4px rgba(22, 16, 36, 0.12);
     }
 
     input:focus, select:focus {
@@ -384,7 +381,6 @@
       font-weight: 700;
     }
 
-    /* Addon Cards */
     .addon-list {
       display: flex;
       flex-direction: column;
@@ -393,21 +389,22 @@
 
     .addon-card {
       border-radius: var(--radius-md);
-      padding: 0.95rem 1rem;
+      padding: 0.9rem 1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.58rem;
+      gap: 0.55rem;
     }
 
-    .addon-top {
+    .addon-header-click {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 0.5rem;
+      cursor: pointer;
     }
 
     .addon-title {
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -440,6 +437,18 @@
     .status-pill.warn { background: var(--warn-bg); color: var(--warn); }
     .status-pill.bad { background: var(--bad-bg); color: var(--bad); }
 
+    /* Collapsible manifest drawer */
+    .manifest-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding-top: 0.15rem;
+    }
+
+    .addon-card.expanded .manifest-drawer {
+      display: flex;
+    }
+
     .manifest-box {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.71rem;
@@ -450,16 +459,17 @@
       padding: 0.55rem 0.7rem;
       word-break: break-all;
       cursor: pointer;
-      box-shadow: inset 0 2px 4px rgba(22, 16, 36, 0.06);
-      transition: background 0.15s ease, transform 0.08s ease;
+      box-shadow: inset 0 2px 4px rgba(22, 16, 36, 0.08);
     }
 
     .manifest-box:hover {
       background: var(--purple-soft);
     }
 
-    .manifest-box:active {
-      transform: scale(0.99);
+    .expand-hint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      color: var(--muted);
     }
 
     .addon-meta {
@@ -481,7 +491,7 @@
 
     .act-btn {
       font-size: 0.7rem;
-      padding: 0.45rem 0.72rem;
+      padding: 0.45rem 0.7rem;
       border-radius: 10px;
       text-decoration: none;
       display: inline-flex;
@@ -513,7 +523,7 @@
       font-size: 0.74rem;
       padding: 0.58rem 1.05rem;
       border-radius: 999px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
       opacity: 0;
       pointer-events: none;
       transition: all 0.2s ease;
@@ -534,13 +544,30 @@
         <div class="brand-name">ADDON<span>VAULT</span></div>
       </div>
       <div class="top-btns">
-        <button type="button" class="tactile-btn chip-btn" id="themeBtn" onclick="toggleTheme()">DARK</button>
+        <button type="button" class="tactile-btn chip-btn" id="themeBtn" onclick="toggleTheme()">LIGHT</button>
         <button type="button" class="tactile-btn chip-btn" onclick="exportAddons()">EXPORT</button>
         <button type="button" class="tactile-btn chip-btn" onclick="document.getElementById('importInput').click()">IMPORT</button>
-        <button type="button" class="tactile-btn primary btn-add-big" onclick="toggleForm()">+ ADDON</button>
         <input type="file" id="importInput" accept="application/json,.json" style="display:none" onchange="importAddons(event)" />
       </div>
     </div>
+
+    <button type="button" class="tactile-btn primary full-add-bar" onclick="toggleForm()">+ ADD ADDON</button>
+
+    <form class="tactile-card form-card" id="addonForm" onsubmit="saveAddon(event)">
+      <input type="text" id="addonName" placeholder="Addon name (optional — auto-fills from URL/manifest)" />
+      <input type="text" id="addonUrl" placeholder="https://your-addon.onrender.com or .../manifest.json" required />
+      <div class="form-grid-2">
+        <select id="addonType">
+          <option value="STREAMS">STREAMS</option>
+          <option value="SUBTITLES">SUBTITLES</option>
+          <option value="META">META</option>
+          <option value="OTHER">OTHER</option>
+        </select>
+        <input type="text" id="addonHost" placeholder="Host (e.g. Render, CF)" />
+      </div>
+      <input type="text" id="addonNote" placeholder="Optional note (e.g. needs cookie or API key)" />
+      <button type="submit" class="tactile-btn primary btn-save" id="saveBtn">Save to Vault</button>
+    </form>
 
     <div class="tactile-card hero-card">
       <div class="hero-top">
@@ -548,7 +575,7 @@
         <span id="lastCheckLabel">READY</span>
       </div>
       <div class="hero-big"><span id="activeCount">0</span>/<span id="totalCount">0</span></div>
-      <div class="hero-sub" id="heroSub">Tap any manifest link to copy · Test status before opening Stremio</div>
+      <div class="hero-sub" id="heroSub">Tap any card to expand link · Test status before opening Stremio</div>
     </div>
 
     <div class="split-grid">
@@ -578,22 +605,6 @@
       <button type="button" class="tactile-btn pill" data-filter="OTHER" onclick="setFilter('OTHER', this)">OTHER</button>
     </div>
 
-    <form class="tactile-card form-card" id="addonForm" onsubmit="saveAddon(event)">
-      <input type="text" id="addonName" placeholder="Addon name (optional — auto-fills from URL/manifest)" />
-      <input type="text" id="addonUrl" placeholder="https://your-addon.onrender.com or .../manifest.json" required />
-      <div class="form-grid-2">
-        <select id="addonType">
-          <option value="STREAMS">STREAMS</option>
-          <option value="SUBTITLES">SUBTITLES</option>
-          <option value="META">META</option>
-          <option value="OTHER">OTHER</option>
-        </select>
-        <input type="text" id="addonHost" placeholder="Host (e.g. Render, CF)" />
-      </div>
-      <input type="text" id="addonNote" placeholder="Optional note (e.g. needs cookie or API key)" />
-      <button type="submit" class="tactile-btn primary btn-save" id="saveBtn">Save to Vault</button>
-    </form>
-
     <div class="addon-list" id="addonList"></div>
   </div>
 
@@ -603,6 +614,7 @@
     const STORAGE_KEY = 'stremio_addon_vault_v1';
     const THEME_KEY = 'stremio_addon_vault_theme';
     let addons = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    let expandedIds = new Set();
     let currentFilter = 'ALL';
     let pulseHistory = [];
 
@@ -614,7 +626,7 @@
     }
 
     function toggleTheme() {
-      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
       applyTheme(current === 'dark' ? 'light' : 'dark');
     }
 
@@ -681,9 +693,7 @@
             return { name: data.name.trim(), manifestTitle: data.name.trim() };
           }
         }
-      } catch {
-        // Fallback to URL-derived name if manifest fetch fails or times out
-      }
+      } catch {}
 
       return { name: fallbackNameFromUrl(manifestUrl), manifestTitle: null };
     }
@@ -699,6 +709,16 @@
       if (form.classList.contains('open')) {
         document.getElementById('addonUrl').focus();
       }
+    }
+
+    function toggleExpand(id) {
+      if (expandedIds.has(id)) {
+        expandedIds.delete(id);
+      } else {
+        expandedIds.add(id);
+      }
+      const card = document.getElementById(`addon-card-${id}`);
+      if (card) card.classList.toggle('expanded', expandedIds.has(id));
     }
 
     function setFilter(filter, btn) {
@@ -746,6 +766,7 @@
     }
 
     function deleteAddon(id) {
+      expandedIds.delete(id);
       addons = addons.filter(a => a.id !== id);
       persist();
       showToast('Removed addon');
@@ -920,7 +941,7 @@
         : addons.filter(a => a.type === currentFilter);
 
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="tactile-card empty-state">No Stremio addons in this view yet. Tap <strong>+ ADDON</strong> to store a manifest link.</div>`;
+        listEl.innerHTML = `<div class="tactile-card empty-state">No Stremio addons in this view yet. Tap <strong>+ ADD ADDON</strong> above to store a manifest link.</div>`;
         return;
       }
 
@@ -929,20 +950,26 @@
         const latencyText = typeof item.latencyMs === 'number' ? `${item.latencyMs}ms` : 'not pinged';
         const checkedText = item.lastChecked ? `checked ${item.lastChecked}` : 'never checked';
         const metaTitleText = item.addonMetaName ? `manifest: ${item.addonMetaName}` : '';
+        const isExpanded = expandedIds.has(item.id);
 
         return `
-          <div class="tactile-card addon-card">
-            <div class="addon-top">
-              <div class="addon-title">
-                <span>${escapeHtml(item.name)}</span>
-                <span class="tag-pill">${escapeHtml(item.type)}</span>
-                ${item.host ? `<span class="tag-pill">${escapeHtml(item.host)}</span>` : ''}
+          <div class="tactile-card addon-card ${isExpanded ? 'expanded' : ''}" id="addon-card-${item.id}">
+            <div class="addon-header-click" onclick="toggleExpand(${item.id})">
+              <div>
+                <div class="addon-title">
+                  <span>${escapeHtml(item.name)}</span>
+                  <span class="tag-pill">${escapeHtml(item.type)}</span>
+                  ${item.host ? `<span class="tag-pill">${escapeHtml(item.host)}</span>` : ''}
+                </div>
+                <div class="expand-hint">${isExpanded ? 'Tap header to hide link' : 'Tap header to show manifest URL'}</div>
               </div>
               <span class="status-pill ${statusClass(item.status)}">${escapeHtml(item.status)}</span>
             </div>
 
-            <div class="manifest-box" onclick="copyText('${escapeAttr(item.manifestUrl)}', 'Copied ${escapeAttr(item.name)} manifest')" title="Tap to copy manifest URL">
-              ${escapeHtml(item.manifestUrl)}
+            <div class="manifest-drawer">
+              <div class="manifest-box" onclick="copyText('${escapeAttr(item.manifestUrl)}', 'Copied ${escapeAttr(item.name)} manifest')" title="Tap to copy manifest URL">
+                ${escapeHtml(item.manifestUrl)}
+              </div>
             </div>
 
             ${item.note ? `<div class="addon-meta"><span>${escapeHtml(item.note)}</span></div>` : ''}
@@ -975,7 +1002,7 @@
       return String(str).replaceAll('\\', '\\\\').replaceAll("'", "\\'");
     }
 
-    applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+    applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
     render();
   </script>
 </body>
