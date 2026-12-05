@@ -310,7 +310,6 @@
     .bar-tick.slow { background: #a855f7; }
     .bar-tick.fail { background: var(--bad); }
 
-    /* Catalogs & Filters */
     .catalog-section {
       display: flex;
       flex-direction: column;
@@ -517,15 +516,15 @@
     .manifest-drawer {
       display: none;
       flex-direction: column;
-      gap: 0.35rem;
-      padding-top: 0.15rem;
+      gap: 0.55rem;
+      padding-top: 0.25rem;
     }
 
     .addon-card.expanded .manifest-drawer {
       display: flex;
     }
 
-    .manifest-box {
+    .locked-url-box {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.71rem;
       color: var(--purple);
@@ -538,8 +537,18 @@
       box-shadow: inset 0 2px 4px rgba(22, 16, 36, 0.08);
     }
 
-    .manifest-box:hover {
+    .locked-url-box:hover {
       background: var(--purple-soft);
+    }
+
+    .inline-edit-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
     }
 
     .expand-hint {
@@ -656,7 +665,7 @@
         <span id="lastCheckLabel">READY</span>
       </div>
       <div class="hero-big"><span id="activeCount">0</span>/<span id="totalCount">0</span></div>
-      <div class="hero-sub" id="heroSub">Tap any catalog to filter · Tap card header to expand URL</div>
+      <div class="hero-sub" id="heroSub">Tap catalog to filter · Tap card header to edit name or catalogs</div>
     </div>
 
     <div class="split-grid">
@@ -705,6 +714,7 @@
     let addons = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     let catalogs = JSON.parse(localStorage.getItem(CATALOGS_KEY) || '[]');
     let selectedFormCatalogs = new Set();
+    let draftCardCatalogs = {};
     let expandedIds = new Set();
     let activeFilter = { kind: 'ALL', value: 'ALL' };
     let pulseHistory = [];
@@ -740,7 +750,7 @@
 
     function toStremioProtocol(manifestUrl) {
       return manifestUrl.replace(/^https?:\/\//i, 'stremio://');
-    }
+          }
 
     function fallbackNameFromUrl(manifestUrl) {
       try {
@@ -853,19 +863,60 @@
       }).join('');
     }
 
+    function ensureCardDraft(id, existingCats = []) {
+      if (!draftCardCatalogs[id]) {
+        draftCardCatalogs[id] = new Set(existingCats);
+      }
+      return draftCardCatalogs[id];
+    }
+
+    function toggleCardCatalogDraft(id, cat, existingCats = []) {
+      const draft = ensureCardDraft(id, existingCats);
+      if (draft.has(cat)) {
+        draft.delete(cat);
+      } else {
+        draft.add(cat);
+      }
+      render();
+    }
+
+    function saveCardEdits(id) {
+      const item = addons.find(a => a.id === id);
+      if (!item) return;
+
+      const nameInput = document.getElementById(`edit-name-${id}`);
+      const newCatInput = document.getElementById(`edit-newcat-${id}`);
+      const updatedName = (nameInput?.value || '').trim() || item.name;
+      const draftSet = ensureCardDraft(id, item.catalogs || []);
+
+      if (newCatInput && newCatInput.value.trim()) {
+        const created = addCatalogName(newCatInput.value.trim());
+        if (created) draftSet.add(created);
+      }
+
+      item.name = updatedName;
+      item.catalogs = Array.from(draftSet);
+      delete draftCardCatalogs[id];
+      expandedIds.delete(id);
+      persist();
+      showToast(`Updated ${item.name}`);
+    }
+
     function selectFilter(kind, value) {
       activeFilter = { kind, value };
       render();
     }
 
     function toggleExpand(id) {
+      const item = addons.find(a => a.id === id);
       if (expandedIds.has(id)) {
         expandedIds.delete(id);
+        delete draftCardCatalogs[id];
       } else {
         expandedIds.add(id);
+        if (item) draftCardCatalogs[id] = new Set(item.catalogs || []);
       }
-      const card = document.getElementById(`addon-card-${id}`);
-      if (card) card.classList.toggle('expanded', expandedIds.has(id));
+      render();
     }
 
     async function saveAddon(e) {
@@ -916,6 +967,7 @@
 
     function deleteAddon(id) {
       expandedIds.delete(id);
+      delete draftCardCatalogs[id];
       addons = addons.filter(a => a.id !== id);
       persist();
       showToast('Removed addon');
@@ -1156,6 +1208,14 @@
         const metaTitleText = item.addonMetaName ? `manifest: ${item.addonMetaName}` : '';
         const isExpanded = expandedIds.has(item.id);
         const itemCats = Array.isArray(item.catalogs) ? item.catalogs : [];
+        const draftCats = ensureCardDraft(item.id, itemCats);
+
+        const catalogChipsHtml = catalogs.length
+          ? catalogs.map(cat => {
+              const sel = draftCats.has(cat) ? 'selected' : '';
+              return `<button type="button" class="cat-choice ${sel}" onclick="toggleCardCatalogDraft(${item.id}, '${escapeAttr(cat)}', ${escapeAttr(JSON.stringify(itemCats))})">${escapeHtml(cat)}</button>`;
+            }).join('')
+          : `<span class="expand-hint">No catalogs yet — add one below.</span>`;
 
         return `
           <div class="tactile-card addon-card ${isExpanded ? 'expanded' : ''}" id="addon-card-${item.id}">
@@ -1167,14 +1227,23 @@
                   ${item.host ? `<span class="tag-pill">${escapeHtml(item.host)}</span>` : ''}
                   ${itemCats.map(c => `<span class="tag-pill cat-tag">${escapeHtml(c)}</span>`).join('')}
                 </div>
-                <div class="expand-hint">${isExpanded ? 'Tap header to hide link' : 'Tap header to show manifest URL'}</div>
+                <div class="expand-hint">${isExpanded ? 'Tap header to collapse' : 'Tap header for URL, name & catalog edit'}</div>
               </div>
               <span class="status-pill ${statusClass(item.status)}">${escapeHtml(item.status)}</span>
             </div>
 
             <div class="manifest-drawer">
-              <div class="manifest-box" onclick="copyText('${escapeAttr(item.manifestUrl)}', 'Copied ${escapeAttr(item.name)} manifest')" title="Tap to copy manifest URL">
+              <div class="section-kicker">LINK LOCKED (TAP TO COPY · DELETE TO CHANGE)</div>
+              <div class="locked-url-box" onclick="copyText('${escapeAttr(item.manifestUrl)}', 'Copied ${escapeAttr(item.name)} manifest')" title="Tap to copy manifest URL">
                 ${escapeHtml(item.manifestUrl)}
+              </div>
+
+              <div class="inline-edit-box">
+                <div class="section-kicker">EDIT NAME & CATALOGS</div>
+                <input type="text" id="edit-name-${item.id}" value="${escapeAttr(item.name)}" placeholder="Addon name" />
+                <div class="cat-picker">${catalogChipsHtml}</div>
+                <input type="text" id="edit-newcat-${item.id}" placeholder="New catalog name (optional)" />
+                <button type="button" class="tactile-btn primary btn-save" onclick="saveCardEdits(${item.id})">Save Changes</button>
               </div>
             </div>
 
@@ -1205,11 +1274,4 @@
     }
 
     function escapeAttr(str = '') {
-      return String(str).replaceAll('\\', '\\\\').replaceAll("'", "\\'");
-    }
-
-    applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
-    render();
-  </script>
-</body>
-</html>
+    
