@@ -749,8 +749,7 @@
     }
 
     function toStremioProtocol(manifestUrl) {
-      return manifestUrl.replace(/^https?:\/\//i, 'stremio://');
-          }
+      return manifestUrl.replace(/^https?:\/\//i, 'stremio://');    }
 
     function fallbackNameFromUrl(manifestUrl) {
       try {
@@ -859,8 +858,13 @@
       }
       picker.innerHTML = catalogs.map(cat => {
         const sel = selectedFormCatalogs.has(cat) ? 'selected' : '';
-        return `<button type="button" class="cat-choice ${sel}" onclick="toggleFormCatalogChoice('${escapeAttr(cat)}')">${escapeHtml(cat)}</button>`;
+        return `<button type="button" class="cat-choice ${sel}" data-cat="${escapeAttr(cat)}" onclick="onFormCatClick(this)">${escapeHtml(cat)}</button>`;
       }).join('');
+    }
+
+    function onFormCatClick(el) {
+      const cat = el.getAttribute('data-cat');
+      if (cat) toggleFormCatalogChoice(cat);
     }
 
     function ensureCardDraft(id, existingCats = []) {
@@ -878,6 +882,15 @@
         draft.add(cat);
       }
       render();
+    }
+
+    function onCardCatClick(el) {
+      const id = Number(el.getAttribute('data-id'));
+      const cat = el.getAttribute('data-cat');
+      const item = addons.find(a => a.id === id);
+      if (!Number.isNaN(id) && cat && item) {
+        toggleCardCatalogDraft(id, cat, item.catalogs || []);
+      }
     }
 
     function saveCardEdits(id) {
@@ -905,6 +918,12 @@
     function selectFilter(kind, value) {
       activeFilter = { kind, value };
       render();
+    }
+
+    function onFilterClick(el) {
+      const kind = el.getAttribute('data-kind');
+      const value = el.getAttribute('data-value');
+      if (kind && value !== null) selectFilter(kind, value);
     }
 
     function toggleExpand(id) {
@@ -986,6 +1005,12 @@
         ta.remove();
         showToast(label);
       }
+    }
+
+    function onCopyManifestClick(el) {
+      const url = el.getAttribute('data-url');
+      const name = el.getAttribute('data-name') || 'Addon';
+      if (url) copyText(url, `Copied ${name} manifest`);
     }
 
     function recordPulse(ok, ms) {
@@ -1146,7 +1171,7 @@
 
       const allActive = activeFilter.kind === 'ALL' ? 'active' : '';
       let html = `
-        <button type="button" class="tactile-btn pill ${allActive}" onclick="selectFilter('ALL', 'ALL')">
+        <button type="button" class="tactile-btn pill ${allActive}" data-kind="ALL" data-value="ALL" onclick="onFilterClick(this)">
           ALL <span class="pill-count">${addons.length}</span>
         </button>
       `;
@@ -1155,7 +1180,7 @@
         const count = addons.filter(a => Array.isArray(a.catalogs) && a.catalogs.includes(cat)).length;
         const isAct = activeFilter.kind === 'CATALOG' && activeFilter.value === cat ? 'active' : '';
         html += `
-          <button type="button" class="tactile-btn pill cat-pill ${isAct}" onclick="selectFilter('CATALOG', '${escapeAttr(cat)}')">
+          <button type="button" class="tactile-btn pill cat-pill ${isAct}" data-kind="CATALOG" data-value="${escapeAttr(cat)}" onclick="onFilterClick(this)">
             ${escapeHtml(cat)} <span class="pill-count">${count}</span>
           </button>
         `;
@@ -1165,7 +1190,7 @@
         const count = addons.filter(a => a.type === t).length;
         const isAct = activeFilter.kind === 'TYPE' && activeFilter.value === t ? 'active' : '';
         html += `
-          <button type="button" class="tactile-btn pill ${isAct}" onclick="selectFilter('TYPE', '${t}')">
+          <button type="button" class="tactile-btn pill ${isAct}" data-kind="TYPE" data-value="${t}" onclick="onFilterClick(this)">
             ${t} <span class="pill-count">${count}</span>
           </button>
         `;
@@ -1213,7 +1238,7 @@
         const catalogChipsHtml = catalogs.length
           ? catalogs.map(cat => {
               const sel = draftCats.has(cat) ? 'selected' : '';
-              return `<button type="button" class="cat-choice ${sel}" onclick="toggleCardCatalogDraft(${item.id}, '${escapeAttr(cat)}', ${escapeAttr(JSON.stringify(itemCats))})">${escapeHtml(cat)}</button>`;
+              return `<button type="button" class="cat-choice ${sel}" data-id="${item.id}" data-cat="${escapeAttr(cat)}" onclick="onCardCatClick(this)">${escapeHtml(cat)}</button>`;
             }).join('')
           : `<span class="expand-hint">No catalogs yet — add one below.</span>`;
 
@@ -1234,7 +1259,7 @@
 
             <div class="manifest-drawer">
               <div class="section-kicker">LINK LOCKED (TAP TO COPY · DELETE TO CHANGE)</div>
-              <div class="locked-url-box" onclick="copyText('${escapeAttr(item.manifestUrl)}', 'Copied ${escapeAttr(item.name)} manifest')" title="Tap to copy manifest URL">
+              <div class="locked-url-box" data-url="${escapeAttr(item.manifestUrl)}" data-name="${escapeAttr(item.name)}" onclick="onCopyManifestClick(this)" title="Tap to copy manifest URL">
                 ${escapeHtml(item.manifestUrl)}
               </div>
 
@@ -1251,12 +1276,12 @@
 
             <div class="addon-meta">
               <span>${latencyText} · ${checkedText}</span>
-              <span>${escapeHtml(metaTitleText)}</span>
+                         <span>${escapeHtml(metaTitleText)}</span>
             </div>
 
             <div class="addon-actions">
               <button type="button" class="tactile-btn primary act-btn" onclick="checkAddon(${item.id})">TEST</button>
-              <button type="button" class="tactile-btn act-btn" onclick="copyText('${escapeAttr(item.manifestUrl)}', 'Copied manifest URL')">COPY URL</button>
+              <button type="button" class="tactile-btn act-btn" data-url="${escapeAttr(item.manifestUrl)}" onclick="copyText(this.getAttribute('data-url'), 'Copied manifest URL')">COPY URL</button>
               <a class="tactile-btn act-btn" href="${escapeAttr(stremioUrl)}">STREMIO</a>
               <button type="button" class="tactile-btn act-btn del" onclick="deleteAddon(${item.id})" title="Delete">✕</button>
             </div>
@@ -1274,4 +1299,17 @@
     }
 
     function escapeAttr(str = '') {
-    
+      return String(str)
+        .replaceAll('&', '&amp;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+    render();
+  </script>
+</body>
+</html>
+
+              
+   
