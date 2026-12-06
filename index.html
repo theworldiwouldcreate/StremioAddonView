@@ -1,1359 +1,1411 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="night">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StremioAddonVault — -SAV- Tactical Addon Registry</title>
-  <!-- Google Fonts: Anton (Ultra-Condensed Display), Plus Jakarta Sans (Geometric UI), JetBrains Mono (Telemetry) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Anton"', 'sans-serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            obsidian: '#111111',
-            charcoal: '#222222',
-            charcoalHover: '#2A2A2A',
-            silverStone: '#E6E6E6',
-            crispWhite: '#F5F5F5',
-            dayCard: '#F7F7F7',
-            signalRed: '#FF1E1E',
-            skyCyan: '#19B5FE',
-            pillDark: '#1C1C1C',
-          },
-          borderRadius: {
-            bento: '22px',
-          }
-        }
-      }
-    };
-  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>StremioAddonVault // -SAV-</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20512%20512'%3E%3Crect%20width='512'%20height='512'%20rx='112'%20fill='%23111111'/%3E%3Crect%20x='24'%20y='24'%20width='464'%20height='464'%20rx='92'%20fill='%231C1C1C'%20stroke='%232E2E2E'%20stroke-width='6'/%3E%3Ccircle%20cx='116'%20cy='116'%20r='24'%20fill='%23FF1E1E'/%3E%3Ctext%20x='256'%20y='302'%20text-anchor='middle'%20fill='%23F5F5F5'%20font-family='sans-serif'%20font-weight='900'%20font-size='136'%3E-SAV-%3C/text%3E%3Crect%20x='136'%20y='356'%20width='240'%20height='14'%20rx='7'%20fill='%2319B5FE'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20512%20512'%3E%3Crect%20width='512'%20height='512'%20rx='112'%20fill='%23111111'/%3E%3Crect%20x='24'%20y='24'%20width='464'%20height='464'%20rx='92'%20fill='%231C1C1C'%20stroke='%232E2E2E'%20stroke-width='6'/%3E%3Ccircle%20cx='116'%20cy='116'%20r='24'%20fill='%23FF1E1E'/%3E%3Ctext%20x='256'%20y='302'%20text-anchor='middle'%20fill='%23F5F5F5'%20font-family='sans-serif'%20font-weight='900'%20font-size='136'%3E-SAV-%3C/text%3E%3Crect%20x='136'%20y='356'%20width='240'%20height='14'%20rx='7'%20fill='%2319B5FE'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#111111" id="metaThemeColor">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Tactile Industrial Micro-Dot Grid & Custom Scrollbars */
     :root {
-      --bg-canvas: #E6E6E6;
-      --dot-color: rgba(0, 0, 0, 0.085);
-      --card-surface: #F7F7F7;
-      --card-border: rgba(0, 0, 0, 0.08);
-      --text-primary: #111111;
-      --text-muted: #5A5A5A;
-    }
-
-    html.dark {
       --bg-canvas: #111111;
-      --dot-color: rgba(255, 255, 255, 0.065);
-      --card-surface: #222222;
-      --card-border: rgba(255, 255, 255, 0.07);
+      --bg-grid: rgba(255, 255, 255, 0.03);
+      --card-surface: #1E1E1E;
+      --card-elevated: #272729;
+      --card-inset: #131314;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.09);
       --text-primary: #F5F5F5;
-      --text-muted: #999999;
+      --text-secondary: #8A8A8E;
+      --text-muted: #5C5C60;
+      --white-widget-bg: #F5F5F5;
+      --white-widget-text: #111111;
+      --white-widget-sub: #66666A;
+      --accent-cyan: #19B5FE;
+      --accent-cyan-dim: rgba(25, 181, 254, 0.16);
+      --accent-cyan-text: #061822;
+      --accent-red: #FF1E1E;
+      --accent-red-dim: rgba(255, 30, 30, 0.16);
+      --accent-green: #22C55E;
+      --btn-neutral-bg: #2C2C2E;
+      --btn-neutral-text: #E5E5EA;
+      --btn-primary-bg: #8E8E93;
+      --btn-primary-text: #111111;
+      --shadow-card: 0 14px 30px rgba(0, 0, 0, 0.45);
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --radius-pill: 999px;
     }
 
-    body {
-      background-color: var(--bg-canvas);
-      background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
-      background-size: 16px 16px;
-      color: var(--text-primary);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
-      overflow-x: hidden;
+    [data-theme="day"] {
+      --bg-canvas: #E4E4E7;
+      --bg-grid: rgba(0, 0, 0, 0.045);
+      --card-surface: #F6F6F8;
+      --card-elevated: #EAEAEF;
+      --card-inset: #DFDFE4;
+      --card-border: rgba(0, 0, 0, 0.08);
+      --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --text-primary: #141416;
+      --text-secondary: #5E5E64;
+      --text-muted: #8E8E94;
+      --white-widget-bg: #1B1B1E;
+      --white-widget-text: #F5F5F5;
+      --white-widget-sub: #9A9AA0;
+      --accent-cyan: #0EA5E9;
+      --accent-cyan-dim: rgba(14, 165, 233, 0.15);
+      --accent-cyan-text: #FFFFFF;
+      --accent-red: #FF1E1E;
+      --accent-red-dim: rgba(255, 30, 30, 0.13);
+      --accent-green: #16A34A;
+      --btn-neutral-bg: #E2E2E7;
+      --btn-neutral-text: #1C1C1E;
+      --btn-primary-bg: #1C1C1E;
+      --btn-primary-text: #F5F5F5;
+      --shadow-card: 0 12px 26px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Tactile Bento Card Elevation & Mechanical Press */
-    .bento-card {
-      border-radius: 22px;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.3s ease, border-color 0.3s ease;
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      background-image:
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 14px 14px 96px;
+      transition: background-color 0.28s ease, color 0.28s ease;
     }
 
-    .bento-dark {
-      background-color: #222222;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      color: #F5F5F5;
-      box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    html:not(.dark) .bento-adaptive {
-      background-color: #F7F7F7;
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      color: #111111;
-      box-shadow: 0 10px 25px -12px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
-
-    html.dark .bento-adaptive {
-      background-color: #222222;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      color: #F5F5F5;
-      box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    }
-
-    .bento-white {
-      background-color: #F5F5F5;
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      color: #111111;
-      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.25), inset 0 1px 0 #FFFFFF;
-    }
-
-    html:not(.dark) .bento-white {
-      background-color: #1C1C1C;
-      border: 1px solid rgba(0, 0, 0, 0.15);
-      color: #F5F5F5;
-      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-
-    /* Kinetic Header Morph Transition */
-    .kinetic-brand-wrapper {
-      display: inline-grid;
+    /* Sticky Tactile Top Bar */
+    .top-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      display: flex;
       align-items: center;
-      overflow: hidden;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-surface);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-highlight), var(--shadow-card);
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
       cursor: pointer;
       user-select: none;
+      overflow: hidden;
+      min-height: 44px;
+      transition: transform 0.15s ease, background-color 0.25s ease;
     }
 
-    .kinetic-word {
-      grid-area: 1 / 1;
-      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.42s ease, letter-spacing 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    .brand-pill:active {
+      transform: scale(0.97);
+    }
+
+    .live-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent-red);
+      box-shadow: 0 0 10px rgba(255, 30, 30, 0.75);
+      flex-shrink: 0;
+      animation: pulseDot 2.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.65; transform: scale(0.9); }
+    }
+
+    .brand-morph {
+      position: relative;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    .brand-label {
+      display: inline-block;
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       white-space: nowrap;
     }
 
-    .kinetic-word.is-active {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
-
-    .kinetic-word.is-hidden-up {
-      opacity: 0;
-      transform: translateY(-115%) scale(0.94);
-      pointer-events: none;
-    }
-
-    .kinetic-word.is-hidden-down {
-      opacity: 0;
-      transform: translateY(115%) scale(0.94);
-      pointer-events: none;
-    }
-
-    /* Hardware Toggle Switch */
-    .hardware-switch {
-      position: relative;
-      width: 56px;
-      height: 28px;
-      border-radius: 999px;
-      transition: background-color 0.25s ease;
-      cursor: pointer;
-    }
-
-    .hardware-switch-thumb {
+    .brand-label.hidden {
       position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
     }
 
-    html.dark .hardware-switch-thumb {
-      transform: translateX(28px);
+    .brand-label.visible {
+      position: relative;
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    /* Signal Red Pulse */
-    @keyframes signalPulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 30, 30, 0.65); }
-      50% { transform: scale(1.06); box-shadow: 0 0 0 8px rgba(255, 30, 30, 0); }
-    }
-    .red-beacon {
-      animation: signalPulse 2.4s infinite ease-in-out;
-    }
-
-    /* Cyan Progress Scan Bar */
-    @keyframes cyanSweep {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(220%); }
-    }
-    .cyan-loading-bar {
-      animation: cyanSweep 1.2s infinite cubic-bezier(0.4, 0, 0.2, 1);
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-surface);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-highlight), var(--shadow-card);
+      border-radius: var(--radius-pill);
+      padding: 7px 10px 7px 15px;
+      cursor: pointer;
+      user-select: none;
+      min-height: 44px;
     }
 
-    /* Tactile Button Press */
+    .theme-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+    }
+
+    .rocker-track {
+      width: 44px;
+      height: 26px;
+      border-radius: var(--radius-pill);
+      background: var(--card-inset);
+      border: 1px solid var(--card-border);
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      transition: background 0.25s ease;
+    }
+
+    .rocker-knob {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--text-secondary);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    }
+
+    [data-theme="night"] .rocker-knob {
+      transform: translateX(18px);
+      background: #D1D1D6;
+    }
+
+    [data-theme="day"] .rocker-knob {
+      transform: translateX(0);
+      background: #1C1C1E;
+    }
+
+    /* Bento Grid Modules */
+    .bento-card {
+      background: var(--card-surface);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-highlight), var(--shadow-card);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .top-bento-row {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .top-bento-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .telemetry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .micro-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .status-display {
+      font-family: 'Anton', sans-serif;
+      font-size: 46px;
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-top: 4px;
+    }
+
+    .ping-readout {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      background: var(--accent-cyan-dim);
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .action-row-3 {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      gap: 8px;
+    }
+
     .tactile-btn {
-      transition: transform 0.12s ease, background-color 0.2s ease, opacity 0.2s ease;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 11px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.2s ease;
     }
+
     .tactile-btn:active {
       transform: scale(0.96);
     }
 
-    /* Hide Scrollbar on Horizontal Category Strip */
-    .no-scrollbar::-webkit-scrollbar {
+    .btn-cyan {
+      background: var(--accent-cyan);
+      color: var(--accent-cyan-text);
+      border-color: transparent;
+    }
+
+    .btn-neutral {
+      background: var(--btn-neutral-bg);
+      color: var(--btn-neutral-text);
+    }
+
+    .btn-solid-submit {
+      width: 100%;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: transform 0.12s ease, background-color 0.2s ease;
+    }
+
+    .btn-solid-submit:hover {
+      background: var(--accent-cyan);
+      color: var(--accent-cyan-text);
+    }
+
+    .btn-solid-submit:active {
+      transform: scale(0.98);
+    }
+
+    /* High-Contrast White Bento Card */
+    .contrast-widget {
+      background: var(--white-widget-bg);
+      color: var(--white-widget-text);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .contrast-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .contrast-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white-widget-sub);
+    }
+
+    .cyan-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+    }
+
+    .contrast-big-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 54px;
+      line-height: 0.95;
+      letter-spacing: 0.01em;
+      margin: 10px 0 6px;
+    }
+
+    .contrast-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--white-widget-sub);
+    }
+
+    /* Intake Module */
+    .intake-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cyan-badge {
+      background: var(--accent-cyan);
+      color: var(--accent-cyan-text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      padding: 6px 11px;
+      border-radius: 9px;
+      text-transform: uppercase;
+    }
+
+    .auto-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+    }
+
+    .telemetry-bar-track {
+      width: 100%;
+      height: 6px;
+      background: var(--card-inset);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .telemetry-bar-fill {
+      width: 34%;
+      height: 100%;
+      background: var(--accent-cyan);
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+
+    .field-group {
+      margin-bottom: 13px;
+    }
+
+    .field-label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .field-label span {
+      color: var(--accent-cyan);
+    }
+
+    .tactile-input, .tactile-select {
+      width: 100%;
+      background: var(--card-inset);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .tactile-input:focus, .tactile-select:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .tactile-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .category-row {
+      display: grid;
+      grid-template-columns: 1fr 46px;
+      gap: 8px;
+    }
+
+    .add-cat-btn {
+      background: var(--btn-neutral-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .add-cat-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Filter & Search Bar */
+    .filter-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .category-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .category-pills::-webkit-scrollbar {
       display: none;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+
+    .cat-pill {
+      background: var(--card-surface);
+      border: 1px solid var(--card-border);
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .cat-pill.active {
+      background: var(--accent-cyan);
+      color: var(--accent-cyan-text);
+      border-color: transparent;
+    }
+
+    .cat-count {
+      font-size: 10px;
+      opacity: 0.8;
+    }
+
+    /* Addon Cards List */
+    .vault-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .addon-card {
+      background: var(--card-surface);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-highlight), var(--shadow-card);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .addon-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .addon-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .addon-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--card-inset);
+      border: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Anton', sans-serif;
+      font-size: 18px;
+      color: var(--accent-cyan);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .addon-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .addon-title-wrap {
+      min-width: 0;
+    }
+
+    .addon-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .addon-orig-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .addon-badges-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .cat-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--btn-neutral-bg);
+      color: var(--text-primary);
+    }
+
+    .latency-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .status-dot-sm {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .status-dot-sm.ok { background: var(--accent-green); }
+    .status-dot-sm.err { background: var(--accent-red); }
+
+    .addon-desc {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--card-inset);
+      border: 1px solid var(--card-border);
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .chip.res {
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan-dim);
+    }
+
+    .url-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card-inset);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 9px 11px;
+    }
+
+    .url-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .mini-icon-btn {
+      background: var(--btn-neutral-bg);
+      border: none;
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .addon-actions {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 0.8fr;
+      gap: 8px;
+    }
+
+    .install-link {
+      text-decoration: none;
+      background: var(--accent-cyan);
+      color: var(--accent-cyan-text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-danger {
+      background: var(--accent-red-dim);
+      color: var(--accent-red);
+      border: 1px solid rgba(255, 30, 30, 0.25);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 18px;
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card-surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .close-btn {
+      background: var(--btn-neutral-bg);
+      border: none;
+      color: var(--text-primary);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .modal-textarea {
+      width: 100%;
+      min-height: 130px;
+      background: var(--card-inset);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+
+    .modal-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--white-widget-bg);
+      color: var(--white-widget-text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      text-transform: uppercase;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
-<body class="min-h-screen pb-16 selection:bg-skyCyan selection:text-black">
-
-  <!-- STICKY KINETIC TOP COMMAND BAR -->
-  <header id="topBar" class="sticky top-0 z-40 backdrop-blur-md bg-[#E6E6E6]/85 dark:bg-[#111111]/85 border-b border-black/10 dark:border-white/10 transition-colors duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
-      
-      <!-- Kinetic Brand Capsule ("StremioAddonVault" <-> "-SAV-") -->
-      <div class="flex items-center gap-3 min-w-0">
-        <button
-          id="kineticBrandBtn"
-          type="button"
-          title="Click to morph brand label (auto-cycles every 4s)"
-          class="group flex items-center gap-3 px-4 py-2 rounded-full bg-[#1C1C1C] dark:bg-[#222222] border border-black/15 dark:border-white/10 text-[#F5F5F5] shadow-md tactile-btn"
-        >
-          <span class="w-3 h-3 rounded-full bg-signalRed red-beacon shrink-0"></span>
-          <span class="kinetic-brand-wrapper text-left">
-            <span id="brandFull" class="kinetic-word is-active font-sans font-extrabold text-base sm:text-xl tracking-tight">
-              Stremio<span class="text-skyCyan">Addon</span>Vault
-            </span>
-            <span id="brandShort" class="kinetic-word is-hidden-down font-display text-xl sm:text-2xl tracking-wider text-white">
-              -SAV-
-            </span>
-          </span>
-          <span class="hidden md:inline-block font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-white/10 text-white/70 group-hover:text-skyCyan transition-colors">
-            VAULT OS
-          </span>
-        </button>
-
-        <div class="hidden lg:flex flex-col">
-          <span class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] opacity-60">STREMIO ADDON REGISTRY</span>
-          <span id="headerTelemetrySub" class="font-mono text-xs font-bold text-skyCyan">LOCAL ENCRYPTED STORAGE // READY</span>
+<body>
+  <div class="app-shell">
+    <!-- Top Kinetic Header & Theme Switch -->
+    <header class="top-bar">
+      <div class="brand-pill" id="brandToggle" title="Tap to switch title">
+        <span class="live-dot"></span>
+        <div class="brand-morph">
+          <span class="brand-label visible" id="brandFull">StremioAddonVault</span>
+          <span class="brand-label hidden" id="brandShort">-SAV-</span>
         </div>
       </div>
 
-      <!-- Right Controls: Quick Export/Import + DAY/NIGHT Hardware Toggle -->
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <button
-          id="openTransferBtnTop"
-          type="button"
-          class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 border border-black/10 dark:border-white/10 tactile-btn"
-        >
-          <svg class="w-3.5 h-3.5 text-skyCyan" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
-          </svg>
-          <span>Backup / Restore</span>
-        </button>
+      <button class="theme-switch" id="themeToggle" type="button" aria-label="Toggle Day or Night theme">
+        <span class="theme-label" id="themeText">NIGHT</span>
+        <span class="rocker-track">
+          <span class="rocker-knob"></span>
+        </span>
+      </button>
+    </header>
 
-        <!-- Hardware DAY / NIGHT Toggle Switch (Matching bottom of left phone in reference image) -->
-        <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10">
-          <span id="modeLabelText" class="font-mono text-[11px] font-bold uppercase tracking-widest select-none">NIGHT</span>
-          <button
-            id="themeToggleBtn"
-            type="button"
-            role="switch"
-            aria-checked="true"
-            aria-label="Toggle Day and Night Mode"
-            class="hardware-switch bg-[#BDBDBD] dark:bg-[#333333] border border-black/15 dark:border-white/15"
-          >
-            <span class="hardware-switch-thumb bg-[#1C1C1C] dark:bg-[#F5F5F5] shadow"></span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- MAIN BENTO CONTAINER -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
-
-    <!-- TOP BENTO TELEMETRY & QUICK-ADD GRID -->
-    <section class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
-
-      <!-- WIDGET 1: Total Stored Addons + Red Beacon Circle (Matches top-left widget of dark phone) -->
-      <div class="md:col-span-4 lg:col-span-3 bento-card bento-adaptive p-5 sm:p-6 flex flex-col justify-between min-h-[175px]">
-        <div class="flex items-start justify-between gap-3">
+    <!-- Telemetry & Vault Summary Bento Row -->
+    <section class="top-bento-row">
+      <div class="bento-card">
+        <div class="telemetry-header">
           <div>
-            <span class="font-mono text-[11px] font-bold uppercase tracking-widest opacity-60 block">VAULT CAPACITY</span>
-            <div id="totalAddonsCounter" class="font-display text-6xl sm:text-7xl leading-none tracking-tight mt-1">00</div>
+            <div class="micro-tag">SYSTEM TELEMETRY</div>
+            <div class="status-display" id="statusWord">READY</div>
           </div>
-          <!-- Iconic Vivid Red Circle from Reference UI -->
-          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-signalRed shadow-[0_0_28px_rgba(255,30,30,0.45)] flex flex-col items-center justify-center text-white shrink-0">
-            <span id="pinnedCountBadge" class="font-display text-2xl leading-none">0</span>
-            <span class="font-mono text-[9px] font-bold uppercase tracking-wider opacity-90">PINNED</span>
-          </div>
+          <div class="ping-readout" id="avgPingBadge">-- MS</div>
         </div>
-        <div class="pt-4 mt-2 border-t border-black/10 dark:border-white/10 flex items-center justify-between font-mono text-[11px] font-bold">
-          <span class="opacity-70">STORED MANIFESTS</span>
-          <span id="onlineStatsLabel" class="text-skyCyan uppercase">ALL SYNCED</span>
+        <div class="action-row-3">
+          <button class="tactile-btn btn-cyan" id="pingAllBtn" type="button">⚡ PING ALL</button>
+          <button class="tactile-btn btn-neutral" id="openExportBtn" type="button">EXPORT</button>
+          <button class="tactile-btn btn-neutral" id="openImportBtn" type="button">IMPORT</button>
         </div>
       </div>
 
-      <!-- WIDGET 2: Category Matrix White Highlight Card (Matches top-right white widget of dark phone) -->
-      <div class="md:col-span-8 lg:col-span-4 bento-card bento-white p-5 sm:p-6 flex flex-col justify-between min-h-[175px]">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-[11px] font-bold uppercase tracking-widest opacity-65">CATEGORY TELEMETRY</span>
-          <span id="customCatCountPill" class="font-mono text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-black/10 dark:bg-white/15">
-            4 DEFAULT
-          </span>
+      <div class="contrast-widget">
+        <div class="contrast-top">
+          <span class="contrast-tag">VAULT CAPACITY</span>
+          <span class="cyan-dot"></span>
         </div>
-
-        <div class="grid grid-cols-4 gap-2 my-3 text-center">
-          <button type="button" data-quick-cat="Streams" class="group p-2 rounded-2xl hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
-            <div class="font-mono text-[10px] font-bold uppercase tracking-wider opacity-65 group-hover:text-skyCyan">STREAMS</div>
-            <div id="countStreams" class="font-display text-3xl sm:text-4xl mt-1">0</div>
-            <div class="h-1 w-6 mx-auto mt-1 rounded-full bg-skyCyan"></div>
-          </button>
-          <button type="button" data-quick-cat="Subs" class="group p-2 rounded-2xl hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
-            <div class="font-mono text-[10px] font-bold uppercase tracking-wider opacity-65 group-hover:text-skyCyan">SUBS</div>
-            <div id="countSubs" class="font-display text-3xl sm:text-4xl mt-1">0</div>
-            <div class="h-1 w-6 mx-auto mt-1 rounded-full bg-signalRed"></div>
-          </button>
-          <button type="button" data-quick-cat="Metadata" class="group p-2 rounded-2xl hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
-            <div class="font-mono text-[10px] font-bold uppercase tracking-wider opacity-65 group-hover:text-skyCyan">META</div>
-            <div id="countMetadata" class="font-display text-3xl sm:text-4xl mt-1">0</div>
-            <div class="h-1 w-6 mx-auto mt-1 rounded-full bg-current opacity-40"></div>
-          </button>
-          <button type="button" data-quick-cat="Others" class="group p-2 rounded-2xl hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
-            <div class="font-mono text-[10px] font-bold uppercase tracking-wider opacity-65 group-hover:text-skyCyan">OTHERS</div>
-            <div id="countOthers" class="font-display text-3xl sm:text-4xl mt-1">0</div>
-            <div class="h-1 w-6 mx-auto mt-1 rounded-full bg-current opacity-20"></div>
-          </button>
-        </div>
-
-        <div class="font-mono text-[10px] font-bold uppercase tracking-wider opacity-60 flex justify-between">
-          <span>TAP COLUMN TO FILTER</span>
-          <span id="customOverflowHint">+0 CUSTOM</span>
-        </div>
-      </div>
-
-      <!-- WIDGET 4: System Status & Diagnostics White Card (Matches bottom-left "GOOD" card in reference) -->
-      <div class="md:col-span-12 lg:col-span-5 bento-card bento-adaptive p-5 sm:p-6 flex flex-col justify-between min-h-[175px]">
-        <div class="flex items-start justify-between gap-4">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-skyCyan"></span>
-              <span class="font-mono text-[11px] font-bold uppercase tracking-widest opacity-65">VAULT DIAGNOSTICS</span>
-            </div>
-            <div id="systemStatusReadout" class="font-display text-5xl sm:text-6xl tracking-tight mt-1 uppercase">READY</div>
-          </div>
-
-          <div class="text-right font-mono">
-            <span class="text-[10px] uppercase opacity-60 block">AVG LATENCY</span>
-            <span id="avgLatencyReadout" class="text-sm font-bold text-skyCyan">-- MS</span>
-          </div>
-        </div>
-
-        <!-- Action Pill Strip -->
-        <div class="grid grid-cols-3 gap-2 pt-4 mt-2 border-t border-black/10 dark:border-white/10">
-          <button
-            id="pingAllBtn"
-            type="button"
-            class="px-3 py-2.5 rounded-xl bg-skyCyan text-black font-mono text-xs font-bold uppercase tracking-wider hover:brightness-110 tactile-btn flex items-center justify-center gap-1.5"
-          >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-            <span>Ping All</span>
-          </button>
-          <button
-            id="exportQuickBtn"
-            type="button"
-            class="px-3 py-2.5 rounded-xl bg-black/10 dark:bg-white/10 hover:bg-black/15 dark:hover:bg-white/15 font-mono text-xs font-bold uppercase tracking-wider tactile-btn"
-          >
-            Export
-          </button>
-          <button
-            id="importQuickBtn"
-            type="button"
-            class="px-3 py-2.5 rounded-xl bg-black/10 dark:bg-white/10 hover:bg-black/15 dark:hover:bg-white/15 font-mono text-xs font-bold uppercase tracking-wider tactile-btn"
-          >
-            Import
-          </button>
-        </div>
-      </div>
-
-      <!-- WIDGET 3: Wide Quick-Add Addon Intake Module (Matches wide middle forecast bar with cyan progress indicator) -->
-      <div class="md:col-span-12 bento-card bento-adaptive p-5 sm:p-7 relative overflow-hidden">
-        <!-- Cyan-Blue Progress Telemetry Bar (Reference UI signature) -->
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-2.5">
-            <span class="px-2.5 py-1 rounded-md bg-skyCyan text-black font-mono text-[11px] font-bold uppercase tracking-wider">
-              INTAKE // ADD MANIFEST
-            </span>
-            <span class="font-mono text-xs opacity-70 hidden sm:inline">
-              Paste <code class="text-skyCyan">https://.../manifest.json</code> or <code class="text-skyCyan">stremio://...</code> — Name &amp; metadata auto-extract
-            </span>
-          </div>
-          <span id="intakeStatusBadge" class="font-mono text-[11px] font-bold uppercase tracking-wider text-skyCyan">
-            AUTO-DETECT IDLE
-          </span>
-        </div>
-
-        <!-- Visual Cyan Segment Bar -->
-        <div class="w-full h-3 rounded-full bg-black/10 dark:bg-black/50 p-0.5 mb-5 overflow-hidden flex items-center">
-          <div id="intakeProgressFill" class="h-full w-1/3 rounded-full bg-skyCyan transition-all duration-500"></div>
-        </div>
-
-        <!-- Addon Intake Form -->
-        <form id="addAddonForm" class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
-          <!-- Manifest URL (Primary) -->
-          <div class="md:col-span-5">
-            <label for="manifestUrlInput" class="block font-mono text-[10px] font-bold uppercase tracking-widest opacity-70 mb-1.5">
-              1. Stremio Manifest URL *
-            </label>
-            <div class="relative">
-              <input
-                id="manifestUrlInput"
-                type="text"
-                required
-                placeholder="https://torrentio.strem.fun/manifest.json"
-                class="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#161616] border border-black/15 dark:border-white/10 font-mono text-xs sm:text-sm focus:outline-none focus:border-skyCyan transition-colors"
-              />
-              <button
-                id="clearUrlInputBtn"
-                type="button"
-                title="Clear URL"
-                class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-1 rounded text-[10px] font-mono uppercase bg-black/10 dark:bg-white/10 hover:bg-signalRed hover:text-white transition-colors"
-              >
-                CLR
-              </button>
-            </div>
-          </div>
-
-          <!-- Optional Custom Alias Name -->
-          <div class="md:col-span-3">
-            <label for="customNameInput" class="block font-mono text-[10px] font-bold uppercase tracking-widest opacity-70 mb-1.5">
-              2. Custom Name <span class="text-skyCyan">(Optional)</span>
-            </label>
-            <input
-              id="customNameInput"
-              type="text"
-              placeholder="Auto-uses addon manifest name"
-              class="w-full px-4 py-3 rounded-xl bg-white dark:bg-[#161616] border border-black/15 dark:border-white/10 text-xs sm:text-sm font-semibold focus:outline-none focus:border-skyCyan transition-colors"
-            />
-          </div>
-
-          <!-- Category Selector + Inline New Category -->
-          <div class="md:col-span-2">
-            <label for="categorySelect" class="block font-mono text-[10px] font-bold uppercase tracking-widest opacity-70 mb-1.5">
-              3. Category
-            </label>
-            <div class="flex gap-1.5">
-              <select
-                id="categorySelect"
-                class="w-full px-3 py-3 rounded-xl bg-white dark:bg-[#161616] border border-black/15 dark:border-white/10 text-xs sm:text-sm font-bold focus:outline-none focus:border-skyCyan transition-colors"
-              >
-                <option value="AUTO">Auto-Detect</option>
-                <option value="Streams">Streams</option>
-                <option value="Subs">Subs</option>
-                <option value="Metadata">Metadata</option>
-                <option value="Others">Others</option>
-              </select>
-              <button
-                id="inlineNewCatBtn"
-                type="button"
-                title="Create new custom category"
-                class="px-3 py-3 rounded-xl bg-black/10 dark:bg-white/10 hover:bg-skyCyan hover:text-black font-mono text-sm font-bold transition-colors shrink-0"
-              >
-                +
-              </button>
-            </div>
-          </div>
-
-          <!-- Submit Button -->
-          <div class="md:col-span-2 flex items-end">
-            <button
-              id="fetchAndSaveBtn"
-              type="submit"
-              class="w-full py-3 px-4 rounded-xl bg-[#1C1C1C] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#111111] hover:bg-skyCyan hover:text-black dark:hover:bg-skyCyan dark:hover:text-black font-sans font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg tactile-btn flex items-center justify-center gap-2"
-            >
-              <span>Fetch &amp; Save</span>
-            </button>
-          </div>
-
-          <!-- Collapsible Advanced Optional Fields (Configure URL + Notes) -->
-          <div class="md:col-span-12 pt-1 flex flex-wrap items-center justify-between gap-3">
-            <button
-              id="toggleAdvancedIntakeBtn"
-              type="button"
-              class="font-mono text-[11px] font-bold uppercase tracking-wider opacity-70 hover:opacity-100 hover:text-skyCyan flex items-center gap-1.5"
-            >
-              <span id="advChevron">▸</span>
-              <span>Optional: Custom Configure URL &amp; Private Notes</span>
-            </button>
-
-            <div id="livePreviewTag" class="hidden font-mono text-[11px] px-3 py-1 rounded-full bg-skyCyan/15 text-skyCyan border border-skyCyan/30">
-              Detected: <strong id="livePreviewName">--</strong>
-            </div>
-          </div>
-
-          <div id="advancedIntakeFields" class="hidden md:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-2 border-t border-black/10 dark:border-white/10">
-            <div>
-              <label for="configUrlInput" class="block font-mono text-[10px] font-bold uppercase tracking-widest opacity-70 mb-1">
-                Configure Page URL (Auto-derived if blank)
-              </label>
-              <input
-                id="configUrlInput"
-                type="text"
-                placeholder="https://addon.example.com/configure"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#161616] border border-black/15 dark:border-white/10 font-mono text-xs focus:outline-none focus:border-skyCyan"
-              />
-            </div>
-            <div>
-              <label for="notesInput" class="block font-mono text-[10px] font-bold uppercase tracking-widest opacity-70 mb-1">
-                Notes / Debrid Provider / Tags
-              </label>
-              <input
-                id="notesInput"
-                type="text"
-                placeholder="e.g. Real-Debrid 4K HDR, English + Hindi subs..."
-                class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#161616] border border-black/15 dark:border-white/10 text-xs font-medium focus:outline-none focus:border-skyCyan"
-              />
-            </div>
-          </div>
-        </form>
+        <div class="contrast-big-num" id="totalCountDisplay">00</div>
+        <div class="contrast-sub" id="categoryBreakdown">0 STREAMS • 0 SUBS</div>
       </div>
     </section>
 
-    <!-- CATEGORY FILTER BAR, SEARCH & SORT CONTROLS -->
-    <section class="bento-card bento-adaptive p-4 sm:p-5 space-y-4">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        
-        <!-- Category Pills Strip -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0" id="categoryTabsContainer">
-          <!-- Dynamically populated pills -->
-        </div>
-
-        <!-- Search + Sort + Manage Categories -->
-        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
-          <div class="relative flex-1 sm:w-64">
-            <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="8" />
-              <path stroke-linecap="round" d="M21 21l-4.35-4.35" />
-            </svg>
-            <input
-              id="searchInput"
-              type="text"
-              placeholder="Search name, manifest, type, notes..."
-              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-[#161616] border border-black/15 dark:border-white/10 text-xs font-semibold focus:outline-none focus:border-skyCyan"
-            />
-          </div>
-
-          <select
-            id="sortSelect"
-            aria-label="Sort addons"
-            class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#161616] border border-black/15 dark:border-white/10 font-mono text-xs font-bold uppercase focus:outline-none focus:border-skyCyan"
-          >
-            <option value="pinned">Sort: Pinned First</option>
-            <option value="recent">Sort: Recently Added</option>
-            <option value="name">Sort: Name (A–Z)</option>
-            <option value="category">Sort: Category</option>
-          </select>
-
-          <button
-            id="manageCategoriesBtn"
-            type="button"
-            class="px-3.5 py-2.5 rounded-xl bg-black/10 dark:bg-white/10 hover:bg-skyCyan hover:text-black font-mono text-xs font-bold uppercase tracking-wider transition-colors shrink-0 tactile-btn"
-          >
-            + Category
-          </button>
-        </div>
+    <!-- Intake // Add Manifest Bento Card -->
+    <section class="bento-card">
+      <div class="intake-header">
+        <span class="cyan-badge">INTAKE // ADD MANIFEST</span>
+        <span class="auto-status" id="intakeStatusText">AUTO-DETECT IDLE</span>
+      </div>
+      <div class="telemetry-bar-track">
+        <div class="telemetry-bar-fill" id="intakeProgress"></div>
       </div>
 
-      <!-- Sample Data Banner (Visible when sample addons exist) -->
-      <div id="sampleBanner" class="hidden flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-skyCyan/15 border border-skyCyan/30 text-xs">
-        <div class="flex items-center gap-2 font-mono">
-          <span class="w-2 h-2 rounded-full bg-skyCyan"></span>
-          <span>Pre-loaded demo Stremio addons active so you can test Stremio links, masking, and exports immediately.</span>
-        </div>
-        <button
-          id="clearSamplesBtn"
-          type="button"
-          class="font-mono text-[11px] font-bold uppercase underline hover:text-signalRed transition-colors"
-        >
-          Clear Demo Addons
-        </button>
-      </div>
-    </section>
-
-    <!-- ADDON CARDS BENTO GRID -->
-    <section id="addonsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
-      <!-- Addon cards rendered here -->
-    </section>
-
-    <!-- EMPTY STATE -->
-    <div id="emptyState" class="hidden bento-card bento-adaptive p-12 text-center max-w-xl mx-auto">
-      <div class="w-16 h-16 rounded-full bg-signalRed/15 text-signalRed flex items-center justify-center mx-auto mb-4">
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
-        </svg>
-      </div>
-      <h3 class="font-display text-3xl tracking-wide uppercase">NO ADDONS IN THIS SECTOR</h3>
-      <p class="text-sm opacity-70 mt-2">
-        Paste any Stremio addon <code class="font-mono text-skyCyan">manifest.json</code> URL in the intake module above or import a saved JSON vault backup.
-      </p>
-    </div>
-
-  </main>
-
-  <!-- MODAL 1: EDIT / INSPECT ADDON -->
-  <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="bento-card bento-adaptive w-full max-w-lg p-6 sm:p-7 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-black/10 dark:border-white/10 pb-4">
-        <div>
-          <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-skyCyan">ADDON CONFIGURATION</span>
-          <h2 class="font-display text-2xl tracking-wide uppercase mt-0.5">EDIT VAULT ENTRY</h2>
-        </div>
-        <button type="button" data-close-modal="editModal" class="w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-signalRed hover:text-white flex items-center justify-center font-bold transition-colors">
-          ✕
-        </button>
-      </div>
-
-      <form id="editAddonForm" class="space-y-4">
-        <input type="hidden" id="editAddonId" />
-
-        <div class="p-3 rounded-xl bg-black/5 dark:bg-black/40 border border-black/10 dark:border-white/10 flex items-center justify-between gap-2">
-          <div>
-            <span class="font-mono text-[10px] uppercase opacity-60 block">AUTO-DETECTED MANIFEST NAME</span>
-            <span id="editOriginalManifestName" class="font-bold text-sm">--</span>
-          </div>
-          <span id="editManifestVersionBadge" class="font-mono text-xs px-2.5 py-1 rounded bg-skyCyan/20 text-skyCyan font-bold">v0.0.0</span>
-        </div>
-
-        <div>
-          <label for="editCustomName" class="block font-mono text-[10px] font-bold uppercase tracking-widest opacity-70 mb-1">
-            Custom Display Name (Leave blank to use Manifest Name)
-          </label>
+      <form id="addAddonForm" autocomplete="off">
+        <div class="field-group">
+          <label class="field-label" for="manifestUrlInput">1. STREMIO MANIFEST URL <span>*</span></label>
           <input
-            id="editCustomName"
+            class="tactile-input"
+            id="manifestUrlInput"
             type="text"
-            placeholder="Uses original manifest name when empty"
-            class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#161616] border border-black/15 dark:border-white/10 text-sm font-semibold focus:outline-none focus:border-skyCyan"
-          />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="editCategory" class="block font-mono text-[10px] font-bold uppercase tracking-widest opacity-70 mb-1">
-              Category
-            </label>
-            <select
-              id="editCategory"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#161616] border border-black/15 dark:border-white/10 text-sm font-bold focus:outline-none focus:border-skyCyan"
-            ></select>
-          </div>
-          <div>
-            <label for="editLogoUrl" class="block font-mono text-[10px] font-bold uppercase tracking-widest opacity-70 mb-1">
-              Logo Icon URL (Optional)
-            </label>
-            <input
-              id="editLogoUrl"
-              type="text"
-              placeholder="https://..."
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#161616] border border-black/15 dark:border-white/10 font-mono text-xs focus:outline-none focus:border-skyCyan"
-            />
-          </div>
-        </div>
-
-        <div>
-          <label for="editManifestUrl" class="block font-mono text-[10px] font-bold uppercase tracking-widest opacity-70 mb-1">
-            Manifest URL
-          </label>
-          <input
-            id="editManifestUrl"
-            type="text"
+            placeholder="https://torrentio.strem.fun/manifest.json"
             required
-            class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#161616] border border-black/15 dark:border-white/10 font-mono text-xs focus:outline-none focus:border-skyCyan"
-          />
+          >
         </div>
 
-        <div>
-          <label for="editConfigUrl" class="block font-mono text-[10px] font-bold uppercase tracking-widest opacity-70 mb-1">
-            Configure Page URL
-          </label>
+        <div class="field-group">
+          <label class="field-label" for="customNameInput">2. CUSTOM NAME <span>(OPTIONAL)</span></label>
           <input
-            id="editConfigUrl"
+            class="tactile-input"
+            id="customNameInput"
             type="text"
-            placeholder="https://.../configure"
-            class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#161616] border border-black/15 dark:border-white/10 font-mono text-xs focus:outline-none focus:border-skyCyan"
-          />
-        </div>
-
-        <div>
-          <label for="editNotes" class="block font-mono text-[10px] font-bold uppercase tracking-widest opacity-70 mb-1">
-            Notes / Tags
-          </label>
-          <textarea
-            id="editNotes"
-            rows="2"
-            placeholder="Add configuration notes, debrid account info, etc."
-            class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#161616] border border-black/15 dark:border-white/10 text-xs font-medium focus:outline-none focus:border-skyCyan"
-          ></textarea>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-black/10 dark:border-white/10">
-          <button
-            id="deleteAddonBtn"
-            type="button"
-            class="px-4 py-2.5 rounded-xl bg-signalRed text-white font-mono text-xs font-bold uppercase tracking-wider hover:brightness-110 tactile-btn"
+            placeholder="Auto-uses addon manifest name"
           >
-            Delete Addon
-          </button>
-          <div class="flex items-center gap-2">
-            <button
-              type="button"
-              data-close-modal="editModal"
-              class="px-4 py-2.5 rounded-xl bg-black/10 dark:bg-white/10 font-mono text-xs font-bold uppercase"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              class="px-5 py-2.5 rounded-xl bg-skyCyan text-black font-mono text-xs font-bold uppercase tracking-wider hover:brightness-110 tactile-btn"
-            >
-              Save Changes
-            </button>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="categorySelect">3. CATEGORY</label>
+          <div class="category-row">
+            <select class="tactile-select" id="categorySelect">
+              <option value="Auto-Detect">Auto-Detect</option>
+              <option value="Streams">Streams</option>
+              <option value="Subs">Subs</option>
+              <option value="Metadata">Metadata</option>
+              <option value="Others">Others</option>
+            </select>
+            <button class="add-cat-btn" id="newCategoryBtn" type="button" title="Add custom category">+</button>
           </div>
         </div>
+
+        <button class="btn-solid-submit" id="fetchSaveBtn" type="submit">FETCH &amp; SAVE</button>
       </form>
-    </div>
+    </section>
+
+    <!-- Category Filters & Search -->
+    <section class="filter-shell">
+      <div class="category-pills" id="categoryPills"></div>
+      <input
+        class="tactile-input"
+        id="searchInput"
+        type="search"
+        placeholder="Filter addons by name, resource, or type..."
+      >
+    </section>
+
+    <!-- Stored Addons List -->
+    <main class="vault-list" id="vaultList"></main>
   </div>
 
-  <!-- MODAL 2: MANAGE CUSTOM CATEGORIES -->
-  <div id="categoryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="bento-card bento-adaptive w-full max-w-md p-6 space-y-5 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-black/10 dark:border-white/10 pb-4">
-        <div>
-          <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-skyCyan">TAXONOMY ENGINE</span>
-          <h2 class="font-display text-2xl tracking-wide uppercase mt-0.5">CUSTOM CATEGORIES</h2>
-        </div>
-        <button type="button" data-close-modal="categoryModal" class="w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-signalRed hover:text-white flex items-center justify-center font-bold transition-colors">
-          ✕
-        </button>
+  <!-- Export Modal -->
+  <div class="modal-backdrop" id="exportModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title">EXPORT VAULT BACKUP</span>
+        <button class="close-btn" data-close="exportModal" type="button">✕</button>
       </div>
-
-      <form id="createCategoryForm" class="flex gap-2">
-        <input
-          id="newCategoryNameInput"
-          type="text"
-          required
-          maxlength="24"
-          placeholder="e.g. Debrid, Catalogs, Anime..."
-          class="flex-1 px-4 py-2.5 rounded-xl bg-white dark:bg-[#161616] border border-black/15 dark:border-white/10 text-sm font-semibold focus:outline-none focus:border-skyCyan"
-        />
-        <button
-          type="submit"
-          class="px-4 py-2.5 rounded-xl bg-skyCyan text-black font-mono text-xs font-bold uppercase tracking-wider hover:brightness-110 tactile-btn"
-        >
-          Add
-        </button>
-      </form>
-
-      <div class="space-y-2">
-        <span class="font-mono text-[10px] font-bold uppercase tracking-widest opacity-60 block">DEFAULT CATEGORIES (LOCKED)</span>
-        <div class="flex flex-wrap gap-1.5">
-          <span class="px-3 py-1 rounded-full bg-black/10 dark:bg-white/10 font-mono text-xs font-bold">Streams</span>
-          <span class="px-3 py-1 rounded-full bg-black/10 dark:bg-white/10 font-mono text-xs font-bold">Subs</span>
-          <span class="px-3 py-1 rounded-full bg-black/10 dark:bg-white/10 font-mono text-xs font-bold">Metadata</span>
-          <span class="px-3 py-1 rounded-full bg-black/10 dark:bg-white/10 font-mono text-xs font-bold">Others</span>
-        </div>
-      </div>
-
-      <div class="space-y-2">
-        <span class="font-mono text-[10px] font-bold uppercase tracking-widest opacity-60 block">YOUR CUSTOM CATEGORIES</span>
-        <div id="customCategoriesList" class="space-y-2 max-h-48 overflow-y-auto">
-          <!-- Populated dynamically -->
-        </div>
-        <p class="font-mono text-[10px] opacity-60">
-          Deleting a custom category automatically reassigns its addons to "Others".
-        </p>
+      <textarea class="modal-textarea" id="exportTextarea" readonly></textarea>
+      <div class="modal-grid-2">
+        <button class="tactile-btn btn-cyan" id="downloadJsonBtn" type="button">DOWNLOAD .JSON</button>
+        <button class="tactile-btn btn-neutral" id="copyExportBtn" type="button">COPY JSON</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 3: EXPORT & IMPORT VAULT DATA -->
-  <div id="transferModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="bento-card bento-adaptive w-full max-w-2xl p-6 sm:p-7 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-black/10 dark:border-white/10 pb-4">
-        <div>
-          <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-skyCyan">DATA PORTABILITY</span>
-          <h2 class="font-display text-2xl tracking-wide uppercase mt-0.5">EXPORT &amp; IMPORT VAULT</h2>
-        </div>
-        <button type="button" data-close-modal="transferModal" class="w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-signalRed hover:text-white flex items-center justify-center font-bold transition-colors">
-          ✕
-        </button>
+  <!-- Import Modal -->
+  <div class="modal-backdrop" id="importModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title">IMPORT JSON OR MANIFEST URLS</span>
+        <button class="close-btn" data-close="importModal" type="button">✕</button>
       </div>
-
-      <!-- Export Block -->
-      <div class="p-4 rounded-2xl bg-black/5 dark:bg-black/40 border border-black/10 dark:border-white/10 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="font-bold text-sm uppercase tracking-wide">Export StremioAddonVault Backup</h3>
-            <p class="text-xs opacity-70">Includes all addons, custom names, categories, pins, and notes.</p>
-          </div>
-          <span id="exportCountBadge" class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-skyCyan/20 text-skyCyan">0 ADDONS</span>
-        </div>
-
-        <div class="flex flex-wrap gap-2.5">
-          <button
-            id="downloadJsonBtn"
-            type="button"
-            class="px-4 py-2.5 rounded-xl bg-skyCyan text-black font-mono text-xs font-bold uppercase tracking-wider hover:brightness-110 tactile-btn"
-          >
-            Download .JSON File
-          </button>
-          <button
-            id="copyJsonBtn"
-            type="button"
-            class="px-4 py-2.5 rounded-xl bg-black/10 dark:bg-white/10 hover:bg-black/15 dark:hover:bg-white/15 font-mono text-xs font-bold uppercase tracking-wider tactile-btn"
-          >
-            Copy JSON to Clipboard
-          </button>
-          <button
-            id="copyUrlsListBtn"
-            type="button"
-            class="px-4 py-2.5 rounded-xl bg-black/10 dark:bg-white/10 hover:bg-black/15 dark:hover:bg-white/15 font-mono text-xs font-bold uppercase tracking-wider tactile-btn"
-          >
-            Copy Raw URL List
-          </button>
-        </div>
+      <div class="field-group">
+        <label class="field-label" for="importFileInput">UPLOAD .JSON BACKUP FILE</label>
+        <input class="tactile-input" id="importFileInput" type="file" accept=".json,application/json,text/plain">
       </div>
-
-      <!-- Import Block -->
-      <div class="p-4 rounded-2xl bg-black/5 dark:bg-black/40 border border-black/10 dark:border-white/10 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="font-bold text-sm uppercase tracking-wide">Import JSON Backup or Manifest URL List</h3>
-            <p class="text-xs opacity-70">Upload a <code class="font-mono">.json</code> backup or paste JSON / one manifest URL per line.</p>
-          </div>
-          <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-[#1C1C1C] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#111111] font-mono text-xs font-bold uppercase tracking-wider hover:bg-skyCyan hover:text-black transition-colors">
-            <span>Upload .JSON</span>
-            <input id="importFileInput" type="file" accept=".json,application/json,text/plain" class="hidden" />
-          </label>
-        </div>
-
-        <textarea
-          id="importTextarea"
-          rows="5"
-          placeholder='Paste exported SAV JSON here, OR paste multiple manifest URLs (one per line):&#10;https://torrentio.strem.fun/manifest.json&#10;https://opensubtitles-v3.strem.io/manifest.json'
-          class="w-full p-3.5 rounded-xl bg-white dark:bg-[#161616] border border-black/15 dark:border-white/10 font-mono text-xs focus:outline-none focus:border-skyCyan"
-        ></textarea>
-
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div id="importPreviewBadge" class="font-mono text-xs font-bold text-skyCyan">
-            PASTE DATA OR SELECT FILE TO PREVIEW
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button
-              id="importMergeBtn"
-              type="button"
-              class="px-4 py-2.5 rounded-xl bg-skyCyan text-black font-mono text-xs font-bold uppercase tracking-wider hover:brightness-110 tactile-btn"
-            >
-              Import (Merge)
-            </button>
-            <button
-              id="importReplaceBtn"
-              type="button"
-              class="px-4 py-2.5 rounded-xl bg-signalRed text-white font-mono text-xs font-bold uppercase tracking-wider hover:brightness-110 tactile-btn"
-            >
-              Replace All
-            </button>
-          </div>
-        </div>
+      <div class="field-group">
+        <label class="field-label" for="importTextarea">OR PASTE JSON / MANIFEST URLS (ONE PER LINE)</label>
+        <textarea class="modal-textarea" id="importTextarea" placeholder='Paste exported JSON or one manifest.json URL per line...'></textarea>
+      </div>
+      <div class="modal-grid-2">
+        <button class="tactile-btn btn-cyan" id="importMergeBtn" type="button">MERGE INTO VAULT</button>
+        <button class="tactile-btn btn-neutral" id="importReplaceBtn" type="button">REPLACE ALL</button>
       </div>
     </div>
   </div>
 
-  <!-- TACTILE TOAST NOTIFICATION PILL -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+  <!-- Edit Addon Modal -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title">EDIT ADDON ENTRY</span>
+        <button class="close-btn" data-close="editModal" type="button">✕</button>
+      </div>
+      <input type="hidden" id="editAddonId">
+      <div class="field-group">
+        <label class="field-label" for="editCustomName">CUSTOM DISPLAY NAME <span>(LEAVE BLANK FOR MANIFEST NAME)</span></label>
+        <input class="tactile-input" id="editCustomName" type="text">
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="editCategory">CATEGORY</label>
+        <select class="tactile-select" id="editCategory"></select>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="editManifestUrl">MANIFEST URL</label>
+        <input class="tactile-input" id="editManifestUrl" type="text">
+      </div>
+      <div class="modal-grid-2">
+        <button class="tactile-btn btn-cyan" id="saveEditBtn" type="button">SAVE CHANGES</button>
+        <button class="tactile-btn btn-neutral" id="refreshManifestBtn" type="button">RE-FETCH MANIFEST</button>
+      </div>
+    </div>
+  </div>
 
-  <!-- HIDDEN CLIPBOARD HELPER -->
-  <textarea id="clipboardHelper" class="fixed -left-[9999px] top-0 opacity-0" aria-hidden="true"></textarea>
+  <div class="toast" id="toast">COPIED</div>
 
   <script>
-    /**
-     * StremioAddonVault (-SAV-)
-     * Single-File Tactile Bento Stremio Addon Registry
-     */
-    (function () {
-      'use strict';
-
-      // =========================================================================
-      // 1. CONSTANTS & DEFAULT STATE
-      // =========================================================================
-      const STORAGE_KEYS = {
-        ADDONS: 'sav_vault_addons_v1',
-        CUSTOM_CATEGORIES: 'sav_vault_custom_cats_v1',
-        THEME: 'sav_vault_theme_v1',
-      };
-
+    (() => {
+      const STORAGE_KEY = 'sav_addons_v1';
+      const CATS_KEY = 'sav_categories_v1';
+      const THEME_KEY = 'sav_theme_v1';
       const DEFAULT_CATEGORIES = ['Streams', 'Subs', 'Metadata', 'Others'];
 
-      const SAMPLE_ADDONS = [
-        {
-          id: 'sample-torrentio',
-          manifestUrl: 'https://torrentio.strem.fun/manifest.json',
-          configureUrl: 'https://torrentio.strem.fun/configure',
-          manifestName: 'Torrentio',
-          customName: '',
-          addonId: 'com.stremio.torrentio.addon',
-          version: '0.0.15',
-          description: 'Provides torrent streams from scraped torrent providers with optional Debrid integration.',
-          logo: 'https://torrentio.strem.fun/images/logo_v1.png',
-          category: 'Streams',
-          resources: ['stream'],
-          types: ['movie', 'series', 'anime'],
-          configurable: true,
-          pinned: true,
-          notes: 'Primary multi-source stream provider.',
-          latencyMs: 64,
-          status: 'online',
-          isSample: true,
-          createdAt: Date.now() - 3600000 * 5,
-        },
-        {
-          id: 'sample-opensubtitles',
-          manifestUrl: 'https://opensubtitles-v3.strem.io/manifest.json',
-          configureUrl: '',
-          manifestName: 'OpenSubtitles v3',
-          customName: 'OpenSubtitles Official',
-          addonId: 'org.stremio.opensubtitlesv3',
-          version: '1.0.0',
-          description: 'Official Stremio OpenSubtitles v3 addon delivering multi-language subtitles.',
-          logo: 'https://www.strem.io/images/addons/opensubtitles-logo.png',
-          category: 'Subs',
-          resources: ['subtitles'],
-          types: ['movie', 'series'],
-          configurable: false,
-          pinned: false,
-          notes: 'Auto-loads English & multi-language tracks.',
-          latencyMs: 42,
-          status: 'online',
-          isSample: true,
-          createdAt: Date.now() - 3600000 * 3,
-        },
-        {
-          id: 'sample-cinemeta',
-          manifestUrl: 'https://v3-cinemeta.strem.io/manifest.json',
-          configureUrl: '',
-          manifestName: 'Cinemeta',
-          customName: '',
-          addonId: 'com.linvo.cinemeta',
-          version: '3.0.13',
-          description: 'The official addon for movie and series catalogs, posters, cast, and metadata.',
-          logo: 'https://v3-cinemeta.strem.io/logo.png',
-          category: 'Metadata',
-          resources: ['catalog', 'meta'],
-          types: ['movie', 'series'],
-          configurable: false,
-          pinned: false,
-          notes: 'Core catalog & metadata resolver.',
-          latencyMs: 38,
-          status: 'online',
-          isSample: true,
-          createdAt: Date.now() - 3600000 * 1,
-        }
-      ];
+      let addons = [];
+      let categories = [...DEFAULT_CATEGORIES];
+      let activeFilter = 'ALL';
+      let revealedUrls = new Set();
+      let pendingDeleteId = null;
+      let brandShortMode = false;
 
-      // =========================================================================
-      // 2. APPLICATION STATE
-      // =========================================================================
-      let state = {
-        addons: [],
-        customCategories: [],
-        activeCategory: 'All',
-        searchQuery: '',
-        sortBy: 'pinned',
-        revealedUrls: new Set(),
-        theme: 'dark',
-        brandCompact: false,
-        brandHoverPaused: false,
-      };
+      // DOM Refs
+      const htmlEl = document.documentElement;
+      const metaTheme = document.getElementById('metaThemeColor');
+      const brandFull = document.getElementById('brandFull');
+      const brandShort = document.getElementById('brandShort');
+      const themeText = document.getElementById('themeText');
+      const statusWord = document.getElementById('statusWord');
+      const avgPingBadge = document.getElementById('avgPingBadge');
+      const totalCountDisplay = document.getElementById('totalCountDisplay');
+      const categoryBreakdown = document.getElementById('categoryBreakdown');
+      const intakeStatusText = document.getElementById('intakeStatusText');
+      const intakeProgress = document.getElementById('intakeProgress');
+      const manifestUrlInput = document.getElementById('manifestUrlInput');
+      const customNameInput = document.getElementById('customNameInput');
+      const categorySelect = document.getElementById('categorySelect');
+      const categoryPills = document.getElementById('categoryPills');
+      const searchInput = document.getElementById('searchInput');
+      const vaultList = document.getElementById('vaultList');
+      const toastEl = document.getElementById('toast');
 
-      // =========================================================================
-      // 3. DOM REFERENCES
-      // =========================================================================
-      const dom = {
-        html: document.documentElement,
-        themeToggleBtn: document.getElementById('themeToggleBtn'),
-        modeLabelText: document.getElementById('modeLabelText'),
-        kineticBrandBtn: document.getElementById('kineticBrandBtn'),
-        brandFull: document.getElementById('brandFull'),
-        brandShort: document.getElementById('brandShort'),
-        headerTelemetrySub: document.getElementById('headerTelemetrySub'),
-
-        totalAddonsCounter: document.getElementById('totalAddonsCounter'),
-        pinnedCountBadge: document.getElementById('pinnedCountBadge'),
-        onlineStatsLabel: document.getElementById('onlineStatsLabel'),
-        countStreams: document.getElementById('countStreams'),
-        countSubs: document.getElementById('countSubs'),
-        countMetadata: document.getElementById('countMetadata'),
-        countOthers: document.getElementById('countOthers'),
-        customCatCountPill: document.getElementById('customCatCountPill'),
-        customOverflowHint: document.getElementById('customOverflowHint'),
-        systemStatusReadout: document.getElementById('systemStatusReadout'),
-        avgLatencyReadout: document.getElementById('avgLatencyReadout'),
-
-        addAddonForm: document.getElementById('addAddonForm'),
-        manifestUrlInput: document.getElementById('manifestUrlInput'),
-        clearUrlInputBtn: document.getElementById('clearUrlInputBtn'),
-        customNameInput: document.getElementById('customNameInput'),
-        categorySelect: document.getElementById('categorySelect'),
-        inlineNewCatBtn: document.getElementById('inlineNewCatBtn'),
-        fetchAndSaveBtn: document.getElementById('fetchAndSaveBtn'),
-        intakeStatusBadge: document.getElementById('intakeStatusBadge'),
-        intakeProgressFill: document.getElementById('intakeProgressFill'),
-        toggleAdvancedIntakeBtn: document.getElementById('toggleAdvancedIntakeBtn'),
-        advChevron: document.getElementById('advChevron'),
-        advancedIntakeFields: document.getElementById('advancedIntakeFields'),
-        configUrlInput: document.getElementById('configUrlInput'),
-        notesInput: document.getElementById('notesInput'),
-        livePreviewTag: document.getElementById('livePreviewTag'),
-        livePreviewName: document.getElementById('livePreviewName'),
-
-        categoryTabsContainer: document.getElementById('categoryTabsContainer'),
-        searchInput: document.getElementById('searchInput'),
-        sortSelect: document.getElementById('sortSelect'),
-        manageCategoriesBtn: document.getElementById('manageCategoriesBtn'),
-        sampleBanner: document.getElementById('sampleBanner'),
-        clearSamplesBtn: document.getElementById('clearSamplesBtn'),
-        addonsGrid: document.getElementById('addonsGrid'),
-        emptyState: document.getElementById('emptyState'),
-
-        pingAllBtn: document.getElementById('pingAllBtn'),
-        exportQuickBtn: document.getElementById('exportQuickBtn'),
-        importQuickBtn: document.getElementById('importQuickBtn'),
-        openTransferBtnTop: document.getElementById('openTransferBtnTop'),
-
-        editModal: document.getElementById('editModal'),
-        editAddonForm: document.getElementById('editAddonForm'),
-        editAddonId: document.getElementById('editAddonId'),
-        editOriginalManifestName: document.getElementById('editOriginalManifestName'),
-        editManifestVersionBadge: document.getElementById('editManifestVersionBadge'),
-        editCustomName: document.getElementById('editCustomName'),
-        editCategory: document.getElementById('editCategory'),
-        editLogoUrl: document.getElementById('editLogoUrl'),
-        editManifestUrl: document.getElementById('editManifestUrl'),
-        editConfigUrl: document.getElementById('editConfigUrl'),
-        editNotes: document.getElementById('editNotes'),
-        deleteAddonBtn: document.getElementById('deleteAddonBtn'),
-
-        categoryModal: document.getElementById('categoryModal'),
-        createCategoryForm: document.getElementById('createCategoryForm'),
-        newCategoryNameInput: document.getElementById('newCategoryNameInput'),
-        customCategoriesList: document.getElementById('customCategoriesList'),
-
-        transferModal: document.getElementById('transferModal'),
-        exportCountBadge: document.getElementById('exportCountBadge'),
-        downloadJsonBtn: document.getElementById('downloadJsonBtn'),
-        copyJsonBtn: document.getElementById('copyJsonBtn'),
-        copyUrlsListBtn: document.getElementById('copyUrlsListBtn'),
-        importFileInput: document.getElementById('importFileInput'),
-        importTextarea: document.getElementById('importTextarea'),
-        importPreviewBadge: document.getElementById('importPreviewBadge'),
-        importMergeBtn: document.getElementById('importMergeBtn'),
-        importReplaceBtn: document.getElementById('importReplaceBtn'),
-
-        toastContainer: document.getElementById('toastContainer'),
-        clipboardHelper: document.getElementById('clipboardHelper'),
-      };
-
-      // =========================================================================
-      // 4. STORAGE & INITIALIZATION
-      // =========================================================================
-      function loadFromStorage() {
-        try {
-          const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
-          state.theme = savedTheme === 'light' ? 'light' : 'dark';
-
-          const savedCats = localStorage.getItem(STORAGE_KEYS.CUSTOM_CATEGORIES);
-          if (savedCats) {
-            const parsedCats = JSON.parse(savedCats);
-            if (Array.isArray(parsedCats)) {
-              state.customCategories = parsedCats.filter(c => typeof c === 'string' && !DEFAULT_CATEGORIES.includes(c));
-            }
-          }
-
-          const savedAddons = localStorage.getItem(STORAGE_KEYS.ADDONS);
-          if (savedAddons !== null) {
-            const parsed = JSON.parse(savedAddons);
-            state.addons = Array.isArray(parsed) ? parsed : [];
-          } else {
-            // First visit: load realistic demo Stremio addons
-            state.addons = [...SAMPLE_ADDONS];
-            saveAddonsToStorage();
-          }
-        } catch (err) {
-          console.error('Failed to read localStorage:', err);
-          state.addons = [...SAMPLE_ADDONS];
-        }
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
       }
 
-      function saveAddonsToStorage() {
-        try {
-          localStorage.setItem(STORAGE_KEYS.ADDONS, JSON.stringify(state.addons));
-        } catch (err) {
-          showToast('Storage quota warning: unable to persist changes.', 'error');
-        }
+      function setStatus(word, intakeMsg, pct) {
+        if (word) statusWord.textContent = word;
+        if (intakeMsg) intakeStatusText.textContent = intakeMsg;
+        if (typeof pct === 'number') intakeProgress.style.width = pct + '%';
       }
 
-      function saveCategoriesToStorage() {
-        try {
-          localStorage.setItem(STORAGE_KEYS.CUSTOM_CATEGORIES, JSON.stringify(state.customCategories));
-        } catch (err) {
-          console.error(err);
-        }
-      }
-
-      // =========================================================================
-      // 5. THEME & KINETIC HEADER CONTROLLER ("StremioAddonVault" <-> "-SAV-")
-      // =========================================================================
+      // Theme Init
       function applyTheme(theme) {
-        state.theme = theme;
-        if (theme === 'dark') {
-          dom.html.classList.add('dark');
-          dom.modeLabelText.textContent = 'NIGHT';
-          dom.themeToggleBtn.setAttribute('aria-checked', 'true');
+        const t = theme === 'day' ? 'day' : 'night';
+        htmlEl.setAttribute('data-theme', t);
+        themeText.textContent = t.toUpperCase();
+        metaTheme.setAttribute('content', t === 'day' ? '#E4E4E7' : '#111111');
+        localStorage.setItem(THEME_KEY, t);
+      }
+
+      applyTheme(localStorage.getItem(THEME_KEY) || 'night');
+
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const next = htmlEl.getAttribute('data-theme') === 'night' ? 'day' : 'night';
+        applyTheme(next);
+      });
+
+      // Kinetic Header Morph (StremioAddonVault <-> -SAV-)
+      function toggleBrand(forceShort) {
+        brandShortMode = typeof forceShort === 'boolean' ? forceShort : !brandShortMode;
+        if (brandShortMode) {
+          brandFull.classList.replace('visible', 'hidden');
+          brandShort.classList.replace('hidden', 'visible');
         } else {
-          dom.html.classList.remove('dark');
-          dom.modeLabelText.textContent = 'DAY';
-          dom.themeToggleBtn.setAttribute('aria-checked', 'false');
+          brandShort.classList.replace('visible', 'hidden');
+          brandFull.classList.replace('hidden', 'visible');
         }
+      }
+
+      let brandTimer = setInterval(() => {
+        if (window.scrollY < 45) toggleBrand();
+      }, 4200);
+
+      document.getElementById('brandToggle').addEventListener('click', () => {
+        clearInterval(brandTimer);
+        toggleBrand();
+      });
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 45 && !brandShortMode) toggleBrand(true);
+        else if (window.scrollY <= 15 && brandShortMode) toggleBrand(false);
+      }, { passive: true });
+
+      // State Persistence
+      function loadState() {
         try {
-          localStorage.setItem(STORAGE_KEYS.THEME, theme);
-        } catch (_) {}
-      }
-
-      function setKineticBrandMode(compact) {
-        state.brandCompact = compact;
-        if (compact) {
-          dom.brandFull.classList.remove('is-active');
-          dom.brandFull.classList.add('is-hidden-up');
-          dom.brandShort.classList.remove('is-hidden-down');
-          dom.brandShort.classList.add('is-active');
-        } else {
-          dom.brandShort.classList.remove('is-active');
-          dom.brandShort.classList.add('is-hidden-down');
-          dom.brandFull.classList.remove('is-hidden-up');
-          dom.brandFull.classList.add('is-active');
-        }
-      }
-
-      function initKineticHeader() {
-        // Click to immediately morph
-        dom.kineticBrandBtn.addEventListener('click', () => {
-          setKineticBrandMode(!state.brandCompact);
-        });
-
-        // Pause auto-cycle on hover
-        dom.kineticBrandBtn.addEventListener('mouseenter', () => {
-          state.brandHoverPaused = true;
-        });
-        dom.kineticBrandBtn.addEventListener('mouseleave', () => {
-          state.brandHoverPaused = false;
-        });
-
-        // Auto-cycle smoothly every 4 seconds when near top
-        setInterval(() => {
-          if (!state.brandHoverPaused && window.scrollY < 90) {
-            setKineticBrandMode(!state.brandCompact);
-          }
-        }, 4000);
-
-        // Compact into "-SAV-" on scroll down
-        window.addEventListener('scroll', () => {
-          if (window.scrollY > 90 && !state.brandCompact) {
-            setKineticBrandMode(true);
-          } else if (window.scrollY <= 30 && state.brandCompact && !state.brandHoverPaused) {
-            setKineticBrandMode(false);
-          }
-        }, { passive: true });
-      }
-
-      // =========================================================================
-      // 6. STREMIO MANIFEST PARSING, NORMALIZATION & AUTO-DETECTION
-      // =========================================================================
-      function normalizeStremioUrl(rawInput) {
-        let url = (rawInput || '').trim();
-        if (!url) return '';
-
-        // Convert stremio:// protocol to https://
-        if (url.toLowerCase().startsWith('stremio://')) {
-          url = 'https://' + url.slice('stremio://'.length);
-        } else if (!/^https?:\/\//i.test(url)) {
-          url = 'https://' + url;
-        }
-
-        // Remove trailing slashes
-        url = url.replace(/\/+$/, '');
-
-        // If user pasted /configure URL, swap to /manifest.json
-        if (url.toLowerCase().endsWith('/configure')) {
-          url = url.slice(0, -'/configure'.length) + '/manifest.json';
-        } else if (!url.toLowerCase().endsWith('/manifest.json')) {
-          url = url + '/manifest.json';
-        }
-
-        return url;
-      }
-
-      function toStremioProtocolUrl(httpsManifestUrl) {
-        return httpsManifestUrl.replace(/^https?:\/\//i, 'stremio://');
-      }
-
-      function deriveConfigureUrl(manifestUrl, manifestData) {
-        if (manifestData && manifestData.behaviorHints && manifestData.behaviorHints.configurable) {
-          return manifestUrl.replace(/\/manifest\.json$/i, '/configure');
-        }
-        return '';
-      }
-
-      function deriveFallbackNameFromUrl(manifestUrl) {
-        try {
-          const parsed = new URL(manifestUrl);
-          const hostParts = parsed.hostname.replace(/^www\./, '').split('.');
-          const core = hostParts[0] || 'Stremio Addon';
-          return core.charAt(0).toUpperCase() + core.slice(1);
+          const savedAddons = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+          if (Array.isArray(savedAddons)) addons = savedAddons;
         } catch (_) {
-          return 'Stremio Addon';
+          addons = [];
+        }
+        try {
+          const savedCats = JSON.parse(localStorage.getItem(CATS_KEY) || 'null');
+          if (Array.isArray(savedCats) && savedCats.length) {
+            categories = Array.from(new Set([...DEFAULT_CATEGORIES, ...savedCats]));
+          }
+        } catch (_) {
+          categories = [...DEFAULT_CATEGORIES];
         }
       }
 
-      function normalizeResources(rawResources) {
-        if (!Array.isArray(rawResources)) return [];
-        return rawResources
-          .map(r => (typeof r === 'string' ? r : (r && r.name ? r.name : '')))
-          .filter(Boolean)
-          .map(r => r.toLowerCase());
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(addons));
+        localStorage.setItem(CATS_KEY, JSON.stringify(categories));
       }
 
-      function detectCategoryFromResources(resources) {
-        if (!Array.isArray(resources) || resources.length === 0) return 'Others';
-        if (resources.includes('stream')) return 'Streams';
-        if (resources.includes('subtitles')) return 'Subs';
-        if (resources.includes('meta') || resources.includes('catalog')) return 'Metadata';
+      function normalizeManifestUrl(raw) {
+        let u = raw.trim();
+        if (!u) return '';
+        if (u.startsWith('stremio://')) {
+          u = 'https://' + u.slice('stremio://'.length);
+        } else if (!/^https?:\/\//i.test(u)) {
+          u = 'https://' + u;
+        }
+        if (!u.endsWith('/manifest.json') && !u.includes('manifest.json')) {
+          u = u.replace(/\/+$/, '') + '/manifest.json';
+        }
+        return u;
+      }
+
+      function toStremioInstallUrl(httpUrl) {
+        return httpUrl.replace(/^https?:\/\//i, 'stremio://');
+      }
+
+      function maskUrl(url) {
+        try {
+          const parsed = new URL(url);
+          const parts = parsed.pathname.split('/').filter(Boolean);
+          if (parts.length > 1) {
+            return `${parsed.origin}/••••••••/${parts[parts.length - 1]}`;
+          }
+          return url;
+        } catch (_) {
+          return url;
+        }
+      }
+
+      function detectCategoryFromManifest(manifest) {
+        const resList = Array.isArray(manifest.resources)
+          ? manifest.resources.map(r => (typeof r === 'string' ? r : r && r.name ? r.name : '').toLowerCase())
+          : [];
+        if (resList.includes('stream')) return 'Streams';
+        if (resList.includes('subtitles')) return 'Subs';
+        if (resList.includes('meta') || resList.includes('catalog')) return 'Metadata';
         return 'Others';
       }
 
-      async function fetchAddonManifest(manifestUrl, timeoutMs = 8500) {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), timeoutMs);
-        const startTime = performance.now();
-
-        try {
-          const response = await fetch(manifestUrl, {
-            method: 'GET',
-            signal: controller.signal,
-            headers: { 'Accept': 'application/json' },
-          });
-          clearTimeout(timer);
-          const latencyMs = Math.max(1, Math.round(performance.now() - startTime));
-
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-          }
-
-          const data = await response.json();
-          if (!data || typeof data !== 'object' || (!data.name && !data.id)) {
-            throw new Error('Invalid Stremio manifest structure');
-          }
-
-          const resources = normalizeResources(data.resources);
-          const types = Array.isArray(data.types) ? data.types.map(String) : [];
-
-          return {
-            ok: true,
-            latencyMs,
-            data: {
-              manifestName: String(data.name || deriveFallbackNameFromUrl(manifestUrl)).trim(),
-              addonId: String(data.id || ''),
-              version: String(data.version || '1.0.0'),
-              description: String(data.description || ''),
-              logo: String(data.logo || data.icon || ''),
-              resources,
-              types,
-              configurable: Boolean(data.behaviorHints && data.behaviorHints.configurable),
-              autoCategory: detectCategoryFromResources(resources),
-              derivedConfigureUrl: deriveConfigureUrl(manifestUrl, data),
-            }
-          };
-        } catch (err) {
-          clearTimeout(timer);
-          return {
-            ok: false,
-            error: err.name === 'AbortError' ? 'Timeout' : (err.message || 'CORS / Network blocked'),
-          };
-        }
+      async function fetchManifestData(url) {
+        const start = performance.now();
+        const res = await fetch(url, { cache: 'no-store' });
+        const ms = Math.max(1, Math.round(performance.now() - start));
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        return { data, ms };
       }
 
-      // =========================================================================
-      // 7. MASKING & CLIPBOARD UTILITIES
-      // =========================================================================
-      function maskManifestUrl(url) {
-        try {
-          const parsed = new URL(url);
-          const host = parsed.hostname;
-          const pathParts = parsed.pathname.split('/').filter(Boolean);
-          if (pathParts.length <= 1) {
-            return `${parsed.protocol}//${host}/••••••••/manifest.json`;
-          }
-          return `${parsed.protocol}//${host}/••••••••/${pathParts[pathParts.length - 1]}`;
-        } catch (_) {
-          return 'https://••••••••••••••••/manifest.json';
-        }
-      }
-
-      function copyToClipboard(text, successMsg = 'Copied to clipboard') {
-        try {
-          dom.clipboardHelper.value = text;
-          dom.clipboardHelper.select();
-          dom.clipboardHelper.setSelectionRange(0, 99999);
-          const copied = document.execCommand('copy');
-          if (copied) {
-            showToast(successMsg, 'success');
-            return;
-          }
-        } catch (_) {}
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text)
-            .then(() => showToast(successMsg, 'success'))
-            .catch(() => showToast('Copy blocked by browser permissions', 'error'));
-        } else {
-          showToast('Copy failed — select text manually', 'error');
-        }
-      }
-
-      // =========================================================================
-      // 8. TOAST NOTIFICATIONS
-      // =========================================================================
-      function showToast(message, type = 'info') {
-        const toast = document.createElement('div');
-        const dotColor =
-          type === 'error' ? 'bg-signalRed' :
-          type === 'success' ? 'bg-skyCyan' : 'bg-white';
-
-        toast.className = 'pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#1C1C1C] text-[#F5F5F5] border border-white/15 shadow-2xl font-mono text-xs transform transition-all duration-300 translate-y-2 opacity-0';
-        toast.innerHTML = `
-          <span class="w-2.5 h-2.5 rounded-full ${dotColor} shrink-0"></span>
-          <span class="leading-snug">${escapeHtml(message)}</span>
-        `;
-
-        dom.toastContainer.appendChild(toast);
-        requestAnimationFrame(() => {
-          toast.classList.remove('translate-y-2', 'opacity-0');
+      function populateCategorySelects() {
+        const currentIntake = categorySelect.value;
+        categorySelect.innerHTML = '<option value="Auto-Detect">Auto-Detect</option>';
+        categories.forEach(cat => {
+          const opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = cat;
+          categorySelect.appendChild(opt);
         });
+        if ([...categorySelect.options].some(o => o.value === currentIntake)) {
+          categorySelect.value = currentIntake;
+        }
 
-        setTimeout(() => {
-          toast.classList.add('translate-y-2', 'opacity-0');
-          setTimeout(() => toast.remove(), 300);
-        }, 3200);
+        const editCat = document.getElementById('editCategory');
+        editCat.innerHTML = '';
+        categories.forEach(cat => {
+          const opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = cat;
+          editCat.appendChild(opt);
+        });
+      }
+
+      document.getElementById('newCategoryBtn').addEventListener('click', () => {
+        const name = prompt('Enter new custom category name:');
+        if (!name) return;
+        const clean = name.trim();
+        if (!clean) return;
+        if (!categories.some(c => c.toLowerCase() === clean.toLowerCase())) {
+          categories.push(clean);
+          saveState();
+        }
+        populateCategorySelects();
+        categorySelect.value = categories.find(c => c.toLowerCase() === clean.toLowerCase()) || clean;
+        renderAll();
+        showToast(`CATEGORY "${clean.toUpperCase()}" ADDED`);
+      });
+
+      // Add Addon Form
+      document.getElementById('addAddonForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const url = normalizeManifestUrl(manifestUrlInput.value);
+        if (!url) return;
+
+        const customName = customNameInput.value.trim();
+        const chosenCategory = categorySelect.value;
+
+        setStatus('FETCHING', 'PARSING MANIFEST...', 72);
+
+        let manifestName = '';
+        let version = '';
+        let description = '';
+        let logo = '';
+        let resources = [];
+        let types = [];
+        let latency = null;
+        let online = true;
+
+        try {
+          const { data, ms } = await fetchManifestData(url);
+          latency = ms;
+          manifestName = data.name || '';
+          version = data.version || '';
+          description = data.description || '';
+          logo = data.logo || data.icon || '';
+          resources = Array.isArray(data.resources)
+            ? data.resources.map(r => (typeof r === 'string' ? r : r.name)).filter(Boolean)
+            : [];
+          types = Array.isArray(data.types) ? data.types : [];
+
+          const resolvedCategory = chosenCategory === 'Auto-Detect'
+            ? detectCategoryFromManifest(data)
+            : chosenCategory;
+
+          const entry = {
+            id: 'sav_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            url,
+            customName,
+            manifestName: manifestName || 'Unnamed Stremio Addon',
+            category: resolvedCategory,
+            version,
+            description,
+            logo,
+            resources,
+            types,
+            latency,
+            online: true,
+            addedAt: new Date().toISOString()
+          };
+
+          addons.unshift(entry);
+          saveState();
+          manifestUrlInput.value = '';
+          customNameInput.value = '';
+          setStatus('SAVED', `DETECTED: ${resolvedCategory.toUpperCase()}`, 100);
+          renderAll();
+          showToast(`SAVED ${customName || entry.manifestName}`);
+          setTimeout(() => setStatus('READY', 'AUTO-DETECT IDLE', 34), 2000);
+        } catch (err) {
+          // Fallback save if CORS blocks direct fetch
+          const fallbackHost = (() => {
+            try { return new URL(url).hostname; } catch (_) { return 'Stremio Addon'; }
+          })();
+          const resolvedCategory = chosenCategory === 'Auto-Detect' ? 'Others' : chosenCategory;
+          const entry = {
+            id: 'sav_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            url,
+            customName,
+            manifestName: fallbackHost,
+            category: resolvedCategory,
+            version: '',
+            description: 'Saved directly (manifest metadata blocked by CORS or offline).',
+            logo: '',
+            resources: [],
+            types: [],
+            latency: null,
+            online: false,
+            addedAt: new Date().toISOString()
+          };
+          addons.unshift(entry);
+          saveState();
+          manifestUrlInput.value = '';
+          customNameInput.value = '';
+          setStatus('SAVED', 'SAVED (CORS FALLBACK)', 100);
+          renderAll();
+          showToast('SAVED URL (CORS RESTRICTED)');
+          setTimeout(() => setStatus('READY', 'AUTO-DETECT IDLE', 34), 2200);
+        }
+      });
+
+      // Ping All Addons
+      document.getElementById('pingAllBtn').addEventListener('click', async () => {
+        if (!addons.length) {
+          showToast('VAULT IS EMPTY');
+          return;
+        }
+        setStatus('PINGING', 'CHECKING ENDPOINTS...', 85);
+        await Promise.all(addons.map(async (item) => {
+          try {
+            const { data, ms } = await fetchManifestData(item.url);
+            item.latency = ms;
+            item.online = true;
+            if (data.name) item.manifestName = data.name;
+            if (data.version) item.version = data.version;
+          } catch (_) {
+            item.online = false;
+            item.latency = null;
+          }
+        }));
+        saveState();
+        renderAll();
+        setStatus('READY', 'AUTO-DETECT IDLE', 34);
+        showToast('TELEMETRY UPDATED');
+      });
+
+      // Render Summary & Category Pills
+      function renderSummaryAndPills() {
+        totalCountDisplay.textContent = String(addons.length).padStart(2, '0');
+        const streamCount = addons.filter(a => a.category === 'Streams').length;
+        const subCount = addons.filter(a => a.category === 'Subs').length;
+        categoryBreakdown.textContent = `${streamCount} STREAMS • ${subCount} SUBS`;
+
+        const validPings = addons.map(a => a.latency).filter(n => typeof n === 'number');
+        if (validPings.length) {
+          const avg = Math.round(validPings.reduce((s, n) => s + n, 0) / validPings.length);
+          avgPingBadge.textContent = `${avg} MS`;
+        } else {
+          avgPingBadge.textContent = '-- MS';
+        }
+
+        const allTabs = ['ALL', ...categories];
+        categoryPills.innerHTML = '';
+        allTabs.forEach(tab => {
+          const count = tab === 'ALL'
+            ? addons.length
+            : addons.filter(a => a.category === tab).length;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cat-pill' + (activeFilter === tab ? ' active' : '');
+          btn.innerHTML = `${escapeHtml(tab)} <span class="cat-count">${count}</span>`;
+          btn.addEventListener('click', () => {
+            activeFilter = tab;
+            renderAll();
+          });
+          categoryPills.appendChild(btn);
+        });
       }
 
       function escapeHtml(str) {
@@ -1361,1042 +1413,340 @@
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+          .replace(/"/g, '&quot;');
       }
 
-      // =========================================================================
-      // 9. RENDER ENGINE (TELEMETRY, CATEGORIES, ADDON CARDS)
-      // =========================================================================
-      function getAllCategories() {
-        return [...DEFAULT_CATEGORIES, ...state.customCategories];
-      }
+      // Render Addon Vault Cards
+      function renderVaultList() {
+        const query = searchInput.value.trim().toLowerCase();
+        const filtered = addons.filter(item => {
+          const matchesCat = activeFilter === 'ALL' || item.category === activeFilter;
+          if (!matchesCat) return false;
+          if (!query) return true;
+          const hay = [
+            item.customName,
+            item.manifestName,
+            item.category,
+            item.description,
+            ...(item.resources || []),
+            ...(item.types || [])
+          ].join(' ').toLowerCase();
+          return hay.includes(query);
+        });
 
-      function renderTelemetry() {
-        const total = state.addons.length;
-        const pinned = state.addons.filter(a => a.pinned).length;
-        const streams = state.addons.filter(a => a.category === 'Streams').length;
-        const subs = state.addons.filter(a => a.category === 'Subs').length;
-        const meta = state.addons.filter(a => a.category === 'Metadata').length;
-        const others = state.addons.filter(a => a.category === 'Others').length;
-        const customCount = state.addons.filter(a => !DEFAULT_CATEGORIES.includes(a.category)).length;
-
-        dom.totalAddonsCounter.textContent = String(total).padStart(2, '0');
-        dom.pinnedCountBadge.textContent = String(pinned);
-        dom.countStreams.textContent = String(streams);
-        dom.countSubs.textContent = String(subs);
-        dom.countMetadata.textContent = String(meta);
-        dom.countOthers.textContent = String(others);
-
-        dom.customCatCountPill.textContent = `${getAllCategories().length} CATEGORIES`;
-        dom.customOverflowHint.textContent = `+${customCount} IN CUSTOM`;
-
-        // Calculate average latency from pinged addons
-        const pinged = state.addons.filter(a => typeof a.latencyMs === 'number' && a.latencyMs > 0);
-        if (pinged.length > 0) {
-          const avg = Math.round(pinged.reduce((acc, a) => acc + a.latencyMs, 0) / pinged.length);
-          dom.avgLatencyReadout.textContent = `${avg} MS`;
-        } else {
-          dom.avgLatencyReadout.textContent = '-- MS';
-        }
-
-        const offlineCount = state.addons.filter(a => a.status === 'offline').length;
-        if (total === 0) {
-          dom.systemStatusReadout.textContent = 'EMPTY';
-          dom.onlineStatsLabel.textContent = 'AWAITING INTAKE';
-        } else if (offlineCount > 0) {
-          dom.systemStatusReadout.textContent = `${offlineCount} WARN`;
-          dom.onlineStatsLabel.textContent = `${total - offlineCount}/${total} ONLINE`;
-        } else {
-          dom.systemStatusReadout.textContent = 'READY';
-          dom.onlineStatsLabel.textContent = `${total} VERIFIED`;
-        }
-
-        // Sample banner visibility
-        const hasSamples = state.addons.some(a => a.isSample);
-        dom.sampleBanner.classList.toggle('hidden', !hasSamples);
-      }
-
-      function renderCategoryControls() {
-        const allCats = ['All', ...getAllCategories()];
-
-        // Render Category Filter Tabs
-        dom.categoryTabsContainer.innerHTML = allCats.map(cat => {
-          const isActive = state.activeCategory === cat;
-          const count = cat === 'All'
-            ? state.addons.length
-            : state.addons.filter(a => a.category === cat).length;
-
-          const activeClasses = 'bg-[#1C1C1C] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#111111] shadow-md';
-          const inactiveClasses = 'bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 opacity-80 hover:opacity-100';
-
-          return `
-            <button
-              type="button"
-              data-filter-cat="${escapeHtml(cat)}"
-              class="px-3.5 py-2 rounded-full font-mono text-xs font-bold uppercase tracking-wider shrink-0 flex items-center gap-2 transition-all tactile-btn ${isActive ? activeClasses : inactiveClasses}"
-            >
-              <span>${escapeHtml(cat)}</span>
-              <span class="px-1.5 py-0.5 rounded-full text-[10px] ${isActive ? 'bg-skyCyan text-black' : 'bg-black/10 dark:bg-white/10'}">${count}</span>
-            </button>
-          `;
-        }).join('');
-
-        // Update Intake Category Dropdown (preserving selection)
-        const currentIntakeVal = dom.categorySelect.value;
-        dom.categorySelect.innerHTML = `
-          <option value="AUTO">Auto-Detect</option>
-          ${getAllCategories().map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('')}
-        `;
-        if ([...dom.categorySelect.options].some(o => o.value === currentIntakeVal)) {
-          dom.categorySelect.value = currentIntakeVal;
-        }
-
-        // Update Edit Modal Category Dropdown
-        dom.editCategory.innerHTML = getAllCategories()
-          .map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
-          .join('');
-
-        // Render Custom Categories inside Modal
-        if (state.customCategories.length === 0) {
-          dom.customCategoriesList.innerHTML = `
-            <div class="p-3 rounded-xl bg-black/5 dark:bg-white/5 font-mono text-xs opacity-60 text-center">
-              No custom categories created yet.
+        if (!filtered.length) {
+          vaultList.innerHTML = `
+            <div class="bento-card empty-state">
+              NO ADDONS IN THIS VIEW.<br>
+              PASTE A STREMIO MANIFEST.JSON URL ABOVE TO STORE IT.
             </div>
           `;
-        } else {
-          dom.customCategoriesList.innerHTML = state.customCategories.map(cat => {
-            const count = state.addons.filter(a => a.category === cat).length;
-            return `
-              <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10">
-                <div class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-skyCyan"></span>
-                  <span class="font-bold text-sm">${escapeHtml(cat)}</span>
-                  <span class="font-mono text-[10px] opacity-60">(${count} addons)</span>
-                </div>
-                <button
-                  type="button"
-                  data-delete-cat="${escapeHtml(cat)}"
-                  class="px-2.5 py-1 rounded-lg bg-signalRed/15 text-signalRed hover:bg-signalRed hover:text-white font-mono text-[10px] font-bold uppercase transition-colors"
-                >
-                  Delete
-                </button>
-              </div>
-            `;
-          }).join('');
-        }
-      }
-
-      function getFilteredAndSortedAddons() {
-        const q = state.searchQuery.trim().toLowerCase();
-
-        let filtered = state.addons.filter(addon => {
-          if (state.activeCategory !== 'All' && addon.category !== state.activeCategory) {
-            return false;
-          }
-          if (!q) return true;
-
-          const haystack = [
-            addon.customName,
-            addon.manifestName,
-            addon.description,
-            addon.category,
-            addon.notes,
-            addon.addonId,
-            ...(addon.resources || []),
-            ...(addon.types || []),
-          ].join(' ').toLowerCase();
-
-          return haystack.includes(q);
-        });
-
-        filtered.sort((a, b) => {
-          if (state.sortBy === 'pinned') {
-            if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
-            return (b.createdAt || 0) - (a.createdAt || 0);
-          }
-          if (state.sortBy === 'recent') {
-            return (b.createdAt || 0) - (a.createdAt || 0);
-          }
-          if (state.sortBy === 'name') {
-            const nameA = (a.customName || a.manifestName || '').toLowerCase();
-            const nameB = (b.customName || b.manifestName || '').toLowerCase();
-            return nameA.localeCompare(nameB);
-          }
-          if (state.sortBy === 'category') {
-            return (a.category || '').localeCompare(b.category || '');
-          }
-          return 0;
-        });
-
-        return filtered;
-      }
-
-      function renderAddonsGrid() {
-        const list = getFilteredAndSortedAddons();
-
-        if (list.length === 0) {
-          dom.addonsGrid.innerHTML = '';
-          dom.emptyState.classList.remove('hidden');
           return;
         }
 
-        dom.emptyState.classList.add('hidden');
+        vaultList.innerHTML = '';
+        filtered.forEach(item => {
+          const displayName = item.customName || item.manifestName || 'Stremio Addon';
+          const showOrig = item.customName && item.manifestName && item.customName !== item.manifestName;
+          const isRevealed = revealedUrls.has(item.id);
+          const shownUrl = isRevealed ? item.url : maskUrl(item.url);
+          const initials = displayName.replace(/[^a-zA-Z0-9]/g, '').slice(0, 2).toUpperCase() || 'SV';
 
-        dom.addonsGrid.innerHTML = list.map(addon => {
-          const hasCustomName = Boolean(addon.customName && addon.customName.trim());
-          const displayTitle = hasCustomName ? addon.customName.trim() : (addon.manifestName || 'Unnamed Addon');
-          const initials = displayTitle.slice(0, 2).toUpperCase();
-          const isRevealed = state.revealedUrls.has(addon.id);
-          const displayedUrl = isRevealed ? addon.manifestUrl : maskManifestUrl(addon.manifestUrl);
-          const stremioInstallUrl = toStremioProtocolUrl(addon.manifestUrl);
-          const configUrl = addon.configureUrl || (addon.configurable ? addon.manifestUrl.replace(/\/manifest\.json$/i, '/configure') : '');
+          const card = document.createElement('article');
+          card.className = 'addon-card';
 
-          const statusDotClass =
-            addon.status === 'offline' ? 'bg-signalRed' :
-            addon.status === 'online' ? 'bg-skyCyan' : 'bg-neutral-400';
+          const resChips = (item.resources || []).map(r => `<span class="chip res">${escapeHtml(r)}</span>`).join('');
+          const typeChips = (item.types || []).map(t => `<span class="chip">${escapeHtml(t)}</span>`).join('');
+          const verChip = item.version ? `<span class="chip">v${escapeHtml(item.version)}</span>` : '';
 
-          const latencyLabel = typeof addon.latencyMs === 'number'
-            ? `${addon.latencyMs}MS`
-            : (addon.status === 'offline' ? 'UNREACHABLE' : 'SAVED');
+          const dotClass = item.latency !== null ? 'ok' : (item.online === false ? 'err' : '');
+          const pingLabel = item.latency !== null ? `${item.latency} MS` : (item.online === false ? 'UNREACHABLE' : 'READY');
 
-          const resourcesHtml = (addon.resources && addon.resources.length > 0)
-            ? addon.resources.map(r => `<span class="px-2 py-0.5 rounded bg-skyCyan/20 text-skyCyan font-mono text-[10px] font-bold uppercase">${escapeHtml(r)}</span>`).join('')
-            : `<span class="px-2 py-0.5 rounded bg-white/10 text-white/60 font-mono text-[10px] uppercase">ADDON</span>`;
-
-          const typesHtml = (addon.types && addon.types.length > 0)
-            ? addon.types.slice(0, 4).map(t => `<span class="px-2 py-0.5 rounded bg-white/10 text-white/80 font-mono text-[10px] uppercase">${escapeHtml(t)}</span>`).join('')
-            : '';
-
-          return `
-            <article class="bento-card bento-adaptive p-5 flex flex-col justify-between gap-4 relative group">
-              
-              <!-- Card Header: Logo, Display Name, Original Manifest Sub-tag, Category & Pin -->
-              <div class="flex items-start justify-between gap-3">
-                <div class="flex items-center gap-3.5 min-w-0">
-                  <!-- Addon Icon with Geometric Fallback -->
-                  <div class="w-12 h-12 rounded-2xl bg-[#161616] border border-white/10 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
-                    ${addon.logo ? `
-                      <img
-                        src="${escapeHtml(addon.logo)}"
-                        alt="${escapeHtml(displayTitle)}"
-                        class="w-full h-full object-contain p-1.5"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                      />
-                      <span class="hidden w-full h-full items-center justify-center font-display text-xl text-skyCyan tracking-wider">${escapeHtml(initials)}</span>
-                    ` : `
-                      <span class="font-display text-xl text-skyCyan tracking-wider">${escapeHtml(initials)}</span>
-                    `}
-                  </div>
-
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                      <h3 class="font-sans font-extrabold text-base sm:text-lg leading-tight truncate" title="${escapeHtml(displayTitle)}">
-                        ${escapeHtml(displayTitle)}
-                      </h3>
-                      <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10 shrink-0">
-                        v${escapeHtml(addon.version || '1.0.0')}
-                      </span>
-                    </div>
-
-                    ${hasCustomName ? `
-                      <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-skyCyan truncate mt-0.5">
-                        MANIFEST: ${escapeHtml(addon.manifestName)}
-                      </div>
-                    ` : `
-                      <div class="font-mono text-[10px] uppercase tracking-wider opacity-55 truncate mt-0.5">
-                        ${escapeHtml(addon.addonId || 'AUTO-SYNCED MANIFEST')}
-                      </div>
-                    `}
-                  </div>
+          card.innerHTML = `
+            <div class="addon-top">
+              <div class="addon-identity">
+                <div class="addon-logo">
+                  ${item.logo ? `<img src="${escapeHtml(item.logo)}" alt="" onerror="this.remove()">` : ''}
+                  <span>${escapeHtml(initials)}</span>
                 </div>
-
-                <!-- Right Pill & Pin Toggle -->
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <span class="px-2.5 py-1 rounded-full bg-black/10 dark:bg-white/10 font-mono text-[10px] font-bold uppercase tracking-wider">
-                    ${escapeHtml(addon.category)}
-                  </span>
-                  <button
-                    type="button"
-                    data-action="pin"
-                    data-id="${escapeHtml(addon.id)}"
-                    title="${addon.pinned ? 'Unpin addon' : 'Pin addon to top'}"
-                    class="w-8 h-8 rounded-full flex items-center justify-center transition-colors tactile-btn ${addon.pinned ? 'bg-signalRed text-white shadow' : 'bg-black/5 dark:bg-white/5 opacity-60 hover:opacity-100'}"
-                  >
-                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M16 3a1 1 0 0 1 .707 1.707L15 6.414V11l2.293 2.293A1 1 0 0 1 16.586 15H13v6a1 1 0 1 1-2 0v-6H7.414a1 1 0 0 1-.707-1.707L9 11V6.414L7.293 4.707A1 1 0 0 1 8 3h8z"/>
-                    </svg>
-                  </button>
+                <div class="addon-title-wrap">
+                  <div class="addon-name">${escapeHtml(displayName)}</div>
+                  ${showOrig ? `<div class="addon-orig-name">MANIFEST: ${escapeHtml(item.manifestName)}</div>` : ''}
                 </div>
               </div>
-
-              <!-- Dark Capsule Telemetry Strip (Resources + Types + Latency) -->
-              <div class="p-3 rounded-2xl bg-[#181818] text-[#F5F5F5] border border-white/10 space-y-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    ${resourcesHtml}
-                    ${typesHtml}
-                  </div>
-                  <div class="flex items-center gap-1.5 font-mono text-[10px] font-bold">
-                    <span class="w-2 h-2 rounded-full ${statusDotClass}"></span>
-                    <span class="opacity-80">${latencyLabel}</span>
-                  </div>
-                </div>
-
-                ${addon.description ? `
-                  <p class="text-xs text-white/75 line-clamp-2 leading-relaxed">
-                    ${escapeHtml(addon.description)}
-                  </p>
-                ` : ''}
-
-                ${addon.notes ? `
-                  <div class="pt-1.5 border-t border-white/10 font-mono text-[11px] text-skyCyan/90 truncate">
-                    NOTE // ${escapeHtml(addon.notes)}
-                  </div>
-                ` : ''}
+              <div class="addon-badges-right">
+                <span class="cat-tag">${escapeHtml(item.category)}</span>
+                <span class="latency-tag"><span class="status-dot-sm ${dotClass}"></span>${pingLabel}</span>
               </div>
-
-              <!-- Masked Manifest URL Capsule -->
-              <div class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-black/5 dark:bg-[#161616] border border-black/10 dark:border-white/10">
-                <code class="font-mono text-[11px] truncate flex-1 opacity-80 select-all">${escapeHtml(displayedUrl)}</code>
-                <button
-                  type="button"
-                  data-action="toggle-mask"
-                  data-id="${escapeHtml(addon.id)}"
-                  title="${isRevealed ? 'Hide Manifest URL' : 'Reveal Full Manifest URL'}"
-                  class="px-2 py-1 rounded-lg bg-black/10 dark:bg-white/10 hover:bg-skyCyan hover:text-black font-mono text-[10px] font-bold uppercase transition-colors shrink-0"
-                >
-                  ${isRevealed ? 'Hide' : 'Show'}
-                </button>
-              </div>
-
-              <!-- Primary & Secondary Action Buttons -->
-              <div class="grid grid-cols-12 gap-2 pt-1">
-                <!-- Install directly in Stremio App -->
-                <a
-                  href="${escapeHtml(stremioInstallUrl)}"
-                  class="col-span-5 py-2.5 px-3 rounded-xl bg-skyCyan text-black font-mono text-[11px] font-bold uppercase tracking-wider hover:brightness-110 tactile-btn flex items-center justify-center gap-1.5 text-center"
-                >
-                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  <span>Stremio</span>
-                </a>
-
-                <!-- Copy Manifest URL -->
-                <button
-                  type="button"
-                  data-action="copy"
-                  data-id="${escapeHtml(addon.id)}"
-                  class="col-span-3 py-2.5 px-2 rounded-xl bg-[#1C1C1C] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#111111] hover:opacity-90 font-mono text-[11px] font-bold uppercase tracking-wider tactile-btn"
-                >
-                  Copy
-                </button>
-
-                <!-- Configure (if available) or Refresh -->
-                ${configUrl ? `
-                  <a
-                    href="${escapeHtml(configUrl)}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title="Open Addon Configure Page"
-                    class="col-span-2 py-2.5 px-2 rounded-xl bg-black/10 dark:bg-white/10 hover:bg-black/15 dark:hover:bg-white/15 font-mono text-[11px] font-bold uppercase flex items-center justify-center tactile-btn"
-                  >
-                    Cfg
-                  </a>
-                ` : `
-                  <button
-                    type="button"
-                    data-action="ping"
-                    data-id="${escapeHtml(addon.id)}"
-                    title="Refresh manifest & check latency"
-                    class="col-span-2 py-2.5 px-2 rounded-xl bg-black/10 dark:bg-white/10 hover:bg-black/15 dark:hover:bg-white/15 font-mono text-[11px] font-bold uppercase flex items-center justify-center tactile-btn"
-                  >
-                    ↻
-                  </button>
-                `}
-
-                <!-- Edit Addon -->
-                <button
-                  type="button"
-                  data-action="edit"
-                  data-id="${escapeHtml(addon.id)}"
-                  class="col-span-2 py-2.5 px-2 rounded-xl bg-black/10 dark:bg-white/10 hover:bg-signalRed hover:text-white font-mono text-[11px] font-bold uppercase transition-colors tactile-btn"
-                >
-                  Edit
-                </button>
-              </div>
-            </article>
+            </div>
+            ${item.description ? `<p class="addon-desc">${escapeHtml(item.description)}</p>` : ''}
+            ${(verChip || resChips || typeChips) ? `<div class="meta-chips">${verChip}${resChips}${typeChips}</div>` : ''}
+            <div class="url-box">
+              <span class="url-text">${escapeHtml(shownUrl)}</span>
+              <button class="mini-icon-btn" data-act="reveal" type="button">${isRevealed ? 'HIDE' : 'SHOW'}</button>
+              <button class="mini-icon-btn" data-act="copy" type="button">COPY</button>
+            </div>
+            <div class="addon-actions">
+              <a class="install-link" href="${escapeHtml(toStremioInstallUrl(item.url))}">INSTALL</a>
+              <button class="tactile-btn btn-neutral" data-act="edit" type="button">EDIT</button>
+              <button class="tactile-btn btn-danger" data-act="delete" type="button">${pendingDeleteId === item.id ? 'CONFIRM?' : 'DEL'}</button>
+            </div>
           `;
-        }).join('');
+
+          card.querySelector('[data-act="reveal"]').addEventListener('click', () => {
+            if (revealedUrls.has(item.id)) revealedUrls.delete(item.id);
+            else revealedUrls.add(item.id);
+            renderVaultList();
+          });
+
+          card.querySelector('[data-act="copy"]').addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(item.url);
+              showToast('MANIFEST URL COPIED');
+            } catch (_) {
+              showToast('COPY FAILED');
+            }
+          });
+
+          card.querySelector('[data-act="edit"]').addEventListener('click', () => openEditModal(item));
+
+          card.querySelector('[data-act="delete"]').addEventListener('click', () => {
+            if (pendingDeleteId !== item.id) {
+              pendingDeleteId = item.id;
+              renderVaultList();
+              setTimeout(() => {
+                if (pendingDeleteId === item.id) {
+                  pendingDeleteId = null;
+                  renderVaultList();
+                }
+              }, 3000);
+              return;
+            }
+            addons = addons.filter(a => a.id !== item.id);
+            pendingDeleteId = null;
+            saveState();
+            renderAll();
+            showToast('ADDON REMOVED');
+          });
+
+          vaultList.appendChild(card);
+        });
       }
 
       function renderAll() {
-        renderTelemetry();
-        renderCategoryControls();
-        renderAddonsGrid();
+        populateCategorySelects();
+        renderSummaryAndPills();
+        renderVaultList();
       }
 
-      // =========================================================================
-      // 10. INTAKE WORKFLOW (AUTO-FETCH ON PASTE OR SUBMIT)
-      // =========================================================================
-      let livePreviewCache = null;
-      let pasteDebounceTimer = null;
+      searchInput.addEventListener('input', renderVaultList);
 
-      function setIntakeVisualState(mode, labelText) {
-        dom.intakeStatusBadge.textContent = labelText;
-        if (mode === 'loading') {
-          dom.intakeProgressFill.className = 'h-full w-1/2 rounded-full bg-skyCyan cyan-loading-bar';
-        } else if (mode === 'success') {
-          dom.intakeProgressFill.className = 'h-full w-full rounded-full bg-skyCyan transition-all duration-500';
-        } else if (mode === 'warn') {
-          dom.intakeProgressFill.className = 'h-full w-2/3 rounded-full bg-signalRed transition-all duration-500';
-        } else {
-          dom.intakeProgressFill.className = 'h-full w-1/3 rounded-full bg-skyCyan transition-all duration-500';
-        }
+      // Edit Modal
+      function openEditModal(item) {
+        document.getElementById('editAddonId').value = item.id;
+        document.getElementById('editCustomName').value = item.customName || '';
+        document.getElementById('editCategory').value = item.category;
+        document.getElementById('editManifestUrl').value = item.url;
+        document.getElementById('editModal').classList.add('open');
       }
 
-      async function handleLiveManifestPreview() {
-        const raw = dom.manifestUrlInput.value.trim();
-        dom.clearUrlInputBtn.classList.toggle('hidden', !raw);
-
-        if (!raw) {
-          livePreviewCache = null;
-          dom.livePreviewTag.classList.add('hidden');
-          setIntakeVisualState('idle', 'AUTO-DETECT IDLE');
-          return;
-        }
-
-        const normalized = normalizeStremioUrl(raw);
-        if (!normalized) return;
-
-        setIntakeVisualState('loading', 'PROBING MANIFEST...');
-        const res = await fetchAddonManifest(normalized, 6500);
-
-        if (res.ok) {
-          livePreviewCache = { url: normalized, ...res.data, latencyMs: res.latencyMs };
-          dom.livePreviewName.textContent = `${res.data.manifestName} (${res.data.autoCategory})`;
-          dom.livePreviewTag.classList.remove('hidden');
-
-          if (dom.categorySelect.value === 'AUTO') {
-            // Keep AUTO selected so user sees it will auto-assign, or show detected
-          }
-          if (!dom.configUrlInput.value && res.data.derivedConfigureUrl) {
-            dom.configUrlInput.value = res.data.derivedConfigureUrl;
-          }
-          setIntakeVisualState('success', `DETECTED: ${res.data.manifestName.toUpperCase()} (${res.latencyMs}MS)`);
-        } else {
-          livePreviewCache = null;
-          dom.livePreviewTag.classList.add('hidden');
-          setIntakeVisualState('warn', `DIRECT SAVE READY (${res.error.toUpperCase()})`);
-        }
-      }
-
-      async function handleAddAddonSubmit(e) {
-        e.preventDefault();
-        const rawUrl = dom.manifestUrlInput.value.trim();
-        if (!rawUrl) {
-          showToast('Please enter a Stremio addon manifest URL.', 'error');
-          return;
-        }
-
-        const normalizedUrl = normalizeStremioUrl(rawUrl);
-
-        // Check duplicate
-        const existing = state.addons.find(a => a.manifestUrl.toLowerCase() === normalizedUrl.toLowerCase());
-        if (existing) {
-          showToast(`Already stored as "${existing.customName || existing.manifestName}".`, 'error');
-          return;
-        }
-
-        dom.fetchAndSaveBtn.disabled = true;
-        dom.fetchAndSaveBtn.textContent = 'Fetching...';
-        setIntakeVisualState('loading', 'EXTRACTING MANIFEST...');
-
-        let fetched = null;
-        if (livePreviewCache && livePreviewCache.url === normalizedUrl) {
-          fetched = livePreviewCache;
-        } else {
-          const res = await fetchAddonManifest(normalizedUrl);
-          if (res.ok) {
-            fetched = { ...res.data, latencyMs: res.latencyMs };
-          }
-        }
-
-        const customName = dom.customNameInput.value.trim();
-        const selectedCategory = dom.categorySelect.value;
-        const manualConfigUrl = dom.configUrlInput.value.trim();
-        const notes = dom.notesInput.value.trim();
-
-        const manifestName = fetched ? fetched.manifestName : deriveFallbackNameFromUrl(normalizedUrl);
-        const resolvedCategory = selectedCategory === 'AUTO'
-          ? (fetched ? fetched.autoCategory : 'Others')
-          : selectedCategory;
-
-        const newAddon = {
-          id: 'sav-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-          manifestUrl: normalizedUrl,
-          configureUrl: manualConfigUrl || (fetched ? fetched.derivedConfigureUrl : ''),
-          manifestName: manifestName,
-          customName: customName,
-          addonId: fetched ? fetched.addonId : '',
-          version: fetched ? fetched.version : '1.0.0',
-          description: fetched ? fetched.description : 'Saved via direct URL intake (CORS restricted remote manifest metadata).',
-          logo: fetched ? fetched.logo : '',
-          category: resolvedCategory,
-          resources: fetched ? fetched.resources : [],
-          types: fetched ? fetched.types : [],
-          configurable: fetched ? fetched.configurable : Boolean(manualConfigUrl),
-          pinned: false,
-          notes: notes,
-          latencyMs: fetched ? fetched.latencyMs : null,
-          status: fetched ? 'online' : 'unknown',
-          isSample: false,
-          createdAt: Date.now(),
-        };
-
-        state.addons.unshift(newAddon);
-        saveAddonsToStorage();
-
-        // Reset form
-        dom.addAddonForm.reset();
-        dom.clearUrlInputBtn.classList.add('hidden');
-        dom.livePreviewTag.classList.add('hidden');
-        livePreviewCache = null;
-
-        dom.fetchAndSaveBtn.disabled = false;
-        dom.fetchAndSaveBtn.innerHTML = '<span>Fetch &amp; Save</span>';
-        setIntakeVisualState('success', `SAVED TO ${resolvedCategory.toUpperCase()}`);
-
+      document.getElementById('saveEditBtn').addEventListener('click', () => {
+        const id = document.getElementById('editAddonId').value;
+        const target = addons.find(a => a.id === id);
+        if (!target) return;
+        target.customName = document.getElementById('editCustomName').value.trim();
+        target.category = document.getElementById('editCategory').value;
+        target.url = normalizeManifestUrl(document.getElementById('editManifestUrl').value) || target.url;
+        saveState();
         renderAll();
-        showToast(
-          fetched
-            ? `Saved "${customName || manifestName}" in ${resolvedCategory}`
-            : `Saved "${customName || manifestName}" (remote CORS blocked metadata)`,
-          'success'
-        );
-      }
+        document.getElementById('editModal').classList.remove('open');
+        showToast('CHANGES SAVED');
+      });
 
-      // =========================================================================
-      // 11. ADDON CARD ACTIONS & PING ALL DIAGNOSTICS
-      // =========================================================================
-      async function pingSingleAddon(id, silent = false) {
-        const addon = state.addons.find(a => a.id === id);
-        if (!addon) return;
-
-        const res = await fetchAddonManifest(addon.manifestUrl, 7000);
-        if (res.ok) {
-          addon.manifestName = res.data.manifestName || addon.manifestName;
-          addon.version = res.data.version || addon.version;
-          addon.description = res.data.description || addon.description;
-          addon.logo = res.data.logo || addon.logo;
-          addon.resources = res.data.resources.length ? res.data.resources : addon.resources;
-          addon.types = res.data.types.length ? res.data.types : addon.types;
-          addon.latencyMs = res.latencyMs;
-          addon.status = 'online';
-          if (!silent) {
-            showToast(`${addon.customName || addon.manifestName}: Online (${res.latencyMs}ms)`, 'success');
-          }
-        } else {
-          addon.status = 'offline';
-          addon.latencyMs = null;
-          if (!silent) {
-            showToast(`${addon.customName || addon.manifestName}: ${res.error}`, 'error');
-          }
+      document.getElementById('refreshManifestBtn').addEventListener('click', async () => {
+        const id = document.getElementById('editAddonId').value;
+        const target = addons.find(a => a.id === id);
+        if (!target) return;
+        const newUrl = normalizeManifestUrl(document.getElementById('editManifestUrl').value) || target.url;
+        try {
+          const { data, ms } = await fetchManifestData(newUrl);
+          target.url = newUrl;
+          target.manifestName = data.name || target.manifestName;
+          target.version = data.version || '';
+          target.description = data.description || '';
+          target.logo = data.logo || data.icon || '';
+          target.resources = Array.isArray(data.resources)
+            ? data.resources.map(r => (typeof r === 'string' ? r : r.name)).filter(Boolean)
+            : [];
+          target.types = Array.isArray(data.types) ? data.types : [];
+          target.latency = ms;
+          target.online = true;
+          saveState();
+          renderAll();
+          document.getElementById('editModal').classList.remove('open');
+          showToast('MANIFEST REFRESHED');
+        } catch (_) {
+          showToast('UNABLE TO FETCH MANIFEST');
         }
+      });
 
-        saveAddonsToStorage();
-        renderAll();
-      }
-
-      async function pingAllAddons() {
-        if (state.addons.length === 0) {
-          showToast('No addons in vault to ping.', 'info');
-          return;
-        }
-        dom.pingAllBtn.disabled = true;
-        dom.systemStatusReadout.textContent = 'PINGING';
-        showToast(`Pinging ${state.addons.length} addon manifests...`, 'info');
-
-        await Promise.all(state.addons.map(a => pingSingleAddon(a.id, true)));
-
-        dom.pingAllBtn.disabled = false;
-        renderAll();
-        showToast('Diagnostics scan complete.', 'success');
-      }
-
-      function openEditModal(id) {
-        const addon = state.addons.find(a => a.id === id);
-        if (!addon) return;
-
-        dom.editAddonId.value = addon.id;
-        dom.editOriginalManifestName.textContent = addon.manifestName || 'Unknown Manifest';
-        dom.editManifestVersionBadge.textContent = 'v' + (addon.version || '1.0.0');
-        dom.editCustomName.value = addon.customName || '';
-        dom.editCategory.value = getAllCategories().includes(addon.category) ? addon.category : 'Others';
-        dom.editLogoUrl.value = addon.logo || '';
-        dom.editManifestUrl.value = addon.manifestUrl || '';
-        dom.editConfigUrl.value = addon.configureUrl || '';
-        dom.editNotes.value = addon.notes || '';
-
-        openModal('editModal');
-      }
-
-      // =========================================================================
-      // 12. MODAL HELPERS & CUSTOM CATEGORIES
-      // =========================================================================
-      function openModal(modalId) {
-        const el = document.getElementById(modalId);
-        if (!el) return;
-        el.classList.remove('hidden');
-        el.classList.add('flex');
-      }
-
-      function closeModal(modalId) {
-        const el = document.getElementById(modalId);
-        if (!el) return;
-        el.classList.add('hidden');
-        el.classList.remove('flex');
-      }
-
-      function addCustomCategory(rawName) {
-        const clean = rawName.trim();
-        if (!clean) return false;
-
-        const all = getAllCategories();
-        if (all.some(c => c.toLowerCase() === clean.toLowerCase())) {
-          showToast(`Category "${clean}" already exists.`, 'error');
-          return false;
-        }
-
-        state.customCategories.push(clean);
-        saveCategoriesToStorage();
-        renderAll();
-        showToast(`Created category "${clean}"`, 'success');
-        return true;
-      }
-
-      function deleteCustomCategory(catName) {
-        state.customCategories = state.customCategories.filter(c => c !== catName);
-        let movedCount = 0;
-        state.addons.forEach(addon => {
-          if (addon.category === catName) {
-            addon.category = 'Others';
-            movedCount++;
-          }
-        });
-        if (state.activeCategory === catName) {
-          state.activeCategory = 'All';
-        }
-        saveCategoriesToStorage();
-        saveAddonsToStorage();
-        renderAll();
-        showToast(`Deleted "${catName}"${movedCount ? ` (${movedCount} moved to Others)` : ''}`, 'info');
-      }
-
-      // =========================================================================
-      // 13. EXPORT & IMPORT DATA ENGINE
-      // =========================================================================
-      function buildExportPayload() {
-        return {
+      // Export Modal
+      document.getElementById('openExportBtn').addEventListener('click', () => {
+        const payload = {
           app: 'StremioAddonVault',
-          shortCode: '-SAV-',
-          schemaVersion: 1,
+          version: 1,
           exportedAt: new Date().toISOString(),
-          customCategories: state.customCategories,
-          addons: state.addons,
+          categories,
+          addons
         };
-      }
+        document.getElementById('exportTextarea').value = JSON.stringify(payload, null, 2);
+        document.getElementById('exportModal').classList.add('open');
+      });
 
-      function openTransferModal() {
-        dom.exportCountBadge.textContent = `${state.addons.length} ADDONS`;
-        dom.importTextarea.value = '';
-        dom.importPreviewBadge.textContent = 'PASTE DATA OR SELECT FILE TO PREVIEW';
-        openModal('transferModal');
-      }
-
-      function parseImportInput(rawText) {
-        const trimmed = (rawText || '').trim();
-        if (!trimmed) return null;
-
-        // 1. Try JSON format
-        if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
-          try {
-            const parsed = JSON.parse(trimmed);
-            const rawAddons = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.addons) ? parsed.addons : []);
-            const rawCats = !Array.isArray(parsed) && Array.isArray(parsed.customCategories) ? parsed.customCategories : [];
-
-            const validAddons = rawAddons
-              .filter(item => item && typeof item.manifestUrl === 'string' && item.manifestUrl.trim())
-              .map(item => {
-                const normUrl = normalizeStremioUrl(item.manifestUrl);
-                return {
-                  id: item.id || ('sav-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
-                  manifestUrl: normUrl,
-                  configureUrl: item.configureUrl || '',
-                  manifestName: item.manifestName || deriveFallbackNameFromUrl(normUrl),
-                  customName: item.customName || '',
-                  addonId: item.addonId || '',
-                  version: item.version || '1.0.0',
-                  description: item.description || '',
-                  logo: item.logo || '',
-                  category: item.category || 'Others',
-                  resources: Array.isArray(item.resources) ? item.resources : [],
-                  types: Array.isArray(item.types) ? item.types : [],
-                  configurable: Boolean(item.configurable),
-                  pinned: Boolean(item.pinned),
-                  notes: item.notes || '',
-                  latencyMs: typeof item.latencyMs === 'number' ? item.latencyMs : null,
-                  status: item.status || 'unknown',
-                  isSample: false,
-                  createdAt: item.createdAt || Date.now(),
-                };
-              });
-
-            return { type: 'json', addons: validAddons, customCategories: rawCats };
-          } catch (_) {
-            return null;
-          }
+      document.getElementById('copyExportBtn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(document.getElementById('exportTextarea').value);
+          showToast('JSON COPIED TO CLIPBOARD');
+        } catch (_) {
+          showToast('COPY FAILED');
         }
+      });
 
-        // 2. Try line-by-line Stremio manifest URLs
-        const lines = trimmed
-          .split(/\r?\n/)
-          .map(l => l.trim())
-          .filter(l => l && (l.startsWith('http://') || l.startsWith('https://') || l.startsWith('stremio://')));
+      document.getElementById('downloadJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([document.getElementById('exportTextarea').value], { type: 'application/json' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `StremioAddonVault-${new Date().toISOString().slice(0, 10)}.json`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+        showToast('DOWNLOAD STARTED');
+      });
 
-        if (lines.length > 0) {
-          const urlAddons = lines.map((line, idx) => {
-            const normUrl = normalizeStremioUrl(line);
+      // Import Modal
+      document.getElementById('openImportBtn').addEventListener('click', () => {
+        document.getElementById('importTextarea').value = '';
+        document.getElementById('importFileInput').value = '';
+        document.getElementById('importModal').classList.add('open');
+      });
+
+      document.getElementById('importFileInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          document.getElementById('importTextarea').value = String(reader.result || '');
+        };
+        reader.readAsText(file);
+      });
+
+      function processImport(replaceAll) {
+        const raw = document.getElementById('importTextarea').value.trim();
+        if (!raw) {
+          showToast('NOTHING TO IMPORT');
+          return;
+        }
+        let importedAddons = [];
+        let importedCats = [];
+
+        try {
+          const parsed = JSON.parse(raw);
+          const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.addons) ? parsed.addons : []);
+          if (Array.isArray(parsed.categories)) importedCats = parsed.categories;
+          importedAddons = list
+            .filter(item => item && item.url)
+            .map(item => ({
+              id: item.id || ('sav_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+              url: normalizeManifestUrl(item.url),
+              customName: item.customName || '',
+              manifestName: item.manifestName || item.name || 'Imported Addon',
+              category: item.category || 'Others',
+              version: item.version || '',
+              description: item.description || '',
+              logo: item.logo || '',
+              resources: Array.isArray(item.resources) ? item.resources : [],
+              types: Array.isArray(item.types) ? item.types : [],
+              latency: null,
+              online: true,
+              addedAt: item.addedAt || new Date().toISOString()
+            }));
+        } catch (_) {
+          // Treat as newline-separated manifest URLs
+          const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+          importedAddons = lines.map(line => {
+            const url = normalizeManifestUrl(line);
+            let host = 'Stremio Addon';
+            try { host = new URL(url).hostname; } catch (_) {}
             return {
-              id: 'sav-' + (Date.now() + idx) + '-' + Math.random().toString(36).slice(2, 6),
-              manifestUrl: normUrl,
-              configureUrl: '',
-              manifestName: deriveFallbackNameFromUrl(normUrl),
+              id: 'sav_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              url,
               customName: '',
-              addonId: '',
-              version: '1.0.0',
-              description: 'Imported via raw manifest URL list. Click Ping All to sync metadata.',
-              logo: '',
+              manifestName: host,
               category: 'Others',
+              version: '',
+              description: '',
+              logo: '',
               resources: [],
               types: [],
-              configurable: false,
-              pinned: false,
-              notes: '',
-              latencyMs: null,
-              status: 'unknown',
-              isSample: false,
-              createdAt: Date.now() + idx,
+              latency: null,
+              online: true,
+              addedAt: new Date().toISOString()
             };
           });
-          return { type: 'urls', addons: urlAddons, customCategories: [] };
         }
 
-        return null;
-      }
-
-      function executeImport(mode) {
-        const parsed = parseImportInput(dom.importTextarea.value);
-        if (!parsed || parsed.addons.length === 0) {
-          showToast('No valid SAV JSON or Stremio manifest URLs detected.', 'error');
+        if (!importedAddons.length) {
+          showToast('NO VALID ENTRIES FOUND');
           return;
         }
 
-        // Merge custom categories
-        parsed.customCategories.forEach(cat => {
-          if (typeof cat === 'string' && !getAllCategories().includes(cat)) {
-            state.customCategories.push(cat);
-          }
-        });
-
-        if (mode === 'replace') {
-          state.addons = parsed.addons;
-          saveCategoriesToStorage();
-          saveAddonsToStorage();
-          renderAll();
-          closeModal('transferModal');
-          showToast(`Replaced vault with ${parsed.addons.length} addons.`, 'success');
+        if (replaceAll) {
+          addons = importedAddons;
+          categories = Array.from(new Set([...DEFAULT_CATEGORIES, ...importedCats]));
         } else {
-          // Merge (skip duplicate manifest URLs)
-          const existingUrls = new Set(state.addons.map(a => a.manifestUrl.toLowerCase()));
-          let addedCount = 0;
-          parsed.addons.forEach(item => {
-            if (!existingUrls.has(item.manifestUrl.toLowerCase())) {
-              state.addons.push(item);
-              existingUrls.add(item.manifestUrl.toLowerCase());
-              addedCount++;
+          const existingUrls = new Set(addons.map(a => a.url));
+          importedAddons.forEach(item => {
+            if (!existingUrls.has(item.url)) {
+              addons.push(item);
+              existingUrls.add(item.url);
             }
           });
-          saveCategoriesToStorage();
-          saveAddonsToStorage();
-          renderAll();
-          closeModal('transferModal');
-          showToast(`Merged ${addedCount} new addons (${parsed.addons.length - addedCount} duplicates skipped).`, 'success');
+          categories = Array.from(new Set([...categories, ...importedCats, ...importedAddons.map(a => a.category)]));
         }
-      }
 
-      // =========================================================================
-      // 14. EVENT LISTENERS WIRING
-      // =========================================================================
-      function bindEvents() {
-        // Day / Night Theme Switch
-        dom.themeToggleBtn.addEventListener('click', () => {
-          applyTheme(state.theme === 'dark' ? 'light' : 'dark');
-        });
-
-        // Quick Category Column Clicks in White Telemetry Widget
-        document.querySelectorAll('[data-quick-cat]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const cat = btn.getAttribute('data-quick-cat');
-            state.activeCategory = state.activeCategory === cat ? 'All' : cat;
-            renderAll();
-          });
-        });
-
-        // Intake URL Live Probe on Paste / Input
-        dom.manifestUrlInput.addEventListener('input', () => {
-          clearTimeout(pasteDebounceTimer);
-          pasteDebounceTimer = setTimeout(handleLiveManifestPreview, 550);
-        });
-
-        dom.clearUrlInputBtn.addEventListener('click', () => {
-          dom.manifestUrlInput.value = '';
-          dom.clearUrlInputBtn.classList.add('hidden');
-          dom.livePreviewTag.classList.add('hidden');
-          livePreviewCache = null;
-          setIntakeVisualState('idle', 'AUTO-DETECT IDLE');
-          dom.manifestUrlInput.focus();
-        });
-
-        // Collapsible Advanced Intake Fields
-        dom.toggleAdvancedIntakeBtn.addEventListener('click', () => {
-          const isHidden = dom.advancedIntakeFields.classList.contains('hidden');
-          dom.advancedIntakeFields.classList.toggle('hidden', !isHidden);
-          dom.advChevron.textContent = isHidden ? '▾' : '▸';
-        });
-
-        // Inline "+" Category Button in Intake
-        dom.inlineNewCatBtn.addEventListener('click', () => {
-          openModal('categoryModal');
-          setTimeout(() => dom.newCategoryNameInput.focus(), 100);
-        });
-
-        // Form Submit
-        dom.addAddonForm.addEventListener('submit', handleAddAddonSubmit);
-
-        // Category Tabs Delegation
-        dom.categoryTabsContainer.addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-filter-cat]');
-          if (!btn) return;
-          state.activeCategory = btn.getAttribute('data-filter-cat');
-          renderAll();
-        });
-
-        // Search & Sort
-        dom.searchInput.addEventListener('input', (e) => {
-          state.searchQuery = e.target.value;
-          renderAddonsGrid();
-        });
-
-        dom.sortSelect.addEventListener('change', (e) => {
-          state.sortBy = e.target.value;
-          renderAddonsGrid();
-        });
-
-        // Manage Categories Modal
-        dom.manageCategoriesBtn.addEventListener('click', () => {
-          openModal('categoryModal');
-          setTimeout(() => dom.newCategoryNameInput.focus(), 100);
-        });
-
-        dom.createCategoryForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          if (addCustomCategory(dom.newCategoryNameInput.value)) {
-            dom.categorySelect.value = dom.newCategoryNameInput.value.trim();
-            dom.newCategoryNameInput.value = '';
-          }
-        });
-
-        dom.customCategoriesList.addEventListener('click', (e) => {
-          const delBtn = e.target.closest('[data-delete-cat]');
-          if (!delBtn) return;
-          deleteCustomCategory(delBtn.getAttribute('data-delete-cat'));
-        });
-
-        // Clear Demo Addons
-        dom.clearSamplesBtn.addEventListener('click', () => {
-          state.addons = state.addons.filter(a => !a.isSample);
-          saveAddonsToStorage();
-          renderAll();
-          showToast('Demo addons cleared.', 'info');
-        });
-
-        // Addon Card Actions Delegation
-        dom.addonsGrid.addEventListener('click', (e) => {
-          const actionBtn = e.target.closest('[data-action]');
-          if (!actionBtn) return;
-          const action = actionBtn.getAttribute('data-action');
-          const id = actionBtn.getAttribute('data-id');
-          const addon = state.addons.find(a => a.id === id);
-          if (!addon) return;
-
-          if (action === 'pin') {
-            addon.pinned = !addon.pinned;
-            saveAddonsToStorage();
-            renderAll();
-            showToast(addon.pinned ? 'Pinned to top of vault' : 'Unpinned addon', 'info');
-          } else if (action === 'toggle-mask') {
-            if (state.revealedUrls.has(id)) {
-              state.revealedUrls.delete(id);
-            } else {
-              state.revealedUrls.add(id);
-            }
-            renderAddonsGrid();
-          } else if (action === 'copy') {
-            copyToClipboard(addon.manifestUrl, `Copied ${addon.customName || addon.manifestName} manifest URL`);
-          } else if (action === 'ping') {
-            pingSingleAddon(id, false);
-          } else if (action === 'edit') {
-            openEditModal(id);
-          }
-        });
-
-        // Edit Modal Submit & Delete
-        dom.editAddonForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const id = dom.editAddonId.value;
-          const addon = state.addons.find(a => a.id === id);
-          if (!addon) return;
-
-          const updatedUrl = normalizeStremioUrl(dom.editManifestUrl.value);
-          if (!updatedUrl) {
-            showToast('Manifest URL cannot be empty.', 'error');
-            return;
-          }
-
-          addon.customName = dom.editCustomName.value.trim();
-          addon.category = dom.editCategory.value;
-          addon.logo = dom.editLogoUrl.value.trim();
-          addon.manifestUrl = updatedUrl;
-          addon.configureUrl = dom.editConfigUrl.value.trim();
-          addon.notes = dom.editNotes.value.trim();
-          addon.isSample = false;
-
-          saveAddonsToStorage();
-          renderAll();
-          closeModal('editModal');
-          showToast(`Updated "${addon.customName || addon.manifestName}"`, 'success');
-        });
-
-        dom.deleteAddonBtn.addEventListener('click', () => {
-          const id = dom.editAddonId.value;
-          const addon = state.addons.find(a => a.id === id);
-          if (!addon) return;
-
-          state.addons = state.addons.filter(a => a.id !== id);
-          saveAddonsToStorage();
-          renderAll();
-          closeModal('editModal');
-          showToast(`Removed "${addon.customName || addon.manifestName}"`, 'info');
-        });
-
-        // Ping All & Transfer Triggers
-        dom.pingAllBtn.addEventListener('click', pingAllAddons);
-        dom.exportQuickBtn.addEventListener('click', openTransferModal);
-        dom.importQuickBtn.addEventListener('click', openTransferModal);
-        dom.openTransferBtnTop.addEventListener('click', openTransferModal);
-
-        // Export Actions
-        dom.downloadJsonBtn.addEventListener('click', () => {
-          const payload = JSON.stringify(buildExportPayload(), null, 2);
-          const blob = new Blob([payload], { type: 'application/json' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          const stamp = new Date().toISOString().slice(0, 10);
-          a.href = url;
-          a.download = `StremioAddonVault-SAV-${stamp}.json`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          URL.revokeObjectURL(url);
-          showToast('Downloaded JSON backup file.', 'success');
-        });
-
-        dom.copyJsonBtn.addEventListener('click', () => {
-          copyToClipboard(JSON.stringify(buildExportPayload(), null, 2), 'Copied JSON backup to clipboard');
-        });
-
-        dom.copyUrlsListBtn.addEventListener('click', () => {
-          const urls = state.addons.map(a => a.manifestUrl).join('\n');
-          if (!urls) {
-            showToast('No URLs to copy.', 'error');
-            return;
-          }
-          copyToClipboard(urls, `Copied ${state.addons.length} manifest URLs`);
-        });
-
-        // Import File & Live Preview
-        dom.importFileInput.addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = (evt) => {
-            dom.importTextarea.value = evt.target.result || '';
-            dom.importTextarea.dispatchEvent(new Event('input'));
-          };
-          reader.readAsText(file);
-          e.target.value = '';
-        });
-
-        dom.importTextarea.addEventListener('input', () => {
-          const parsed = parseImportInput(dom.importTextarea.value);
-          if (!parsed || parsed.addons.length === 0) {
-            dom.importPreviewBadge.textContent = dom.importTextarea.value.trim()
-              ? 'UNRECOGNIZED FORMAT'
-              : 'PASTE DATA OR SELECT FILE TO PREVIEW';
-          } else {
-            dom.importPreviewBadge.textContent = `READY: ${parsed.addons.length} ADDONS DETECTED (${parsed.type.toUpperCase()})`;
-          }
-        });
-
-        dom.importMergeBtn.addEventListener('click', () => executeImport('merge'));
-        dom.importReplaceBtn.addEventListener('click', () => executeImport('replace'));
-
-        // Modal Close Buttons & Backdrop Click
-        document.querySelectorAll('[data-close-modal]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            closeModal(btn.getAttribute('data-close-modal'));
-          });
-        });
-
-        ['editModal', 'categoryModal', 'transferModal'].forEach(modalId => {
-          const el = document.getElementById(modalId);
-          el.addEventListener('click', (e) => {
-            if (e.target === el) closeModal(modalId);
-          });
-        });
-
-        // Escape key closes modals
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') {
-            ['editModal', 'categoryModal', 'transferModal'].forEach(closeModal);
-          }
-        });
-      }
-
-      // =========================================================================
-      // 15. BOOTSTRAP
-      // =========================================================================
-      window.addEventListener('DOMContentLoaded', () => {
-        loadFromStorage();
-        applyTheme(state.theme);
-        initKineticHeader();
-        bindEvents();
+        saveState();
         renderAll();
+        document.getElementById('importModal').classList.remove('open');
+        showToast(`IMPORTED ${importedAddons.length} ADDONS`);
+      }
+
+      document.getElementById('importMergeBtn').addEventListener('click', () => processImport(false));
+      document.getElementById('importReplaceBtn').addEventListener('click', () => processImport(true));
+
+      // Close Modals
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById(btn.getAttribute('data-close')).classList.remove('open');
+        });
       });
+
+      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) backdrop.classList.remove('open');
+        });
+      });
+
+      // Boot
+      loadState();
+      renderAll();
     })();
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
