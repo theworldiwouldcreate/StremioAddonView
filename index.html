@@ -743,25 +743,38 @@
 
     .addon-actions {
       display: grid;
-      grid-template-columns: 1.5fr 1fr 0.8fr;
+      grid-template-columns: 1.4fr 1fr 0.8fr;
       gap: 8px;
     }
 
-    .install-link {
+    .addon-actions.has-config {
+      grid-template-columns: 1.25fr 1fr 0.9fr 0.75fr;
+    }
+
+    .install-link, .config-link {
       text-decoration: none;
-      background: var(--accent-cyan);
-      color: var(--accent-cyan-text);
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       border-radius: var(--radius-md);
-      padding: 10px;
+      padding: 10px 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
+    }
+
+    .install-link {
+      background: var(--accent-cyan);
+      color: var(--accent-cyan-text);
+    }
+
+    .config-link {
+      background: var(--btn-neutral-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--card-border);
     }
 
     .btn-danger {
@@ -1151,7 +1164,12 @@
       function loadState() {
         try {
           const savedAddons = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-          if (Array.isArray(savedAddons)) addons = savedAddons;
+          if (Array.isArray(savedAddons)) {
+            addons = savedAddons.map(item => ({
+              ...item,
+              url: item.url || item.manifestUrl || ''
+            }));
+          }
         } catch (_) {
           addons = [];
         }
@@ -1171,7 +1189,7 @@
       }
 
       function normalizeManifestUrl(raw) {
-        let u = raw.trim();
+        let u = String(raw || '').trim();
         if (!u) return '';
         if (u.startsWith('stremio://')) {
           u = 'https://' + u.slice('stremio://'.length);
@@ -1186,6 +1204,13 @@
 
       function toStremioInstallUrl(httpUrl) {
         return httpUrl.replace(/^https?:\/\//i, 'stremio://');
+      }
+
+      function deriveConfigureUrl(url, manifest) {
+        if (manifest && manifest.behaviorHints && manifest.behaviorHints.configurable) {
+          return url.replace(/\/manifest\.json$/i, '/configure');
+        }
+        return '';
       }
 
       function maskUrl(url) {
@@ -1269,45 +1294,35 @@
 
         setStatus('FETCHING', 'PARSING MANIFEST...', 72);
 
-        let manifestName = '';
-        let version = '';
-        let description = '';
-        let logo = '';
-        let resources = [];
-        let types = [];
-        let latency = null;
-        let online = true;
-
         try {
           const { data, ms } = await fetchManifestData(url);
-          latency = ms;
-          manifestName = data.name || '';
-          version = data.version || '';
-          description = data.description || '';
-          logo = data.logo || data.icon || '';
-          resources = Array.isArray(data.resources)
+          const resources = Array.isArray(data.resources)
             ? data.resources.map(r => (typeof r === 'string' ? r : r.name)).filter(Boolean)
             : [];
-          types = Array.isArray(data.types) ? data.types : [];
-
+          const types = Array.isArray(data.types) ? data.types : [];
           const resolvedCategory = chosenCategory === 'Auto-Detect'
             ? detectCategoryFromManifest(data)
             : chosenCategory;
+          const configureUrl = deriveConfigureUrl(url, data);
 
           const entry = {
-            id: 'sav_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            id: 'sav-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
             url,
+            manifestUrl: url,
+            configureUrl,
             customName,
-            manifestName: manifestName || 'Unnamed Stremio Addon',
+            manifestName: data.name || 'Unnamed Stremio Addon',
+            addonId: data.id || '',
             category: resolvedCategory,
-            version,
-            description,
-            logo,
+            version: data.version || '',
+            description: data.description || '',
+            logo: data.logo || data.icon || '',
             resources,
             types,
-            latency,
+            configurable: Boolean(configureUrl),
+            latency: ms,
             online: true,
-            addedAt: new Date().toISOString()
+            createdAt: Date.now()
           };
 
           addons.unshift(entry);
@@ -1319,25 +1334,28 @@
           showToast(`SAVED ${customName || entry.manifestName}`);
           setTimeout(() => setStatus('READY', 'AUTO-DETECT IDLE', 34), 2000);
         } catch (err) {
-          // Fallback save if CORS blocks direct fetch
           const fallbackHost = (() => {
             try { return new URL(url).hostname; } catch (_) { return 'Stremio Addon'; }
           })();
           const resolvedCategory = chosenCategory === 'Auto-Detect' ? 'Others' : chosenCategory;
           const entry = {
-            id: 'sav_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            id: 'sav-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
             url,
+            manifestUrl: url,
+            configureUrl: '',
             customName,
             manifestName: fallbackHost,
+            addonId: '',
             category: resolvedCategory,
             version: '',
             description: 'Saved directly (manifest metadata blocked by CORS or offline).',
             logo: '',
             resources: [],
             types: [],
+            configurable: false,
             latency: null,
             online: false,
-            addedAt: new Date().toISOString()
+            createdAt: Date.now()
           };
           addons.unshift(entry);
           saveState();
@@ -1364,6 +1382,7 @@
             item.online = true;
             if (data.name) item.manifestName = data.name;
             if (data.version) item.version = data.version;
+            if (data.logo || data.icon) item.logo = data.logo || data.icon;
           } catch (_) {
             item.online = false;
             item.latency = null;
@@ -1378,8 +1397,8 @@
       // Render Summary & Category Pills
       function renderSummaryAndPills() {
         totalCountDisplay.textContent = String(addons.length).padStart(2, '0');
-        const streamCount = addons.filter(a => a.category === 'Streams').length;
-        const subCount = addons.filter(a => a.category === 'Subs').length;
+        const streamCount = addons.filter(a => a.category === 'Streams' || a.category === 'SelfHost').length;
+        const subCount = addons.filter(a => a.category === 'Subs' || a.category === 'SelfHostSUBS').length;
         categoryBreakdown.textContent = `${streamCount} STREAMS • ${subCount} SUBS`;
 
         const validPings = addons.map(a => a.latency).filter(n => typeof n === 'number');
@@ -1428,6 +1447,7 @@
             item.manifestName,
             item.category,
             item.description,
+            item.notes,
             ...(item.resources || []),
             ...(item.types || [])
           ].join(' ').toLowerCase();
@@ -1461,6 +1481,7 @@
 
           const dotClass = item.latency !== null ? 'ok' : (item.online === false ? 'err' : '');
           const pingLabel = item.latency !== null ? `${item.latency} MS` : (item.online === false ? 'UNREACHABLE' : 'READY');
+          const hasConfig = Boolean(item.configureUrl);
 
           card.innerHTML = `
             <div class="addon-top">
@@ -1486,8 +1507,9 @@
               <button class="mini-icon-btn" data-act="reveal" type="button">${isRevealed ? 'HIDE' : 'SHOW'}</button>
               <button class="mini-icon-btn" data-act="copy" type="button">COPY</button>
             </div>
-            <div class="addon-actions">
+            <div class="addon-actions ${hasConfig ? 'has-config' : ''}">
               <a class="install-link" href="${escapeHtml(toStremioInstallUrl(item.url))}">INSTALL</a>
+              ${hasConfig ? `<a class="config-link" href="${escapeHtml(item.configureUrl)}" target="_blank" rel="noopener">CONFIG</a>` : ''}
               <button class="tactile-btn btn-neutral" data-act="edit" type="button">EDIT</button>
               <button class="tactile-btn btn-danger" data-act="delete" type="button">${pendingDeleteId === item.id ? 'CONFIRM?' : 'DEL'}</button>
             </div>
@@ -1556,7 +1578,9 @@
         if (!target) return;
         target.customName = document.getElementById('editCustomName').value.trim();
         target.category = document.getElementById('editCategory').value;
-        target.url = normalizeManifestUrl(document.getElementById('editManifestUrl').value) || target.url;
+        const updatedUrl = normalizeManifestUrl(document.getElementById('editManifestUrl').value) || target.url;
+        target.url = updatedUrl;
+        target.manifestUrl = updatedUrl;
         saveState();
         renderAll();
         document.getElementById('editModal').classList.remove('open');
@@ -1571,6 +1595,7 @@
         try {
           const { data, ms } = await fetchManifestData(newUrl);
           target.url = newUrl;
+          target.manifestUrl = newUrl;
           target.manifestName = data.name || target.manifestName;
           target.version = data.version || '';
           target.description = data.description || '';
@@ -1592,12 +1617,20 @@
 
       // Export Modal
       document.getElementById('openExportBtn').addEventListener('click', () => {
+        const customOnly = categories.filter(c => !DEFAULT_CATEGORIES.includes(c));
         const payload = {
           app: 'StremioAddonVault',
-          version: 1,
+          shortCode: '-SAV-',
+          schemaVersion: 1,
           exportedAt: new Date().toISOString(),
+          customCategories: customOnly,
           categories,
-          addons
+          addons: addons.map(a => ({
+            ...a,
+            manifestUrl: a.url,
+            latencyMs: a.latency,
+            status: a.online ? 'online' : 'unknown'
+          }))
         };
         document.getElementById('exportTextarea').value = JSON.stringify(payload, null, 2);
         document.getElementById('exportModal').classList.add('open');
@@ -1616,7 +1649,7 @@
         const blob = new Blob([document.getElementById('exportTextarea').value], { type: 'application/json' });
         const link = document.createElement('a');
         link.href = URL.createObjectURL(blob);
-        link.download = `StremioAddonVault-${new Date().toISOString().slice(0, 10)}.json`;
+        link.download = `StremioAddonVault-SAV-${new Date().toISOString().slice(0, 10)}.json`;
         link.click();
         URL.revokeObjectURL(link.href);
         showToast('DOWNLOAD STARTED');
@@ -1651,24 +1684,39 @@
         try {
           const parsed = JSON.parse(raw);
           const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.addons) ? parsed.addons : []);
-          if (Array.isArray(parsed.categories)) importedCats = parsed.categories;
+          if (Array.isArray(parsed.categories)) importedCats.push(...parsed.categories);
+          if (Array.isArray(parsed.customCategories)) importedCats.push(...parsed.customCategories);
+
           importedAddons = list
-            .filter(item => item && item.url)
-            .map(item => ({
-              id: item.id || ('sav_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
-              url: normalizeManifestUrl(item.url),
-              customName: item.customName || '',
-              manifestName: item.manifestName || item.name || 'Imported Addon',
-              category: item.category || 'Others',
-              version: item.version || '',
-              description: item.description || '',
-              logo: item.logo || '',
-              resources: Array.isArray(item.resources) ? item.resources : [],
-              types: Array.isArray(item.types) ? item.types : [],
-              latency: null,
-              online: true,
-              addedAt: item.addedAt || new Date().toISOString()
-            }));
+            .filter(item => item && (item.manifestUrl || item.url))
+            .map(item => {
+              const normalized = normalizeManifestUrl(item.manifestUrl || item.url);
+              const parsedLatency = typeof item.latencyMs === 'number'
+                ? item.latencyMs
+                : (typeof item.latency === 'number' ? item.latency : null);
+              const isOnline = item.status
+                ? item.status === 'online'
+                : (typeof item.online === 'boolean' ? item.online : true);
+
+              return {
+                ...item,
+                id: item.id || ('sav-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
+                url: normalized,
+                manifestUrl: normalized,
+                configureUrl: item.configureUrl || '',
+                customName: item.customName || '',
+                manifestName: item.manifestName || item.name || 'Imported Addon',
+                category: item.category || 'Others',
+                version: item.version || '',
+                description: item.description || '',
+                logo: item.logo || '',
+                resources: Array.isArray(item.resources) ? item.resources : [],
+                types: Array.isArray(item.types) ? item.types : [],
+                latency: parsedLatency,
+                online: isOnline,
+                createdAt: item.createdAt || Date.now()
+              };
+            });
         } catch (_) {
           // Treat as newline-separated manifest URLs
           const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
@@ -1677,8 +1725,10 @@
             let host = 'Stremio Addon';
             try { host = new URL(url).hostname; } catch (_) {}
             return {
-              id: 'sav_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              id: 'sav-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
               url,
+              manifestUrl: url,
+              configureUrl: '',
               customName: '',
               manifestName: host,
               category: 'Others',
@@ -1689,7 +1739,7 @@
               types: [],
               latency: null,
               online: true,
-              addedAt: new Date().toISOString()
+              createdAt: Date.now()
             };
           });
         }
@@ -1701,7 +1751,7 @@
 
         if (replaceAll) {
           addons = importedAddons;
-          categories = Array.from(new Set([...DEFAULT_CATEGORIES, ...importedCats]));
+          categories = Array.from(new Set([...DEFAULT_CATEGORIES, ...importedCats, ...importedAddons.map(a => a.category)]));
         } else {
           const existingUrls = new Set(addons.map(a => a.url));
           importedAddons.forEach(item => {
